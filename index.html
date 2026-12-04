@@ -165,6 +165,46 @@ header{border-bottom-color:color-mix(in srgb,var(--accent) 20%,var(--line))}.log
 @keyframes scene-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-5px)}}@keyframes scene-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes materia-initial{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}main.materia-boot{animation:materia-initial 700ms var(--motion-ease) both}
 @media(prefers-reduced-motion:reduce){main.materia-boot{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Contextual reference rail — secondary data, not the reading flow */
+:root{--context-ref-width:clamp(270px,24vw,340px)}
+#chapter .context-reference-marker{margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);min-width:0}
+.context-reference-marker>summary{display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;color:var(--soft);list-style:none;font-size:13px;line-height:1.5}
+.context-reference-marker>summary::-webkit-details-marker{display:none}
+.context-reference-marker>summary::after{content:'+';margin-left:auto;color:var(--accent);font-size:18px}
+.context-reference-marker[open]>summary::after{content:'−'}
+.context-reference-marker>summary:hover{background:var(--hover-bg)}
+.context-reference-marker .ref-kicker{font:10px/1.5 monospace;color:var(--accent);letter-spacing:.08em;white-space:nowrap}
+.context-reference-marker .ref-takeaway{display:block;color:var(--muted);font-size:12px;padding:0 13px 10px}
+.context-reference-marker>.table-scroll{margin:0;padding:0 12px 12px;max-width:100%;overflow:auto}
+.context-ref-rail{display:none}
+@media(min-width:1250px){
+  main.materia-reference-layout{max-width:1480px;padding-left:clamp(28px,4vw,65px);padding-right:calc(var(--context-ref-width) + 58px)}
+  main.materia-reference-layout #chapter{max-width:920px}
+  .context-ref-rail{display:flex;flex-direction:column;position:fixed;z-index:8;top:var(--context-ref-top,110px);right:max(22px,calc((100vw - 1480px)/2 + 24px));width:var(--context-ref-width);max-height:calc(100dvh - var(--context-ref-top,110px) - 24px);background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:15px;box-shadow:0 16px 48px #0003;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(10px);transition:opacity 320ms var(--motion-ease),transform 320ms var(--motion-ease),visibility 0s linear 320ms;min-height:0}
+  .context-ref-rail.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0);transition:opacity 420ms var(--motion-ease),transform 420ms var(--motion-ease),visibility 0s}
+  .context-ref-head{padding:16px 15px 13px;border-bottom:1px solid var(--line);flex:none}
+  .context-ref-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .context-ref-head .meta{color:var(--accent);font-size:10px;letter-spacing:.13em}
+  .context-ref-dismiss{font-size:20px;color:var(--muted);line-height:1;padding:5px 8px;border-radius:5px}
+  .context-ref-dismiss:hover{background:var(--hover-bg);color:var(--fg)}
+  .context-ref-title{font-size:17px;font-weight:500;line-height:1.35;color:var(--fg);margin:5px 0 8px}
+  .context-ref-select{display:block;width:100%;min-width:0;border:1px solid var(--control-border);border-radius:7px;padding:9px 8px;background:var(--control-bg);color:var(--control-fg);font-size:12px}
+  .context-ref-select[hidden]{display:none}
+  .context-ref-summary{font-size:12px;line-height:1.55;margin:8px 0 0;color:var(--muted)}
+  .context-ref-body{padding:11px 12px 16px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:var(--control-border) transparent}
+  .context-ref-row{padding:11px 10px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+  .context-ref-row-title{color:var(--fg);font-weight:600;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+  .context-ref-row dl{margin:6px 0 0;display:grid;gap:4px}
+  .context-ref-row dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;font-size:11.5px;line-height:1.45}
+  .context-ref-row dt{color:var(--muted);overflow-wrap:anywhere}
+  .context-ref-row dd{margin:0;color:var(--fg);text-align:right;overflow-wrap:anywhere}
+  .context-ref-body table{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
+  .context-ref-body th,.context-ref-body td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere;color:var(--fg)}
+  .context-ref-body th{color:var(--accent);font-weight:500}
+  .context-ref-footer{padding:10px 14px;color:var(--muted);border-top:1px solid var(--line);font-size:11px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.context-ref-rail,.context-ref-rail.is-visible{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -259,11 +299,104 @@ function scheduleDiagramRepair(){cancelAnimationFrame(diagramFrame);diagramFrame
 const foldAnimations=new WeakMap();
 function animateDisclosure(d,want){const body=d.querySelector(':scope > .fold-body');if(!body){d.open=want;return}const prev=foldAnimations.get(d);let from=d.open?body.getBoundingClientRect().height:0;if(prev)prev.anim.cancel();if(want){d.open=true;d.dispatchEvent(new Event('materia-open'))}if(reducedMotion()||!body.animate){d.open=want;body.style.removeProperty('height');body.style.removeProperty('overflow');foldAnimations.delete(d);return}body.style.overflow='hidden';body.style.height='auto';const target=want?body.scrollHeight:0;const anim=body.animate([{height:from+'px',opacity:want?.55:1},{height:target+'px',opacity:want?1:.3}],{duration:Math.min(460,Math.max(240,200+Math.abs(target-from)*.18)),easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});foldAnimations.set(d,{anim,want});anim.finished.then(()=>{if(foldAnimations.get(d)?.anim!==anim)return;d.open=want;anim.cancel();body.style.removeProperty('height');body.style.removeProperty('overflow');foldAnimations.delete(d);if(want)scheduleDiagramRepair()}).catch(()=>{})}
 document.addEventListener('click',e=>{const summary=e.target.closest('summary');if(!summary)return;const d=summary.parentElement;if(!d.matches('details.motion-fold'))return;e.preventDefault();const pending=foldAnimations.get(d);animateDisclosure(d,!(pending?pending.want:d.open))});
+
+/* Keep every full source table; show only the section's contextual reference. */
+let referenceCleanup=()=>{};
+function clearContextReferences(){referenceCleanup();referenceCleanup=()=>{};main.classList.remove('materia-reference-layout')}
+function referenceRule(head){
+ const h=head.join('|').toLowerCase(),first=head[0]?.toLowerCase();
+ if(first==='solvent'&&h.includes('dielectric constant'))return ['Solvent property atlas','Know polar protic vs. polar aprotic, ion solvation, and the effect on SN2; numerical physical constants are lookup data.'];
+ if(first==='leaving group'&&h.includes('pka'))return ['Leaving-group acidity data','Weaker conjugate bases are usually better leaving groups. Know the halide trend; use these pKa values for comparison.'];
+ if(first==='nucleophile'&&h.includes('pka')&&h.includes('k ('))return ['Nucleophilicity rate data','Compare nucleophilicity only under defined conditions; solvent and polarizability modify basicity trends.'];
+ if(first==='nucleophile'&&h.includes('completion'))return ['Solvent-dependent reaction times','Polar aprotic solvents commonly accelerate SN2 with anionic nucleophiles.'];
+ if(first==='nu⁻'&&h.includes('dmf'))return ['Methanol vs. DMF rate constants','Use the rate data to understand the solvent trend, not as an isolated memorization list.'];
+ if(first==='base'&&h.includes('more substituted')&&h.includes('less substituted'))return ['E2 regioselectivity data','Small bases usually favor the more substituted alkene; bulky bases can favor the less substituted product.'];
+ if(first==='substrate and reagent'&&h.includes('e2')&&h.includes('sn2'))return ['SN2/E2 experimental ratios','Apply substrate sterics and base/nucleophile strength to predict competing pathways.'];
+ if(first==='conditions'&&h.includes('e1')&&h.includes('sn1'))return ['SN1/E1 experimental ratios','Both share carbocation formation; temperature and reaction conditions affect the product ratio.'];
+ if(first==='radical'&&h.includes('δhf'))return ['Radical thermochemical data','Understand the stability trend and use the supplied numerical data when a calculation is required.'];
+ if(first==='polymer'&&h.includes('monomer')&&h.includes('properties'))return ['Polymer examples and properties','Know how an alkene monomer gives a repeat unit, and recognize tacticity. Industrial uses are supplementary lookup information.'];
+ if(first==='polymer'&&h.includes('repeat unit'))return ['Polymer repeat-unit library','Practice converting monomer ⇄ repeat unit; common polymer recognition can be tested.'];
+ if(first==='halogen'&&h.includes('tertiary product'))return ['Halogenation selectivity data','Bromination is more selective than chlorination. Product fractions depend on both site reactivity and the number of equivalent H atoms.'];
+ if(first==='alcohol'&&h.includes('pka'))return ['Alcohol acidity data','Use inductive effects, conjugate-base stabilization and solvation to rank acidity.'];
+ if(first==='starting alcohol'&&h.includes('reported yield'))return ['Alcohol reaction yield examples','Understand the substrate and mechanism; the reported experimental yields are supporting reference data.'];
+ if(first==='sulfur species'&&h.includes('oxidation number'))return ['Sulfur oxidation-state library','Determine oxidation number by bond electron assignment; recognize the thiol/disulfide and higher oxidation levels.'];
+ if(first==='phosphorus species'&&h.includes('oxidation number'))return ['Phosphorus oxidation-state examples','Apply the same electron-bookkeeping principle; use the individual compound values as reference.'];
+ if(first==='conjugate acid'&&h.includes('pka'))return ['Conjugate-acid pKa reference','Ethers and sulfides are weak bases; compare their conjugate-acid stability.'];
+ if(first==='ring size'&&h.includes('relative rate'))return ['Ring-closure rate data','Proximity and geometry affect rates; compare entropic and strain effects rather than memorize numerical rates.'];
+ if(first==='substrate'&&h.includes('ring product')&&h.includes('relative rate'))return ['Intramolecular reaction examples','Recognize how tether length and ring size change effective proximity and the activation barrier.'];
+ return null;
+}
+function initContextReferences(){
+ const article=document.querySelector('#chapter');
+ if(!article||!article.querySelector('section.lesson[id]'))return;
+ const bySection=new Map();
+ for(const wrapper of [...article.querySelectorAll('.table-scroll')]){
+   if(wrapper.closest('.reference-fold,.reaction-reference,.context-reference-marker'))continue;
+   const table=wrapper.querySelector('table');const head=table?.tHead?.rows[0];
+   const section=wrapper.closest('section.lesson[id]');
+   if(!table||!head||!section)continue;
+   const headers=[...head.cells].map(x=>x.textContent.trim());
+   const rule=referenceRule(headers);if(!rule)continue;
+   const marker=sourceNode('details','context-reference-marker');
+   const summary=sourceNode('summary'),kicker=sourceNode('span','ref-kicker','REFERENCE'),title=sourceNode('span','',rule[0]);summary.append(kicker,title);
+   const takeaway=sourceNode('span','ref-takeaway',rule[1]);marker.append(summary,takeaway);wrapper.before(marker);marker.append(wrapper);
+   const entry={title:rule[0],takeaway:rule[1],headers,table,marker};
+   if(!bySection.has(section))bySection.set(section,[]);bySection.get(section).push(entry);
+ }
+ if(!bySection.size)return;
+ main.classList.add('materia-reference-layout');
+ const rail=sourceNode('aside','context-ref-rail');rail.setAttribute('aria-label','Contextual lecture references');rail.setAttribute('aria-hidden','true');rail.inert=true;
+ const head=sourceNode('div','context-ref-head'),top=sourceNode('div','context-ref-topline'),meta=sourceNode('span','meta','CONTEXT / REFERENCE'),dismiss=sourceNode('button','context-ref-dismiss','×');dismiss.type='button';dismiss.setAttribute('aria-label','Hide reference panel for this section');
+ top.append(meta,dismiss);const title=sourceNode('div','context-ref-title'),select=sourceNode('select','context-ref-select');select.setAttribute('aria-label','Select reference table');const takeaway=sourceNode('p','context-ref-summary');head.append(top,title,select,takeaway);
+ const body=sourceNode('div','context-ref-body'),foot=sourceNode('div','context-ref-footer','Reference data · Full original table available at its inline marker.');rail.append(head,body,foot);document.body.append(rail);
+ const mq=matchMedia('(min-width:1250px)');let frame=0,timer=0,shownSection=null,shownEntry=null,dismissed=null,manual=null,desiredSection=null,desiredEntry=null;
+ function show(v){rail.classList.toggle('is-visible',v);rail.setAttribute('aria-hidden',String(!v));rail.inert=!v}
+ function paint(group,entry){
+   if(shownSection!==group){select.replaceChildren();const entries=bySection.get(group);entries.forEach((x,i)=>{const o=sourceNode('option','',x.title);o.value=String(i);select.append(o)});select.hidden=entries.length<2}
+   shownSection=group;shownEntry=entry;const entries=bySection.get(group);select.value=String(entries.indexOf(entry));meta.textContent=(group.querySelector('.meta')?.textContent||'LECTURE')+' / REFERENCE';title.textContent=entry.title;takeaway.textContent=entry.takeaway;body.replaceChildren();
+   if(entry.headers.length<=3){const clone=entry.table.cloneNode(true);clone.removeAttribute('id');body.append(clone)}
+   else for(const row of [...entry.table.tBodies].flatMap(x=>[...x.rows])){
+     const cells=[...row.cells];if(!cells.length)continue;
+     const card=sourceNode('div','context-ref-row'),label=sourceNode('div','context-ref-row-title',cells[0].textContent.trim()),dl=sourceNode('dl');card.append(label,dl);
+     for(let i=1;i<cells.length;i++){const pair=sourceNode('div');pair.append(sourceNode('dt','',entry.headers[i]||'Value'),sourceNode('dd','',cells[i].textContent.trim()||'—'));dl.append(pair)}body.append(card)
+   }
+   body.scrollTop=0;
+ }
+ function transition(group,entry){
+   if(group===desiredSection&&entry===desiredEntry)return;
+   desiredSection=group;desiredEntry=entry;clearTimeout(timer);
+   if(!group||!entry){show(false);shownSection=null;shownEntry=null;return}
+   const apply=()=>{if(desiredSection!==group||desiredEntry!==entry||!mq.matches)return;paint(group,entry);requestAnimationFrame(()=>{if(desiredSection===group&&desiredEntry===entry)show(true)})};
+   if(rail.classList.contains('is-visible')&&shownSection!==group&&!matchMedia('(prefers-reduced-motion:reduce)').matches){show(false);timer=setTimeout(apply,180)}
+   else apply();
+ }
+ function update(){
+   frame=0;if(!mq.matches){transition(null,null);return}
+   const header=document.querySelector('header');const top=Math.max(88,(header?.getBoundingClientRect().bottom||70)+18);rail.style.setProperty('--context-ref-top',top+'px');
+   const focus=top+Math.max(45,(innerHeight-top)*.24);let group=null;
+   for(const section of bySection.keys()){const rect=section.getBoundingClientRect();if(rect.top<=focus&&rect.bottom>focus){group=section;break}}
+   if(!group){dismissed=null;manual=null;transition(null,null);return}
+   if(dismissed&&dismissed!==group)dismissed=null;
+   if(manual&&manual.group!==group)manual=null;
+   if(dismissed===group){transition(null,null);return}
+   const entries=bySection.get(group);let entry=entries[0];
+   if(manual?.group===group)entry=manual.entry;
+   else for(const candidate of entries){if(candidate.marker.getBoundingClientRect().top<=focus+110)entry=candidate;else break}
+   transition(group,entry);
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+ select.addEventListener('change',()=>{const group=shownSection;if(!group)return;const entry=bySection.get(group)[Number(select.value)];if(entry){manual={group,entry};transition(group,entry)}});
+ dismiss.addEventListener('click',()=>{dismissed=shownSection||desiredSection;transition(null,null)});
+ for(const [group,entries] of bySection)for(const entry of entries)entry.marker.addEventListener('toggle',()=>{if(entry.marker.open){dismissed=null;manual={group,entry};schedule()}});
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);mq.addEventListener?.('change',schedule);schedule();
+ referenceCleanup=()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);mq.removeEventListener?.('change',schedule);cancelAnimationFrame(frame);clearTimeout(timer);rail.remove()};
+}
+
 function renderLectureAudit(n){const map=lectureCoverage[n]||[];const scope={9:'The earlier reserved Chapter 9 question archive was identified but is not currently available. Only verified lecture questions are included; no substitute questions have been invented.',10:'The recovered workbook includes the complete supplied Q26–57 run. 10.9 is a reading topic with a synthesis exercise; 10.10 has no dedicated slide sequence in the supplied deck.',11:'The instructor overview marks 11.8, 11.9 and 11.13 with X. Section 11.11 is a review without a separate slide sequence.',12:'The supplied deck ends in 12.10; 12.11 appears in the overview but has no dedicated slides. The original Focused Problems 12.1–12.20 are also in Practice.'}[n];const d=sourceDisclosure('chapter-toc','Lecture source coverage','PDF PAGE INDEX · REFERENCE');d.d.id='lectureSourceIndex';const p=sourceNode('p','source-note','The map tracks the main lecture topics, not a certified reproduction of every figure. PDF pages include title and overview pages. '+scope);d.body.append(p);const list=sourceNode('div','chapter-nav');for(const [id,pages,title] of map){const btn=sourceNode('button','',pages+' · '+title);btn.type='button';btn.addEventListener('click',()=>document.getElementById(id)?.scrollIntoView({behavior:reducedMotion()?'auto':'smooth'}));list.append(btn)}d.body.append(list);return d.d}
 function decorateMateriaNavigation(){const tabs=document.querySelector('.study-tabs');if(tabs){tabs.classList.toggle('three-tabs',tabs.children.length===3);const selected=[...tabs.querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-selected')==='true');tabs.style.setProperty('--tab-index',String(Math.max(0,selected)));tabs.prepend(sourceNode('span','study-tab-indicator'));}const toc=document.getElementById('chapterContents');if(toc){const n=chapterNumber(location.hash.slice(1).split('/')[1]||'research');if(!document.getElementById('lectureSourceIndex'))toc.after(renderLectureAudit(n));const headingById=new Map([...document.querySelectorAll('#chapter section.lesson[id]')].map(el=>[el.id,el.querySelector('h2')?.textContent]));for(const btn of toc.querySelectorAll('.chapter-nav button')){const id=btn.getAttribute('onclick')?.match(/getElementById\('([^']+)'\)/)?.[1];if(headingById.get(id)){const prefix=btn.textContent.match(/^\d+\.\d+/)?.[0];btn.textContent=(prefix?prefix+' · ':'')+headingById.get(id)}}toc.open=false;try{sessionStorage.removeItem('materia-open-chapter')}catch(e){}}
 for(const link of document.querySelectorAll('.chapter-tab'))link.addEventListener('click',e=>{if(toc&&link.getAttribute('aria-current')==='page'){e.preventDefault();animateDisclosure(toc,!(foldAnimations.get(toc)?.want??toc.open));}})}
 function transitionMateriaRoute(){const epoch=++routeEpoch;if(activeViewTransition)activeViewTransition.skipTransition();if(routeAnimation)routeAnimation.cancel();const route=location.hash;const sameTopic=lastRoute.split('/')[0]===route.split('/')[0];const update=()=>{if(epoch!==routeEpoch)return;render();window.scrollTo({top:0,behavior:'instant'});scheduleDiagramRepair();lastRoute=route};if(reducedMotion()){update();return}document.documentElement.dataset.routeMotion=sameTopic?'within':'between';if(typeof document.startViewTransition==='function'){try{const vt=document.startViewTransition(update);activeViewTransition=vt;vt.finished.catch(()=>{}).finally(()=>{if(activeViewTransition===vt)activeViewTransition=null});return}catch(e){}}update();if(main.animate)routeAnimation=main.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.22,.72,.22,1)'})}
-function render(){if(mechanismTimer!==null){cancelAnimationFrame(mechanismTimer);mechanismTimer=null;}const [hash,sub='']=location.hash.slice(1).split('/');const topic=topics.find(t=>t.id===hash);if(hash==='about'){main.innerHTML='<a class="back" href="#">← Topics</a><h1>About.</h1><p>Independent digital journal of science, philosophy, and visual exploration.</p>';return;}if(!topic){main.innerHTML=homeHTML();return;}main.innerHTML=topicHTML(topic,sub||'research');decorateMateriaNavigation();$('tabEssay').onclick=()=>location.hash=`#${topic.id}/essay`;const pn=/^practice(?:9|10|11|12)$/.test(sub)?Number(sub.slice(8)):chapterNumber(sub);$('tabResearch').onclick=()=>location.hash='#'+topic.id+'/'+(topic.id==='attraction'?chapterKeys[pn-9]:'research');if($('tabPractice'))$('tabPractice').onclick=()=>location.hash='#attraction/practice'+pn;if(topic.id==='attraction'){if(/^practice(?:9|10|11|12)$/.test(sub)){initPractice(pn);return;}if(sub==='chapter10'||sub==='chapter11'){initLab(sub==='chapter10'?10:11);initGlossary();if(sub==='chapter11'){const calc=()=>{let a=+$('oxMinus').value,b=+$('oxPlus').value;$('oxResult').textContent=a+b>4?'Invalid valence':'Oxidation number: '+(b-a>0?'+':'')+(b-a)};$('oxMinus').onchange=$('oxPlus').onchange=calc;calc();}}else if(sub==='chapter12'){initEp12();initGlossary();}else if((sub||'research')==='research'){initChapter();initGlossary();}}}
+function render(){clearContextReferences();if(mechanismTimer!==null){cancelAnimationFrame(mechanismTimer);mechanismTimer=null;}const [hash,sub='']=location.hash.slice(1).split('/');const topic=topics.find(t=>t.id===hash);if(hash==='about'){main.innerHTML='<a class="back" href="#">← Topics</a><h1>About.</h1><p>Independent digital journal of science, philosophy, and visual exploration.</p>';return;}if(!topic){main.innerHTML=homeHTML();return;}main.innerHTML=topicHTML(topic,sub||'research');decorateMateriaNavigation();initContextReferences();$('tabEssay').onclick=()=>location.hash=`#${topic.id}/essay`;const pn=/^practice(?:9|10|11|12)$/.test(sub)?Number(sub.slice(8)):chapterNumber(sub);$('tabResearch').onclick=()=>location.hash='#'+topic.id+'/'+(topic.id==='attraction'?chapterKeys[pn-9]:'research');if($('tabPractice'))$('tabPractice').onclick=()=>location.hash='#attraction/practice'+pn;if(topic.id==='attraction'){if(/^practice(?:9|10|11|12)$/.test(sub)){initPractice(pn);return;}if(sub==='chapter10'||sub==='chapter11'){initLab(sub==='chapter10'?10:11);initGlossary();if(sub==='chapter11'){const calc=()=>{let a=+$('oxMinus').value,b=+$('oxPlus').value;$('oxResult').textContent=a+b>4?'Invalid valence':'Oxidation number: '+(b-a>0?'+':'')+(b-a)};$('oxMinus').onchange=$('oxPlus').onchange=calc;calc();}}else if(sub==='chapter12'){initEp12();initGlossary();}else if((sub||'research')==='research'){initChapter();initGlossary();}}}
 
 function initChapter(){const NS='http://www.w3.org/2000/svg';const line=(x1,y1,x2,y2,col='#ddd',w=2,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;const text=(x,y,t,col='#eee',size=14,anchor='middle')=>`<text x="${x}" y="${y}" fill="${col}" font-size="${size}" text-anchor="${anchor}" font-family="Arial">${t}</text>`;const rect=(x,y,w,h,fill,stroke='#333',rx=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
 function set(id,html){if($(id)) $(id).innerHTML=html;}
