@@ -1,0 +1,275 @@
+# MATERIA — Chapter 9–12 coverage audit
+
+Source inventory: 238 PDF pages (66 + 31 + 27 + 61 + 53). Website revision 8fa5b51. This register is not a claim of complete coverage. Each row maps a source page to a website section. Verified evidence denotes only the specific item listed; all other elements remain open until individually confirmed. Browser rendering remains unverified. Original restricted artwork is not republished.
+
+Legend: [x] = listed specific content verified in source and implemented; [ ] = remaining element-level comparison; BLOCKED = source image unavailable for at least one item. For each page, check concepts, structures, reagents, conditions, electron arrows, stereochemistry, numeric data, examples, figures, and rendering wherever applicable. Cover/overview pages are tracked but do not require reproduction of administrative details.
+
+## Chapter 9 (66 pages)
+
+| PDF page | Topic | Website section | Specific verified evidence | Full element audit |
+|---:|---|---|---|---|
+| 1 | Chapter 9 | Overview | — | [ ] Open |
+| 2 | Chapter 9 Overview | Overview | — | [ ] Open |
+| 3 | Nucleophilic Substitution Reactions | 9.1 | — | [ ] Open |
+| 4 | (X = halogen or other leaving group; R = alkyl; Rʹ = alkyl or aryl) | 9.1 | — | [ ] Open |
+| 5 | Intramolecular Nucleophilic Substitution Reactions | 9.1 | — | [ ] Open |
+| 6 | β-Elimination Reactions | 9.1 | — | [ ] Open |
+| 7 | More Than One -Elimination Reaction May | 9.1 | — | [ ] Open |
+| 8 | Substitution versus Elimination | 9.1 | — | [ ] Open |
+| 9 | Nucleophilic Substitution Reactions Are Similar to | 9.2 | — | [ ] Open |
+| 10 | Equilibria in Substitution Reactions Varies | 9.2 | — | [ ] Open |
+| 11 | Using Le Chatelier’s Principle to Drive | 9.2 | — | [ ] Open |
+| 12 | Favorable Equilibria and Reaction Rates (1) | 9.3 | — | [ ] Open |
+| 13 | Favorable Equilibria and Reaction Rates (2) | 9.3 | — | [ ] Open |
+| 14 | The SN2 Reaction | 9.4 | — | [ ] Open |
+| 15 | A Mechanism Consistent with the Rate Law | 9.4 | — | [ ] Open |
+| 16 | Observed Results of SN2 Reactions Indicate Opposite- | 9.4 | — | [ ] Open |
+| 17 | Stereochemistry of the SN2 Reaction--Inversion of | 9.4 | — | [ ] Open |
+| 18 | Effect of Alkyl Halide Substitution on SN2 Reaction Rates | 9.4 | [x] Relative SN2 rates; conditions and normalization | [ ] Open |
+| 19 | Transition States for SN2 | 9.4 | — | [ ] Open |
+| 20 | Leaving-Group Effects in the SN2 Reaction | 9.4 | — | [ ] Open |
+| 21 | Nucleophiles Also Differ in their Reactivity in | 9.4 | — | [ ] Open |
+| 22 | Solubility of Ionic Compounds --- Review of Ch 8.6 | 9.4 | — | [ ] Open |
+| 23 | Properties of Some Common Organic Solvents (Part 1 of Table 8.2 p418) | 9.4 | — | [ ] Open |
+| 24 | Properties of Some Common Organic Solvents (Part 2 of Table 8.2 p418) | 9.4 | — | [ ] Open |
+| 25 | NaCl Dissolved in Water --- Review of Ch 8.6 | 9.4 | — | [ ] Open |
+| 26 | Solvation by Protic Solvent Decreases Nucleophilicity | 9.4 | — | [ ] Open |
+| 27 | Dependence of SN2 Rates on Basicity of the Nucleophile | 9.4 | — | [ ] Open |
+| 28 | Solvents Can Affect Nucleophilicity and Reaction Rate | 9.4 | — | [ ] Open |
+| 29 | Dependence of SN2 Rates on Basicity of the Nucleophile | 9.4 | — | [ ] Open |
+| 30 | Dependence of SN2 Rates on Basicity of the Nucleophile | 9.4 | — | [ ] Open |
+| 31 | Polar, Aprotic Solvents Enhance Nucleophilicity | 9.4 | — | [ ] Open |
+| 32 | The E2 Reaction | 9.5 | — | [ ] Open |
+| 33 | E2 Reactions Are Second-Order Reactions | 9.5 | — | [ ] Open |
+| 34 | A Concerted Mechanism | 9.5 | — | [ ] Open |
+| 35 | Deuterium Kinetic Isotope Effects in the E2 Reaction | 9.5 | — | [ ] Open |
+| 36 | Reaction Free-Energy Diagram of Deuterium | 9.5 | — | [ ] Open |
+| 37 | Stereochemistry of the E2 Reaction (1) | 9.5 | — | [ ] Open |
+| 38 | Stereochemistry of the E2 Reaction (2) | 9.5 | — | [ ] Open |
+| 39 | Stereochemistry of the E2 Reaction (3) | 9.5 | — | [ ] Open |
+| 40 | Stereochemistry of the E2 Reaction (4) | 9.5 | [x] R,R vs R,S anti elimination outcomes | [ ] Open |
+| 41 | Stereochemistry of the E2 Reaction (5) | 9.5 | — | [ ] BLOCKED: image unavailable |
+| 42 | Multiple Products Possible for E2 Reactions | 9.5 | — | [ ] Open |
+| 43 | Regioselectivity of E2--Most Stable Alkene Isomer | 9.5 | [x] 70/30 regioselectivity | [ ] Open |
+| 44 | Regioselectivity of E2 -- Effect of base structure | 9.5 | [x] 28/72 bulky-base comparison | [ ] Open |
+| 45 | E2 Reaction of Cyclohexyl Halides -- H and the | 9.5 | — | [ ] Open |
+| 46 | Competition between SN2 and E2 (1) | 9.5 | — | [ ] Open |
+| 47 | Competition between SN2 and E2 (2) | 9.5 | — | [ ] Open |
+| 48 | Competition between SN2 and E2 (3) | 9.5 | — | [ ] Open |
+| 49 | Competition between SN2 and E2 (4) | 9.5 | — | [ ] Open |
+| 50 | Competition between SN2 and E2 (5) | 9.5 | — | [ ] Open |
+| 51 | SN1 and E1 Reactions | 9.6 | — | [ ] Open |
+| 52 | Mechanism for the Solvolysis of tert-Butyl | 9.6 | — | [ ] Open |
+| 53 | Mechanism for the Solvolysis of tert-Butyl | 9.6 | — | [ ] Open |
+| 54 | Rate-Limiting and Product-Determining Steps | 9.6 | — | [ ] Open |
+| 55 | SN1–E1 Solvolysis: Reaction Free-Energy Diagram | 9.6 | — | [ ] Open |
+| 56 | Factors Affecting SN1 and E1 Reactivity (1) | 9.6 | — | [ ] Open |
+| 57 | Factors Affecting SN1 and E1 Reactivity (2) | 9.6 | — | [ ] Open |
+| 58 | Product Distribution in SN1/E1 Reactions (1) | 9.6 | — | [ ] Open |
+| 59 | Product Distribution in SN1/E1 Reactions (2) | 9.6 | — | [ ] Open |
+| 60 | Rearrangements in Solvolysis (SN1/E1)---1,2-methyl shift | 9.6 | — | [ ] Open |
+| 61 | Rearrangements in Solvolysis (SN1/E1)---1,2-hydride shift | 9.6 | — | [ ] BLOCKED: image unavailable |
+| 62 | Stereochemistry of the SN1 Reaction (1) | 9.6 | — | [ ] Open |
+| 63 | Stereochemistry of the SN1 Reaction (2) | 9.6 | [x] 39.5/60.5 stereochemical distribution | [ ] Open |
+| 64 | Explaining the Observed Stereochemistry of the | 9.6 | — | [ ] Open |
+| 65 | Stereochemistry of E1 vs E2 | 9.6 | — | [ ] Open |
+| 66 | Alkyl halide                               Strong | 9.7 | [x] 15 decision conditions | [ ] Open |
+## Chapter 10-I (31 pages)
+
+| PDF page | Topic | Website section | Specific verified evidence | Full element audit |
+|---:|---|---|---|---|
+| 1 | F26 / 01-160-307 | Overview | — | [ ] Open |
+| 2 | Chapter 10 At a Glance | Overview | — | [ ] Open |
+| 3 | Peroxide Effect in Addition of HBr to Alkenes | 10.1 | — | [ ] Open |
+| 4 | Radical Reactions Involve Single Electrons | 10.1 | — | [ ] Open |
+| 5 | “Fishhook” Notation | 10.1 | — | [ ] Open |
+| 6 | Three Steps in Free-Radical Chain Reactions | 10.1 | — | [ ] Open |
+| 7 | Propagation More Likely Than Termination | 10.1 | — | [ ] Open |
+| 8 | Explanation of the Peroxide Effect | 10.1 | — | [ ] Open |
+| 9 | Steric Effects in Transition States: | 10.1 | — | [ ] Open |
+| 10 | Free-Radical | 10.1 | [x] Eight radical formation enthalpies | [ ] Open |
+| 11 | Summary: | 10.1 | — | [ ] Open |
+| 12 | Bond-Dissociation Energies (BDE) | 10.1 | — | [ ] BLOCKED: image unavailable |
+| 13 | Why Peroxide Effect is not observed with HI? | 10.1 | — | [ ] Open |
+| 14 | Conversion of Internal Alkynes into trans Alkenes | 10.2 | — | [ ] Open |
+| 15 | Mechanism of Alkyne Conversion, Part 1 | 10.2 | — | [ ] Open |
+| 16 | Mechanism of Alkyne Conversion, Part 2 | 10.2 | — | [ ] Open |
+| 17 | Mechanism of Alkyne Conversion, Part 3 | 10.2 | — | [ ] Open |
+| 18 | Introduction to Polymers | 10.3 | — | [ ] Open |
+| 19 | Free-Radical Polymerization: Initiation | 10.3 | — | [ ] Open |
+| 20 | Free-Radical Polymerization: Propagation Steps | 10.3 | — | [ ] Open |
+| 21 | Free-Radical Polymerization: Termination Steps | 10.3 | — | [ ] Open |
+| 22 | Some Alkene      Polymer name [trade | 10.3 | — | [ ] Open |
+| 23 | Polymer Stereochemistry | 10.3 | — | [ ] Open |
+| 24 | Alkane Halogenation | 10.4 | — | [ ] Open |
+| 25 | Alkane Halogenation (cont.) | 10.4 | — | [ ] Open |
+| 26 | Free-Radical Halogenation: Initiation | 10.4 | — | [ ] Open |
+| 27 | Free-Radical Halogenation: Propagation | 10.4 | — | [ ] Open |
+| 28 | Regioselectivity of Free-Radical Halogenation | 10.4 | [x] Bromination 99.5/0.5 | [ ] Open |
+| 29 | Regioselectivity of Free-Radical Bromination | 10.4 | — | [ ] Open |
+| 30 | Bromination vs. Chlorination of Alkane: | 10.4 | [x] Chlorination 36/64 | [ ] Open |
+| 31 | Selectivity: Chlorination vs. Bromination | 10.4 | [x] Abstraction enthalpies +36/−27 | [ ] Open |
+## Chapter 10-II (27 pages)
+
+| PDF page | Topic | Website section | Specific verified evidence | Full element audit |
+|---:|---|---|---|---|
+| 1 | Chapter 10 | Overview | — | [ ] Open |
+| 2 | Chapter 10 Overview | Overview | — | [ ] Open |
+| 3 | Grignard Reagents and Organolithium Reagents | 10.5 | — | [ ] Open |
+| 4 | Formation of Grignard Reagents | 10.5 | — | [ ] Open |
+| 5 | Grignard Reagents Formed in Ether | 10.5 | — | [ ] Open |
+| 6 | Organolithium Reagents Formed in Hydrocarbon Solvents | 10.5 | — | [ ] Open |
+| 7 | Polarity of the Carbon Metal Bond | 10.5 | — | [ ] Open |
+| 8 | Reactivity of the Carbon Metal Bond | 10.5 | — | [ ] Open |
+| 9 | Protonolysis Reactions of organometallic Reagents (1) | 10.5 | — | [ ] Open |
+| 10 | Protonolysis Reactions of organometallic Reagents (2) | 10.5 | — | [ ] Open |
+| 11 | Acetylenic Grignard Reagent Preparation Is  ƌƆŶƐƚĞĚ | 10.5 | — | [ ] Open |
+| 12 | Preparation of Acetylenic Anions (1) | 10.6 | — | [ ] Open |
+| 13 | Preparation of Acetylenic Anions (2) | 10.6 | — | [ ] Open |
+| 14 | Acetylenic Anions as Nucleophiles | 10.6 | [x] 1-hexyne yield and methylation example | [ ] Open |
+| 15 | ɲ-Elimination Reactions Can Produce Carbenes | 10.7 | — | [ ] Open |
+| 16 | A Closer Look at Carbenes | 10.7 | [x] Carbene angle 112±3° | [ ] Open |
+| 17 | Cyclopropane Formation from Carbenes Is a Concerted | 10.7 | — | [ ] Open |
+| 18 | Stereochemistry of Starting Alkene Is Preserved during | 10.7 | [x] Cis/trans carbene products | [ ] Open |
+| 19 | The SimmonsʹSmith Reaction | 10.7 | — | [ ] Open |
+| 20 | Stereochemistry of SimmonsʹSmith Reaction | 10.7 | [x] Cis/trans Simmons–Smith products | [ ] Open |
+| 21 | Retrosynthetic Analysis and Multistep Synthesis | 10.8 | — | [ ] Open |
+| 22 | Retrosynthetic Analysis Approach (1) | 10.8 | — | [ ] Open |
+| 23 | Retrosynthetic Analysis Approach (2) | 10.8 | — | [ ] Open |
+| 24 | Outlined Synthesis of Heptanal | 10.8 | — | [ ] Open |
+| 25 | Synthetic Network for Alkynes | 10.8 | — | [ ] Open |
+| 26 | Synthetic Network for Alkenes | 10.8 | — | [ ] Open |
+| 27 | Synthesis Question (Focused problem 10.33)ͶIn the course of the synthesis of the sex attractant of | 10.9 | — | [ ] BLOCKED: image unavailable |
+## Chapter 11 (61 pages)
+
+| PDF page | Topic | Website section | Specific verified evidence | Full element audit |
+|---:|---|---|---|---|
+| 1 | Chapter 11 | Overview | — | [ ] Open |
+| 2 | Chapter 11 Overview | Overview | — | [ ] Open |
+| 3 | Acidity of Alcohols and Thiols | 11.1 | — | [ ] Open |
+| 4 | Formation of Alkoxides Requires a Stronger | 11.1 | — | [ ] Open |
+| 5 | Formation of Alkoxides Using Sodium Hydride | 11.1 | — | [ ] Open |
+| 6 | Formation of Alkoxides Using Sodium Metal | 11.1 | — | [ ] Open |
+| 7 | Formation of Mercaptides Using Hydroxide | 11.1 | — | [ ] Open |
+| 8 | Polar Effects on Alcohol Acidity | 11.1 | — | [ ] Open |
+| 9 | Role of the Solvent in Alcohol Acidity | 11.1 | [x] Aqueous pKa values | [ ] Open |
+| 10 | Stronger Solvation Stabilizes the Conjugate Base | 11.1 | — | [ ] Open |
+| 11 | Basicity of Alcohols and Thiols | 11.1 | — | [ ] Open |
+| 12 | Alcohols Are Amphoteric | 11.1 | — | [ ] Open |
+| 13 | Thiols Are Also Amphoteric | 11.1 | — | [ ] Open |
+| 14 | Dehydration of Alcohols | 11.2 | — | [ ] Open |
+| 15 | Mechanism of Dehydration, Part 1 | 11.2 | — | [ ] Open |
+| 16 | Mechanism of Dehydration, Part 2 | 11.2 | — | [ ] Open |
+| 17 | Alcohol dehydration Is an E1 reaction | 11.2 | — | [ ] Open |
+| 18 | Hydration and Dehydration | 11.2 | — | [ ] Open |
+| 19 | Regiochemistry of Alcohol Dehydration | 11.2 | — | [ ] Open |
+| 20 | Rearrangements Occur in Alcohol Dehydration | 11.2 | [x] Rearranged dehydration product yields | [ ] Open |
+| 21 | Rearrangements Occur in Alcohol Dehydration | 11.2 | — | [ ] Open |
+| 22 | Rearrangements Occur in Alcohol Dehydration | 11.2 | — | [ ] Open |
+| 23 | Alkyl Halides from Alcohols | 11.3 | [x] Two substitution yields | [ ] Open |
+| 24 | Mechanism of Reaction of Tertiary Alcohols | 11.3 | — | [ ] Open |
+| 25 | Mechanism of Reaction of Primary Alcohols | 11.3 | — | [ ] Open |
+| 26 | Rearrangement Products Possible with SN1 | 11.3 | [x] Hydride shift exercise | [ ] Open |
+| 27 | Alkyl Halide Formation and Dehydration Share | 11.3 | — | [ ] Open |
+| 28 | Different Fates of Carbocation Intermediate | 11.3 | — | [ ] Open |
+| 29 | Sulfonate Ester Derivatives of Alcohols | 11.4–5 | — | [ ] Open |
+| 30 | Common Abbreviations for Sulfonate Esters | 11.4–5 | — | [ ] Open |
+| 31 | Preparation of Sulfonate Esters -- Reagents | 11.4–5 | [x] Decyl tosylate 90% | [ ] Open |
+| 32 | Preparation of Sulfonate Esters --- Mechanism | 11.4–5 | — | [ ] Open |
+| 33 | Sulfonate Esters Are Good Leaving Groups | 11.4–5 | [x] Tosic acid pKa | [ ] Open |
+| 34 | Increasing the Reactivity of Sulfonate Esters | 11.4–5 | [x] Triflic acid pKa | [ ] Open |
+| 35 | Substitution Reactions of Sulfonate Esters | 11.4–5 | — | [ ] Open |
+| 36 | Elimination Reactions of Sulfonate Esters | 11.4–5 | [x] Cyclohexene 83% | [ ] Open |
+| 37 | Reactions of Alcohols with SOCl2 | 11.4–5 | [x] Chlorooctane 80% | [ ] Open |
+| 38 | Mechanism of Alcohol Reaction with SOCl2 | 11.4–5 | — | [ ] Open |
+| 39 | Reactions of Alcohols with Ph3PBr2 (1) | 11.4–5 | [x] Bromocyclopentane 83% | [ ] Open |
+| 40 | Reactions of Alcohols with Ph3PBr2 (2) | 11.4–5 | [x] Phosphine oxide conjugate acid pKa | [ ] Open |
+| 41 | Reactions of Alcohols with Ph3PBr2 (3) | 11.4–5 | — | [ ] BLOCKED: image unavailable |
+| 42 | Reactions of Alcohols with Ph3PBr2 (4) | 11.4–5 | — | [ ] BLOCKED: image unavailable |
+| 43 | All molecules in the same box have the same oxidation number. | 11.6 | — | [ ] Open |
+| 44 | Assigning Oxidation level of Carbon Atoms | 11.6 | — | [ ] Open |
+| 45 | Writing a Balanced Half-Reaction | 11.6 | — | [ ] Open |
+| 46 | Using Oxidation Numbers to Determine Oxidation | 11.6 | — | [ ] Open |
+| 47 | Using Oxidation Numbers to Determine Oxidation | 11.6 | — | [ ] Open |
+| 48 | Oxidizing Agents Are Reduced | 11.6 | — | [ ] Open |
+| 49 | Oxidation of Alcohols to Aldehydes and Ketones | 11.7 | — | [ ] Open |
+| 50 | Mechanism of Cr(VI) Oxidations | 11.7 | — | [ ] Open |
+| 51 | Oxidation of Primary Alcohols (1) | 11.7 | — | [ ] Open |
+| 52 | Oxidation of Primary Alcohols (2) | 11.7 | — | [ ] Open |
+| 53 | Oxidation of Primary Alcohols (3) | 11.7 | — | [ ] Open |
+| 54 | Alcohol versus Thiol Oxidation | 11.10 | — | [ ] Open |
+| 55 | Oxidation of S and P in Organic Compounds | 11.10 | — | [ ] Open |
+| 56 | Octet Expansion | 11.10 | — | [ ] Open |
+| 57 | Oxidation of Thiols to Sulfonic Acids | 11.10 | — | [ ] Open |
+| 58 | Oxidation of Thiols to Disulfides | 11.10 | — | [ ] Open |
+| 59 | Oxidation of Thiols to Disulfides---Mechanism | 11.10 | — | [ ] Open |
+| 60 | Thiols and Disulfide Equilibrium | 11.10 | — | [ ] Open |
+| 61 | Alcohol Reactions in Multistep Synthesis | 11.12 | — | [ ] Open |
+## Chapter 12 (53 pages)
+
+| PDF page | Topic | Website section | Specific verified evidence | Full element audit |
+|---:|---|---|---|---|
+| 1 | Chapter 12 | Overview | — | [ ] Open |
+| 2 | Chapter 12 Overview | Overview | — | [ ] Open |
+| 3 | Ether and Sulfides Are Weakly Basic | 12.1 | — | [ ] Open |
+| 4 | Synthesis of Ethers and Sulfide | 12.2 | — | [ ] Open |
+| 5 | Williamson Ether Synthesis (1) | 12.2 | — | [ ] Open |
+| 6 | Williamson Ether Synthesis (2) | 12.2 | — | [ ] Open |
+| 7 | Ethers from Alkoxymercuration–Reduction of | 12.2 | — | [ ] Open |
+| 8 | Ethers from Alcohol Dehydration | 12.2 | — | [ ] Open |
+| 9 | Ether Formation from Alcohol Dehydration Is | 12.2 | — | [ ] Open |
+| 10 | Synthesis of Unsymmetrical Ethers from | 12.2 | — | [ ] Open |
+| 11 | Mechanism for the formation of ethyl t-butyl | 12.2 | — | [ ] Open |
+| 12 | Ether formation from tertiary alcohols and the dehydration | 12.2 | — | [ ] Open |
+| 13 | Oxidation of Alkenes to Epoxides | 12.3 | — | [ ] Open |
+| 14 | Epoxidation: Concerted Electrophilic Addition | 12.3 | — | [ ] Open |
+| 15 | Epoxidation: Stereospecific Syn Addition | 12.3 | — | [ ] Open |
+| 16 | Epoxides can also be synthesized by treatment of | 12.3 | — | [ ] Open |
+| 17 | Mechanism of Cyclization of Halohydrins | 12.3 | — | [ ] Open |
+| 18 | Cleavage of Ethers with Primary Alkyl Groups (1) | 12.4 | — | [ ] Open |
+| 19 | Cleavage of Ethers with Primary Alkyl Groups (2) | 12.4 | — | [ ] Open |
+| 20 | Cleavage of Ethers with Primary Alkyl Groups (3) | 12.4 | — | [ ] BLOCKED: image unavailable |
+| 21 | Cleavage of Ethers with Tertiary Alkyl Groups | 12.4 | — | [ ] Open |
+| 22 | Ring-Opening Reactions of Epoxides under | 12.5 | — | [ ] Open |
+| 23 | Ring-Opening Reactions of Epoxides under Basic | 12.5 | — | [ ] Open |
+| 24 | Ring-Opening Reactions of Epoxides under Basic | 12.5 | — | [ ] Open |
+| 25 | Ring-Opening Reactions of Epoxides under | 12.5 | [x] Regioisomer fractions 37/63 | [ ] Open |
+| 26 | Mechanism of Ring-Opening under Acidic | 12.5 | — | [ ] Open |
+| 27 | Mechanism of Ring-Opening under Acidic | 12.5 | — | [ ] Open |
+| 28 | Ring-Opening under Acidic Conditions (4) | 12.5 | — | [ ] Open |
+| 29 | Ring-Opening Reaction of Epoxides—Practice | 12.5 | — | [ ] BLOCKED: image unavailable |
+| 30 | Grignard Reagents React with Epoxides to Give | 12.5 | — | [ ] Open |
+| 31 | Applications to Organic Synthesis | 12.5 | — | [ ] Open |
+| 32 | Lithium Organocuprate Reagents | 12.5 | — | [ ] Open |
+| 33 | Reaction of Organocuprates with Epoxides Is | 12.5 | — | [ ] Open |
+| 34 | Organocuprate Reacts at Less-Substituted | 12.5 | — | [ ] Open |
+| 35 | Preparation of Glycols (1) | 12.6 | — | [ ] Open |
+| 36 | Preparation of Glycols (2) | 12.6 | — | [ ] Open |
+| 37 | Preparation of Glycols (3) | 12.6 | — | [ ] BLOCKED: image unavailable |
+| 38 | Preparation of Glycols (4) | 12.6 | [x] Meso versus racemic diol routes | [ ] Open |
+| 39 | Preparation of Glycols (5) | 12.6 | [x] Cyclopentanediol 45% | [ ] Open |
+| 40 | Oxidative Cleavage of Glycols with H5IO6 (1) | 12.6 | [x] Benzaldehyde and acetone cleavage | [ ] Open |
+| 41 | Oxidative Cleavage of Glycols with H5IO6 (2) | 12.6 | — | [ ] Open |
+| 42 | Oxonium and Sulfonium Salts | 12.7 | — | [ ] Open |
+| 43 | Reactions of Oxonium and Sulfonium Salts | 12.7 | — | [ ] Open |
+| 44 | Intramolecular Reactions: Neighboring-Group | 12.8 | — | [ ] Open |
+| 45 | Intramolecular Reactions: Neighboring-Group | 12.8 | — | [ ] Open |
+| 46 | Epoxide Formation: An Example of Neighboring- | 12.8 | — | [ ] Open |
+| 47 | Intramolecular Reactions: Entropic Factors and | 12.8 | — | [ ] BLOCKED: image unavailable |
+| 48 | Intramolecular Reactions: Entropic Factors and | 12.8 | — | [ ] Open |
+| 49 | Compare Rates of Intramolecular Reactions | 12.8 | [x] Ring closure relative rates | [ ] Open |
+| 50 | Oxidation of Ethers | 12.9 | — | [ ] Open |
+| 51 | Sulfides Oxidize to Sulfoxides and Sulfones | 12.9 | — | [ ] Open |
+| 52 | Organic synthesis using some of the reactions | 12.10 | — | [ ] Open |
+| 53 | Organic synthesis using some of the reactions | 12.10 | — | [ ] Open |
+
+## Implementation checks
+
+- [x] Chapter 9–12 practice questions collected after lessons.
+- [x] Answers use expandable details.
+- [x] New source-checked data and reaction examples committed.
+- [x] JavaScript parsed successfully.
+- [ ] All figures visually reviewed in browser at desktop and mobile sizes.
+- [ ] Every original reaction structure and arrow independently matched.
+- [ ] All original exercises verified, including blocked images.
+- [ ] Public Cloudflare deployment verified.
