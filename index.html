@@ -246,6 +246,82 @@ body{font-size:16px;line-height:1.68}
 
 /* Source-grounded stereochemistry drawings; no automatic bond masking. */
 #chapter .stereo-audit-figure>svg{max-width:790px;margin-inline:auto;display:block;height:auto}#chapter .stereo-audit-figure figcaption{font-size:14px;line-height:1.65}#chapter .stereo-audit-figure{padding:clamp(10px,1.6vw,18px)}
+
+
+/* MATERIA / blue ink-bleed study navigation */
+:root{
+  --study-ink-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-8%25%22%20y%3D%22-14%25%22%20width%3D%22116%25%22%20height%3D%22128%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.043%20.09%22%20numOctaves%3D%223%22%20seed%3D%2217%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%2210%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%221.65%22%2F%3E%3C%2Ffilter%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.57%22%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.83%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.73%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cg%20filter%3D%22url(%23b)%22%3E%3Cpath%20fill%3D%22white%22%20opacity%3D%22.9%22%20d%3D%22M19%2031%20C27%2012%2056%209%2089%2011%20C122%203%20155%2011%20186%209%20C213%206%20250%2013%20268%2023%20C289%2030%20289%2043%20280%2057%20C291%2072%20268%2085%20241%2088%20C212%2098%20174%2086%20149%2092%20C115%2098%2089%2085%2061%2089%20C35%2091%2015%2076%2019%2061%20C4%2047%2010%2039%2019%2031Z%22%2F%3E%3Cellipse%20cx%3D%22149%22%20cy%3D%2250%22%20rx%3D%22148%22%20ry%3D%2250%22%20fill%3D%22url(%23g)%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20fill%3D%22white%22%20opacity%3D%22.35%22%20d%3D%22M7%2051%20C5%2038%2019%2034%2030%2038%20C25%2044%2022%2057%2034%2069%20C18%2068%208%2064%207%2051Z%20M270%2029%20C281%2024%20292%2035%20292%2043%20L282%2055Z%20M45%2084%20Q73%2096%2092%2086%20Q75%2098%2053%2094Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --study-ink-wash:radial-gradient(ellipse at 26% 44%,rgba(48,113,166,.50),transparent 71%),radial-gradient(ellipse at 72% 57%,rgba(39,87,145,.55),transparent 76%),radial-gradient(ellipse at 51% 49%,rgba(75,158,197,.26),transparent 92%);
+  --study-ink-active-text:#d7f0ff;
+  --study-ink-rest:.34;
+  --study-ink-hover:.76;
+}
+:root[data-theme="light"]{
+  --study-ink-wash:radial-gradient(ellipse at 25% 42%,rgba(65,132,184,.34),transparent 73%),radial-gradient(ellipse at 74% 57%,rgba(57,104,167,.35),transparent 76%),radial-gradient(ellipse at 51% 50%,rgba(122,177,209,.37),transparent 92%);
+  --study-ink-active-text:#143e61;
+  --study-ink-rest:.32;
+  --study-ink-hover:.72;
+}
+.study-tabs.three-tabs{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.study-tabs.three-tabs .study-tab-indicator,
+.study-tabs.three-tabs button::before,
+.study-chapters .chapter-tab::before,
+.chapter-pager .chapter-pager-link:not(.is-disabled)::before{
+  background:var(--study-ink-wash);
+  -webkit-mask-image:var(--study-ink-mask);
+  mask-image:var(--study-ink-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  border:0;
+  border-radius:0;
+  pointer-events:none;
+}
+.study-tabs.three-tabs .study-tab-indicator{opacity:1;transition:transform var(--motion-med) var(--motion-ease)}
+.study-tabs.three-tabs button,
+.study-chapters .chapter-tab,
+.chapter-pager .chapter-pager-link{isolation:isolate}
+.study-tabs.three-tabs button::before,
+.study-chapters .chapter-tab::before,
+.chapter-pager .chapter-pager-link:not(.is-disabled)::before{
+  content:"";position:absolute;inset:1px;z-index:-1;opacity:var(--study-ink-rest);
+  transition:opacity var(--motion-med) var(--motion-ease),transform var(--motion-med) var(--motion-ease);
+  transform:scale(.96,.94);
+}
+.study-tabs.three-tabs button[aria-selected="true"]{color:var(--study-ink-active-text);font-weight:600}
+.study-tabs.three-tabs button[aria-selected="true"]::before{opacity:0}
+.study-tabs.three-tabs button:not([aria-selected="true"]):hover::before,
+.study-tabs.three-tabs button:not([aria-selected="true"]):focus-visible::before{opacity:var(--study-ink-hover);transform:scale(1)}
+.study-chapters .chapter-tab,
+.study-chapters .chapter-tab.current,
+.study-chapters .chapter-tab:hover,
+.study-chapters .chapter-tab:focus-visible,
+.chapter-pager .chapter-pager-link,
+.chapter-pager .chapter-pager-link:hover,
+.chapter-pager .chapter-pager-link:focus-visible{
+  background:transparent;border-color:transparent;border-radius:0;box-shadow:none;
+}
+.study-chapters .chapter-tab{padding-right:27px}
+.study-chapters .chapter-tab.current::before{opacity:1;transform:scale(1)}
+.study-chapters .chapter-tab:nth-child(even)::before{transform:scale(-.96,.94)}
+.study-chapters .chapter-tab:nth-child(even).current::before,
+.study-chapters .chapter-tab:nth-child(even):hover::before,
+.study-chapters .chapter-tab:nth-child(even):focus-visible::before{transform:scale(-1,1)}
+.study-chapters .chapter-tab:not(.current):hover::before,
+.study-chapters .chapter-tab:not(.current):focus-visible::before,
+.chapter-pager .chapter-pager-link:not(.is-disabled):hover::before,
+.chapter-pager .chapter-pager-link:not(.is-disabled):focus-visible::before{opacity:var(--study-ink-hover)}
+.study-chapters .chapter-tab.current .chapter-tab-title,
+.study-chapters .chapter-tab.current .chapter-tab-number{color:var(--study-ink-active-text);font-weight:600}
+.chapter-pager .chapter-pager-link{position:relative}
+.chapter-pager .chapter-pager-link.is-disabled{background:none;box-shadow:none}
+.study-tabs.three-tabs button:focus-visible,
+.study-chapters .chapter-tab:focus-visible,
+.chapter-pager .chapter-pager-link:not(.is-disabled):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+@media(max-width:650px){.study-chapters .chapter-tab{padding-right:27px}.study-tabs.three-tabs button::before{inset:2px}}
+@media(prefers-reduced-motion:reduce){.study-tabs.three-tabs .study-tab-indicator,.study-tabs.three-tabs button::before,.study-chapters .chapter-tab::before,.chapter-pager .chapter-pager-link::before{transition:none!important}}
+
 </style>
 </head>
 <body>
