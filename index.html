@@ -511,26 +511,68 @@ function initContextReferences(){
 }
 
 function renderLectureAudit(n){const map=lectureCoverage[n]||[];const scope={9:'The earlier reserved Chapter 9 question archive is unavailable. Slide 39 (Q9.47b; PDF p41) and slide 59 (Q9.49; PDF p61) have corresponding theory in the guide, but the exact original exercise structures are not verified. No substitute questions have been invented.',10:'The recovered workbook includes the complete supplied Q26–57 run. 10.9 is a reading topic with a synthesis exercise (Focused Problem 10.33, Part 2 PDF p27); the exact target diagram could not be inspected. 10.10 has no dedicated slide sequence in the supplied deck.',11:'The instructor overview marks 11.8, 11.9 and 11.13 with X. Section 11.11 is a review without a separate slide sequence.',12:'The supplied deck ends in 12.10; 12.11 appears in the overview but has no dedicated slides. The original Focused Problems 12.1–12.20 and transcribed lecture exercises on PDF pp6, 38 and 52–53 are in Practice. Original exercise figures on PDF pp29 and 37 could not be inspected during this audit.'}[n];const d=sourceDisclosure('chapter-toc','Lecture source coverage','PDF PAGE INDEX · REFERENCE');d.d.id='lectureSourceIndex';const p=sourceNode('p','source-note','The map tracks the main lecture topics, not a certified reproduction of every figure. PDF pages include title and overview pages. '+scope);d.body.append(p);const list=sourceNode('div','chapter-nav');for(const [id,pages,title] of map){const btn=sourceNode('button','',pages+' · '+title);btn.type='button';btn.addEventListener('click',()=>document.getElementById(id)?.scrollIntoView({behavior:reducedMotion()?'auto':'smooth'}));list.append(btn)}d.body.append(list);return d.d}
+function materiaPrismFacetSet(key,kind,variant){
+ // Stable semantic identity, so a button keeps its own composition across rerenders.
+ let seed=2166136261;
+ for(let i=0;i<key.length;i++)seed=Math.imul(seed^key.charCodeAt(i),16777619)>>>0;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ // Seven deliberately composed triangular arrangements in normalized coordinates.
+ // First two are quiet, widely separated idle accents; remaining facets assemble on hover.
+ const layouts=[
+ [[0,10,28,0,10,68],[77,12,100,0,91,66],[0,65,35,20,26,100],[12,0,43,9,27,45],[31,100,62,60,55,100],[70,0,99,2,81,42],[68,82,98,36,100,96],[13,87,47,56,39,98]],
+ [[1,70,23,100,34,48],[72,0,100,6,86,39],[0,100,5,25,22,74],[13,100,52,62,40,100],[28,9,56,0,43,36],[65,68,97,14,100,84],[75,100,100,62,100,100],[45,17,80,0,65,37]],
+ [[0,0,21,4,5,47],[69,57,100,17,94,100],[0,51,29,15,18,91],[4,87,39,100,30,55],[41,0,67,0,55,30],[61,13,100,0,79,49],[50,100,87,73,72,100],[82,51,99,0,100,72]],
+ [[0,0,35,3,16,47],[82,100,100,31,100,100],[2,8,22,52,42,0],[26,1,55,0,43,36],[1,92,30,61,21,100],[59,100,90,49,99,97],[64,0,95,2,84,29],[41,100,66,66,74,100]],
+ [[0,31,26,6,12,82],[79,4,100,37,81,80],[0,18,37,0,25,38],[0,63,30,39,22,100],[13,100,49,91,34,69],[60,2,86,0,72,36],[72,53,100,11,100,75],[71,100,100,70,100,100]],
+ [[2,83,24,100,19,40],[75,0,100,0,88,44],[0,3,24,24,9,65],[8,100,42,72,31,100],[36,0,62,0,53,24],[57,37,95,0,82,59],[66,99,100,42,94,100],[24,62,52,99,44,60]],
+ [[0,96,28,100,15,40],[83,12,100,4,98,67],[0,8,26,0,8,47],[15,100,49,58,37,100],[36,0,70,12,57,0],[65,31,100,0,86,60],[58,100,88,66,82,100],[75,75,100,47,100,97]]
+ ];
+ const palettes=[
+ ['teal','ice','sky','cyan','blue','jade','lilac','violet'],
+ ['sky','violet','blue','ice','cyan','teal','lilac','jade'],
+ ['blue','lilac','ice','teal','sky','cyan','violet','jade'],
+ ['ice','cyan','teal','sky','jade','blue','lilac','violet'],
+ ['teal','violet','cyan','ice','blue','sky','lilac','jade'],
+ ['sky','lilac','blue','cyan','ice','teal','violet','jade'],
+ ['blue','ice','teal','sky','cyan','jade','lilac','violet']
+ ];
+ const n=((variant%layouts.length)+layouts.length)%layouts.length;
+ const count=kind==='pager'?4+Math.floor(random()*2):kind==='tab'?5+Math.floor(random()*2):7+Math.floor(random()*2);
+ const palette=palettes[n],clamp=(v,hi)=>Math.max(0,Math.min(hi,v)),area=p=>Math.abs((p[2]-p[0])*(p[5]-p[1])-(p[4]-p[0])*(p[3]-p[1]))/2;
+ const facets=[];
+ for(let i=0;i<count;i++){
+  const original=layouts[n][i];
+  let normalized=original.map(v=>clamp(v+(random()-.5)*6,100));
+  if(area(normalized)<70)normalized=original;
+  const coords=normalized.map((v,k)=>Math.round(v*(k%2===0?3:.9)));
+  const cx=(coords[0]+coords[2]+coords[4])/3,cy=(coords[1]+coords[3]+coords[5])/3;
+  const points=coords[0]+','+coords[1]+' '+coords[2]+','+coords[3]+' '+coords[4]+','+coords[5];
+  const alpha=+( (i<2?.43:.20)+random()*(i<2?.13:.22) ).toFixed(3);
+  facets.push({points,color:palette[i],alpha,fromX:Math.round((cx-150)*.22+(random()-.5)*14),fromY:Math.round((cy-45)*.44+(random()-.5)*14),rotation:Math.round((random()-.5)*42),delay:Math.round(i*11+random()*45),edge:i<2});
+ }
+ return facets;
+}
 function attachMateriaPrismFragments(){
  const selectors='.study-tabs.three-tabs button,.study-chapters .chapter-tab,.chapter-pager .chapter-pager-link:not(.is-disabled)';
  const ns='http://www.w3.org/2000/svg';
- // Discrete triangular planes, not a rectangular crystal surface.
- const facets=[
-  ['0,16 54,5 32,70','teal',.60,-28,-11,-16,0,true],
-  ['5,66 76,14 128,81','sky',.35,-30,15,18,30,false],
-  ['30,8 120,4 91,49','ice',.47,-16,-18,-13,45,false],
-  ['67,88 160,42 190,89','cyan',.33,-12,22,17,65,false],
-  ['183,5 285,4 237,50','blue',.31,22,-15,14,30,false],
-  ['201,72 294,15 297,79','lilac',.52,26,11,-14,55,true],
-  ['250,87 295,42 299,87','violet',.46,25,15,14,80,false],
-  ['129,4 213,6 179,33','jade',.23,6,-17,-11,80,false]
- ];
+ const tabVariants={tabEssay:0,tabResearch:1,tabPractice:2};
  for(const el of document.querySelectorAll(selectors)){
   if(el.querySelector(':scope > .materia-prism-fragments'))continue;
+  let key,kind,variant;
+  if(el.matches('.study-tabs.three-tabs button')){
+   kind='tab';key='tab:'+el.id;variant=tabVariants[el.id]??0;
+  }else if(el.matches('.study-chapters .chapter-tab')){
+   kind='chapter';const chapter=Number(el.dataset.chapter)||9;key='chapter:'+chapter;variant=chapter-6;
+  }else{
+   kind='pager';const nav=el.closest('.chapter-pager');const position=nav?.classList.contains('chapter-pager-bottom')?'bottom':'top';const direction=el.classList.contains('next')?'next':'prev';const target=el.getAttribute('href')||'';
+   key='pager:'+position+':'+direction+':'+target;
+   variant=(position==='bottom'?4:0)+(direction==='next'?2:1);
+  }
+  const facets=materiaPrismFacetSet(key,kind,variant);
   const svg=document.createElementNS(ns,'svg');svg.setAttribute('class','materia-prism-fragments');svg.setAttribute('viewBox','0 0 300 90');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
-  for(const [points,color,alpha,x,y,rotation,delay,edge] of facets){
-   const p=document.createElementNS(ns,'polygon');p.setAttribute('points',points);if(edge)p.setAttribute('class','prism-edge');
-   p.style.setProperty('--facet-color','var(--prism-'+color+')');p.style.setProperty('--facet-alpha',String(alpha));p.style.setProperty('--from-x',x+'px');p.style.setProperty('--from-y',y+'px');p.style.setProperty('--from-r',rotation+'deg');p.style.setProperty('--facet-delay',delay+'ms');svg.append(p);
+  for(const facet of facets){
+   const p=document.createElementNS(ns,'polygon');p.setAttribute('points',facet.points);if(facet.edge)p.setAttribute('class','prism-edge');
+   p.style.setProperty('--facet-color','var(--prism-'+facet.color+')');p.style.setProperty('--facet-alpha',String(facet.alpha));p.style.setProperty('--from-x',facet.fromX+'px');p.style.setProperty('--from-y',facet.fromY+'px');p.style.setProperty('--from-r',facet.rotation+'deg');p.style.setProperty('--facet-delay',facet.delay+'ms');svg.append(p);
   }
   el.prepend(svg);
  }
