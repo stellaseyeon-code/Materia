@@ -313,8 +313,8 @@ body{font-size:16px;line-height:1.68}
 /* MATERIA / editorial keyword highlights and soft definition reveals */
 :root{--keyword-ink:#a5dff2;--keyword-wash:rgba(75,188,245,.075);--keyword-hover-wash:rgba(75,188,245,.16);--keyword-popover:color-mix(in srgb,var(--panel) 96%,var(--accent) 4%)}
 :root[data-theme="light"]{--keyword-ink:#155e78;--keyword-wash:rgba(1,153,250,.065);--keyword-hover-wash:rgba(1,153,250,.13);--keyword-popover:color-mix(in srgb,var(--panel) 98%,var(--accent) 2%)}
-.keyword{color:var(--keyword-ink);font-weight:600;text-decoration:none;cursor:help;border-radius:3px;padding-inline:.09em;background-color:var(--keyword-wash);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 180ms ease,color 180ms ease}
-.keyword:hover,.keyword:focus,.keyword.keyword-active{cursor:help;background-color:var(--keyword-hover-wash)}
+.keyword{color:var(--keyword-ink);font-weight:600;text-decoration:none;cursor:default;border-radius:3px;padding-inline:.09em;background-color:var(--keyword-wash);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 180ms ease,color 180ms ease}
+.keyword:hover,.keyword:focus,.keyword.keyword-active{cursor:default;background-color:var(--keyword-hover-wash)}
 .keyword:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 .keyword-tip{
  background:var(--keyword-popover);border:1px solid color-mix(in srgb,var(--tip-line) 65%,var(--accent) 35%);
