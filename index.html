@@ -491,10 +491,23 @@ function initContextReferences(){
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
  select.addEventListener('change',()=>{const group=shownSection;if(!group)return;const entry=bySection.get(group)[Number(select.value)];if(entry){manual={group,entry};transition(group,entry)}});
- dismiss.addEventListener('click',()=>{dismissed=shownSection||desiredSection;transition(null,null)});
+ function dismissReference(){
+   const group=shownSection||desiredSection;if(!group)return;
+   const returnFocus=rail.contains(document.activeElement);
+   const marker=(shownEntry||desiredEntry)?.marker;
+   dismissed=group;transition(null,null);
+   if(returnFocus)marker?.querySelector('summary')?.focus({preventScroll:true});
+ }
+ function onReferenceEscape(event){
+   if(event.key!=='Escape'||event.defaultPrevented||!rail.classList.contains('is-visible'))return;
+   event.preventDefault();dismissReference();
+ }
+ dismiss.addEventListener('click',dismissReference);
+ dismiss.setAttribute('aria-keyshortcuts','Escape');dismiss.title='Hide reference (Esc)';
+ document.addEventListener('keydown',onReferenceEscape);
  for(const [group,entries] of bySection)for(const entry of entries)entry.marker.addEventListener('toggle',()=>{if(entry.marker.open){dismissed=null;manual={group,entry};schedule()}});
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);mq.addEventListener?.('change',schedule);schedule();
- referenceCleanup=()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);mq.removeEventListener?.('change',schedule);cancelAnimationFrame(frame);clearTimeout(timer);rail.remove()};
+ referenceCleanup=()=>{document.removeEventListener('keydown',onReferenceEscape);removeEventListener('scroll',schedule);removeEventListener('resize',schedule);mq.removeEventListener?.('change',schedule);cancelAnimationFrame(frame);clearTimeout(timer);rail.remove()};
 }
 
 function renderLectureAudit(n){const map=lectureCoverage[n]||[];const scope={9:'The earlier reserved Chapter 9 question archive is unavailable. Slide 39 (Q9.47b; PDF p41) and slide 59 (Q9.49; PDF p61) have corresponding theory in the guide, but the exact original exercise structures are not verified. No substitute questions have been invented.',10:'The recovered workbook includes the complete supplied Q26–57 run. 10.9 is a reading topic with a synthesis exercise (Focused Problem 10.33, Part 2 PDF p27); the exact target diagram could not be inspected. 10.10 has no dedicated slide sequence in the supplied deck.',11:'The instructor overview marks 11.8, 11.9 and 11.13 with X. Section 11.11 is a review without a separate slide sequence.',12:'The supplied deck ends in 12.10; 12.11 appears in the overview but has no dedicated slides. The original Focused Problems 12.1–12.20 and transcribed lecture exercises on PDF pp6, 38 and 52–53 are in Practice. Original exercise figures on PDF pp29 and 37 could not be inspected during this audit.'}[n];const d=sourceDisclosure('chapter-toc','Lecture source coverage','PDF PAGE INDEX · REFERENCE');d.d.id='lectureSourceIndex';const p=sourceNode('p','source-note','The map tracks the main lecture topics, not a certified reproduction of every figure. PDF pages include title and overview pages. '+scope);d.body.append(p);const list=sourceNode('div','chapter-nav');for(const [id,pages,title] of map){const btn=sourceNode('button','',pages+' · '+title);btn.type='button';btn.addEventListener('click',()=>document.getElementById(id)?.scrollIntoView({behavior:reducedMotion()?'auto':'smooth'}));list.append(btn)}d.body.append(list);return d.d}
