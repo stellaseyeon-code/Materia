@@ -107,16 +107,40 @@
 @media(max-width:520px){.stage,.layout.cinema .stage{aspect-ratio:auto;height:420px;min-height:420px;padding:15px 12px}.stage h2{font-size:22px}.formula{font-size:14px}.film-top .eyebrow{font-size:9px}.film-mark{display:none}.film-focus .focus-caption{display:none}.focus-legend{padding:10px 12px;gap:8px 12px}.caption-area{padding:13px 14px;min-height:134px}.caption-area p{font-size:15px;min-height:4.6em}.controls{padding:12px}.visual.has-diagram.tall-diagram svg{min-width:540px}.stage[data-focus="off"] .visual.has-diagram.tall-diagram svg{min-width:0}}
 @media(prefers-reduced-motion:reduce){.cue-term,.visual svg text.narrated-target{transition:none!important}.visual svg .focus-outline{animation:none!important}}
 
+
+/* MATERIA / continuous virtual camera and pacing controls */
+.film-viewport{isolation:isolate}
+.visual.has-diagram,.visual.has-diagram.tall-diagram,.stage[data-focus="off"] .visual.has-diagram.tall-diagram{display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden;touch-action:none;cursor:grab}
+.visual.has-diagram.is-dragging{cursor:grabbing}
+.visual.has-diagram figure,.visual.has-diagram.tall-diagram figure,.stage[data-focus="off"] .visual.has-diagram.tall-diagram figure{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;margin:0}
+.visual.has-diagram svg,.visual.has-diagram.tall-diagram svg,.stage[data-focus="off"] .visual.has-diagram.tall-diagram svg{display:block;flex:none;width:100%;height:100%;min-width:0;max-width:100%;max-height:100%;aspect-ratio:auto!important;overflow:hidden}
+.camera-hud{position:absolute;top:9px;right:9px;z-index:2;display:flex;gap:7px;align-items:center;font:10px/1.4 monospace;letter-spacing:.055em;color:var(--muted);pointer-events:none}
+.camera-hud span{background:var(--film-glass);padding:4px 6px;border-radius:3px;backdrop-filter:blur(6px)}
+.camera-hud[hidden]{display:none}
+.camera-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:start;border-top:1px solid var(--line);padding-top:11px}
+.camera-slider{display:flex;flex-direction:column;gap:6px;min-width:0}
+.camera-slider-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.camera-slider output{color:var(--fg);font:12px monospace;white-space:nowrap}
+.camera-slider input[type=range]{display:block;width:100%;min-width:0;accent-color:var(--accent);cursor:pointer;height:4px;margin:7px 0}
+.camera-slider .range-ends{display:flex;justify-content:space-between;font:10px monospace;color:var(--muted)}
+.camera-slider .range-ends span{white-space:nowrap}
+.camera-hint{font-size:11px;line-height:1.5;color:var(--muted);grid-column:1/-1}
+.timeline input{height:6px;accent-color:var(--accent)}
+.timeline input:focus-visible,.camera-slider input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.toolbar button.camera-fit{color:var(--accent)}
+@media(max-width:520px){.camera-controls{gap:12px;grid-template-columns:1fr}.camera-hud{top:6px;right:6px;font-size:9px}.camera-hint{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.visual.has-diagram{scroll-behavior:auto!important}}
+
 </style></head>
 <body><header><a class="brand" href="./">materia<span>.</span></a><div class="header-links"><a id="guide" href="./#attraction/research">← Concept guide</a><button id="theme" type="button" aria-label="Toggle light or dark mode">Theme</button></div></header>
 <main><div class="eyebrow" id="chapterMeta">ORGANIC CHEMISTRY / MOTION LECTURES</div><h1 id="chapterTitle">Concept lectures</h1><p class="muted" id="chapterSubtitle"></p><nav class="chapter-nav" id="chapterLinks" aria-label="Chapter lectures"></nav>
 <div class="layout"><section class="player" aria-label="Animated lecture player">
-<div class="stage" id="stage" data-focus="on"><div class="film-top"><div><div class="eyebrow" id="sectionName"></div><div class="stage-source" id="source"></div></div><span class="film-mark">MATERIA / FIELD NOTES</span></div><h2 id="sceneTitle"></h2><div class="formula" id="formula"></div><div class="film-viewport"><div class="visual" id="visual" tabindex="0" aria-label="Chemistry illustration; scroll to inspect"></div></div><div class="visual-credit" id="visualCredit"></div><div class="film-bottom"><div class="film-focus" id="filmFocus" data-role="focus"><span class="focus-dot"></span><span class="focus-caption" id="focusRole">Concept</span><span id="focusTerm">Molecular overview</span></div><span class="film-scene" id="filmScene"></span></div></div>
+<div class="stage" id="stage" data-focus="on"><div class="film-top"><div><div class="eyebrow" id="sectionName"></div><div class="stage-source" id="source"></div></div><span class="film-mark">MATERIA / FIELD NOTES</span></div><h2 id="sceneTitle"></h2><div class="formula" id="formula"></div><div class="film-viewport"><div class="visual" id="visual" tabindex="0" aria-label="Chemistry illustration. Drag to pan, use plus or minus to zoom, and zero to fit."></div><div class="camera-hud" id="cameraHud" hidden aria-hidden="true"><span id="cameraMode">AUTO</span><span id="cameraReadout">1.00×</span></div></div><div class="visual-credit" id="visualCredit"></div><div class="film-bottom"><div class="film-focus" id="filmFocus" data-role="focus"><span class="focus-dot"></span><span class="focus-caption" id="focusRole">Concept</span><span id="focusTerm">Molecular overview</span></div><span class="film-scene" id="filmScene"></span></div></div>
 <div class="focus-legend" aria-label="Narration highlight colors"><span data-role="donor"><i></i>Electron donor</span><span data-role="center"><i></i>Reaction center</span><span data-role="leaving"><i></i>Leaving / cleavage</span><span data-role="bond"><i></i>Bond / product</span><span data-role="focus"><i></i>Concept focus</span></div>
 <div class="caption-area" id="captionArea" data-captions="on"><div class="eyebrow"><span>ENGLISH NARRATION</span><span id="sceneCount"></span></div><p id="caption" lang="en"></p><div class="cue-footer"><span id="cueCount"></span><div class="cue-track"><span id="cueProgress"></span></div></div></div>
-<div class="controls"><div class="timeline"><span class="time" id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Seek lecture timeline"><span class="time" id="total">0:00</span></div><div class="toolbar"><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="play" class="primary">Play</button><button type="button" id="next" aria-label="Next scene">→</button><button type="button" id="voice" aria-pressed="true">Voice on</button><button type="button" id="cc" aria-pressed="true">CC on</button><button type="button" id="focusToggle" aria-pressed="true" title="Follow narration or fit the complete diagram">Focus on</button><button type="button" id="cinema" aria-pressed="false" title="Widen the lecture player">Cinema</button><label>Speed <select id="speed"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><button type="button" id="restart">Restart</button></div><div class="voice-control"><label for="voiceSelect">Narrator</label><select id="voiceSelect" aria-label="English narrator voice"><option value="">Automatic English voice</option></select></div><div class="muted" id="voiceStatus" style="font-size:12px" role="status"></div></div><details class="transcript"><summary>Read full scene transcript</summary><p id="transcriptText" lang="en"></p></details>
+<div class="controls"><div class="timeline"><span class="time" id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Seek lecture timeline"><span class="time" id="total">0:00</span></div><div class="toolbar"><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="play" class="primary">Play</button><button type="button" id="next" aria-label="Next scene">→</button><button type="button" id="voice" aria-pressed="true">Voice on</button><button type="button" id="cc" aria-pressed="true">CC on</button><button type="button" id="focusToggle" aria-pressed="true" title="Follow narration or fit the complete diagram">Focus on</button><button type="button" id="cinema" aria-pressed="false" title="Widen the lecture player">Cinema</button><button type="button" id="cameraAuto" aria-pressed="true" title="Automatically pan and zoom to the narrated structure">Auto camera</button><button type="button" id="cameraFit" class="camera-fit" title="Show the entire diagram">Fit</button><button type="button" id="restart">Restart</button></div><div class="camera-controls"><div class="camera-slider"><div class="camera-slider-head"><label for="speed">Playback speed</label><output id="speedValue" for="speed">0.85×</output></div><input type="range" id="speed" min="0.5" max="1.5" step="0.05" value="0.85" aria-label="Playback speed"><div class="range-ends"><span>0.50×</span><span>1.50×</span></div></div><div class="camera-slider"><div class="camera-slider-head"><label for="zoom">Camera zoom</label><output id="zoomValue" for="zoom">2.10× max</output></div><input type="range" id="zoom" min="1" max="3.5" step="0.1" value="2.1" aria-label="Camera zoom"><div class="range-ends"><span>Wide · 1×</span><span>Close · 3.5×</span></div></div><div class="camera-hint" id="cameraHint">Auto camera follows the narration. The zoom slider controls maximum magnification; drag the diagram for manual framing.</div></div><div class="voice-control"><label for="voiceSelect">Narrator</label><select id="voiceSelect" aria-label="English narrator voice"><option value="">Automatic English voice</option></select></div><div class="muted" id="voiceStatus" style="font-size:12px" role="status"></div></div><details class="transcript"><summary>Read full scene transcript</summary><p id="transcriptText" lang="en"></p></details>
 </section><aside class="playlist"><h2>Lecture sections</h2><ol id="sections"></ol><p class="note">Choose any section to start its scenes. The lecture continues through the remaining sections. Select Play to begin. Choose an available English narrator for the most natural voice on your device.</p></aside></div>
-<p class="note">Original animated concept review based on the supplied Chapter 9–12 lecture outline. These are study explanations, not instructor-recorded videos or replacements for the original problem sets. Page references identify the corresponding lecture PDF ranges. English narration is synthesized by your browser; voice quality varies by device. The complete English transcript and color-coded captions remain available without audio. Diagram labels follow curated narration cues. Word timing uses browser speech-boundary events when available and estimated timing otherwise. Turn Focus off to fit the full diagram; scroll to inspect a tall figure.</p>
+<p class="note">Original animated concept review based on the supplied Chapter 9–12 lecture outline. These are study explanations, not instructor-recorded videos or replacements for the original problem sets. Page references identify the corresponding lecture PDF ranges. English narration is synthesized by your browser; voice quality varies by device. The complete English transcript and color-coded captions remain available without audio. Diagram labels follow curated narration cues. Word timing uses browser speech-boundary events when available and estimated timing otherwise. The virtual camera smoothly pans and zooms to mapped diagram labels. Use the zoom and playback-speed sliders, drag to pan manually, or select Fit to inspect the complete structure. Seeking with narration resumes at the nearest word; the timeline is estimated.</p>
 </main><script src="./lecture-data.js"></script><script src="./lecture-visuals.js"></script><script src="./lecture-focus.js"></script><script>
 function makeStereoAudit(n){
  const out=[], ink="var(--fg)", accent="var(--accent)", muted="var(--muted)", warn="var(--accent2)";
@@ -267,7 +291,7 @@ for(const [id,title,source,steps] of unit.sections){
  sections.push({id,title,source,first,end:scenes.length,duration:duration-scenes[first].start});
 }
 const index=sections.find(s=>s.id===params.get("section"))?.first??0;
-let current=index,offset=0,cueIndex=0,playing=false,frame=0,previous=0,voiceSupported=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined",voiceOn=voiceSupported,captions=true,speechToken=0,voiceRunning=false,cueFinished=false,gap=0,speed=1,ended=false,utterance=null,hold=0,selectedVoice=null,voiceList=[];
+let current=index,offset=0,cueIndex=0,playing=false,frame=0,previous=0,voiceSupported=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined",voiceOn=voiceSupported,captions=true,speechToken=0,voiceRunning=false,cueFinished=false,gap=0,speed=0.85,ended=false,utterance=null,hold=0,selectedVoice=null,voiceList=[];
 const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 const ns="http://www.w3.org/2000/svg";
 const colors={ink:"var(--fg)",accent:"var(--accent)",warn:"var(--accent2)",muted:"var(--muted)"};
@@ -309,6 +333,176 @@ const genericDirections=[
 ];
 let focusEnabled=true,cinemaEnabled=false,cueMarks=[],spokenSpans=[],lastSpoken=-2,lastVisualKey="",focusChar=0,hasSpeechBoundary=false,narrationStarted=false;
 const normalizeLabel=t=>String(t).trim().replace(/\s+/g," ");
+function cameraFit(base,viewportWidth,viewportHeight){
+ const ratio=Math.max(.1,viewportWidth/Math.max(1,viewportHeight));
+ const w=Math.max(base.w,base.h*ratio),h=w/ratio;
+ return {x:base.x+(base.w-w)/2,y:base.y+(base.h-h)/2,w,h};
+}
+function boundedShot(fit,cx,cy,zoom){
+ const z=Math.max(1,Math.min(3.5,Number(zoom)||1));
+ const w=fit.w/z,h=fit.h/z;
+ return {x:Math.max(fit.x,Math.min(fit.x+fit.w-w,cx-w/2)),y:Math.max(fit.y,Math.min(fit.y+fit.h-h,cy-h/2)),w,h};
+}
+function focusShot(base,fit,target,zoom){
+ if(!target)return {...fit};
+ const px=Math.max(24,base.w*.11),py=Math.max(20,base.h*.065);
+ const limit=Math.min(fit.w/Math.max(1,target.w+2*px),fit.h/Math.max(1,target.h+2*py));
+ return boundedShot(fit,target.x+target.w/2,target.y+target.h/2,Math.max(1,Math.min(zoom,limit)));
+}
+
+
+let cameraSvg=null,cameraBase=null,cameraWide=null,cameraCurrent=null,cameraGoal=null,cameraTarget=null,cameraFrame=0,cameraLast=0,cameraAuto=true,cameraZoom=2.1,cameraSize=[0,0],cameraDrag=null,manualZoom=1;
+const cameraReduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cameraClamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function viewBoxString(b){return [b.x,b.y,b.w,b.h].map(x=>Number(x.toFixed(4))).join(" ")}
+function syncCameraControls(){
+ const available=!!cameraSvg;
+ $("cameraHud").hidden=!available;
+ $("cameraMode").textContent=cameraAuto?"AUTO":"MANUAL";
+ $("cameraAuto").disabled=!available;$("cameraFit").disabled=!available;$("zoom").disabled=!available;
+ $("cameraAuto").setAttribute("aria-pressed",String(cameraAuto));
+ $("cameraAuto").textContent=cameraAuto?"Auto camera":"Manual camera";
+ const z=cameraAuto?cameraZoom:manualZoom;
+ $("zoom").value=String(z);
+ $("zoomValue").textContent=z.toFixed(2)+"×"+(cameraAuto?" max":"");
+ $("zoom").setAttribute("aria-valuetext",z.toFixed(2)+" times"+(cameraAuto?" maximum":""));
+ $("cameraHint").textContent=cameraAuto?"Auto camera follows the narration. The zoom slider sets its maximum magnification; drag the diagram to frame it manually.":"Manual framing. Drag to pan, adjust the zoom slider, or select Auto camera to follow narration again.";
+}
+function drawCamera(b){
+ if(!cameraSvg?.isConnected||!b)return;
+ cameraSvg.setAttribute("viewBox",viewBoxString(b));
+ $("cameraReadout").textContent=(cameraWide.w/b.w).toFixed(2)+"×";
+}
+function cancelCameraAnimation(){if(cameraFrame)cancelAnimationFrame(cameraFrame);cameraFrame=0;cameraLast=0}
+function animateCamera(ts){
+ cameraFrame=0;
+ if(!cameraSvg?.isConnected||!cameraCurrent||!cameraGoal)return;
+ const dt=cameraLast?Math.max(1,Math.min(50,ts-cameraLast)):16;cameraLast=ts;
+ const alpha=1-Math.exp(-dt/245);
+ let remaining=0;
+ for(const k of ["x","y","w","h"]){const delta=cameraGoal[k]-cameraCurrent[k];cameraCurrent[k]+=delta*alpha;remaining=Math.max(remaining,Math.abs(delta))}
+ if(remaining<Math.max(.15,cameraWide.w*.0006)){cameraCurrent={...cameraGoal};cameraLast=0;drawCamera(cameraCurrent);return}
+ drawCamera(cameraCurrent);cameraFrame=requestAnimationFrame(animateCamera);
+}
+function moveCamera(goal,immediate=false){
+ if(!cameraSvg?.isConnected||!goal||![goal.x,goal.y,goal.w,goal.h].every(Number.isFinite))return;
+ cameraGoal={...goal};
+ if(!cameraCurrent||immediate||cameraReduced()){
+  cancelCameraAnimation();cameraCurrent={...cameraGoal};drawCamera(cameraCurrent);return;
+ }
+ const diff=Math.max(...["x","y","w","h"].map(k=>Math.abs(cameraGoal[k]-cameraCurrent[k])));
+ if(diff<.1){cancelCameraAnimation();cameraCurrent={...cameraGoal};drawCamera(cameraCurrent);return}
+ if(!cameraFrame){cameraLast=0;cameraFrame=requestAnimationFrame(animateCamera)}
+}
+function refreshCameraFrame(force=false){
+ if(!cameraSvg?.isConnected||!cameraBase)return;
+ const v=$("visual"),w=v.clientWidth,h=v.clientHeight;
+ if(w<1||h<1)return;
+ if(!force&&cameraSize[0]===w&&cameraSize[1]===h)return;
+ const old=cameraCurrent&&{...cameraCurrent};
+ cameraSize=[w,h];cameraWide=cameraFit(cameraBase,w,h);
+ // Preserve the selected point when the cinema viewport or browser is resized.
+ if(cameraAuto){moveCamera(focusShot(cameraBase,cameraWide,cameraTarget,cameraZoom),true)}
+ else{
+  const cx=old?old.x+old.w/2:cameraWide.x+cameraWide.w/2,cy=old?old.y+old.h/2:cameraWide.y+cameraWide.h/2;
+  moveCamera(boundedShot(cameraWide,cx,cy,manualZoom),true)
+ }
+}
+function resetCamera(){
+ cancelCameraAnimation();cameraSvg=null;cameraBase=null;cameraWide=null;cameraCurrent=null;cameraGoal=null;cameraTarget=null;cameraSize=[0,0];cameraDrag=null;$("visual").classList.remove("is-dragging");syncCameraControls();
+}
+function attachCamera(svg){
+ const b=svg.getAttribute("viewBox")?.split(/[\s,]+/).map(Number);
+ if(b?.length!==4||!b.every(Number.isFinite)||b[2]<=0||b[3]<=0)return;
+ cameraSvg=svg;cameraBase={x:b[0],y:b[1],w:b[2],h:b[3]};
+ svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+ svg.style.width="100%";svg.style.height="100%";
+ cameraCurrent=null;cameraGoal=null;cameraTarget=null;cameraSize=[0,0];
+ if(!cameraAuto)manualZoom=1;
+ refreshCameraFrame(true);syncCameraControls();
+}
+function getCameraTarget(svg,els){
+ if(!svg.getScreenCTM||!svg.createSVGPoint)return null;
+ let inv;try{inv=svg.getScreenCTM()?.inverse()}catch(e){return null}if(!inv)return null;
+ const bounds=[];
+ for(const el of els){
+  const r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)continue;
+  for(const [x,y] of [[r.left,r.top],[r.right,r.bottom],[r.left,r.bottom],[r.right,r.top]]){
+   const pt=svg.createSVGPoint();pt.x=x;pt.y=y;const p=pt.matrixTransform(inv);
+   if(Number.isFinite(p.x)&&Number.isFinite(p.y))bounds.push(p);
+  }
+ }
+ if(!bounds.length)return null;
+ const left=Math.max(cameraBase.x,Math.min(...bounds.map(x=>x.x))),top=Math.max(cameraBase.y,Math.min(...bounds.map(x=>x.y)));
+ const right=Math.min(cameraBase.x+cameraBase.w,Math.max(...bounds.map(x=>x.x))),bottom=Math.min(cameraBase.y+cameraBase.h,Math.max(...bounds.map(x=>x.y)));
+ return right>left&&bottom>top?{x:left,y:top,w:right-left,h:bottom-top}:null;
+}
+function followCamera(svg,labels){
+ if(svg!==cameraSvg||!cameraWide)return;
+ const target=getCameraTarget(svg,labels);if(!target)return;
+ cameraTarget=target;
+ if(cameraAuto&&focusEnabled)moveCamera(focusShot(cameraBase,cameraWide,target,cameraZoom));
+}
+function setAutoCamera(v){
+ cameraAuto=!!v;if(!cameraSvg){syncCameraControls();return}
+ if(cameraAuto){
+  if(!focusEnabled){focusEnabled=true;$("stage").dataset.focus="on";$("focusToggle").textContent="Focus on";$("focusToggle").setAttribute("aria-pressed","true");lastVisualKey="";paintFocus(focusChar,true)}
+  moveCamera(focusShot(cameraBase,cameraWide,cameraTarget,cameraZoom));
+ }else{
+  cancelCameraAnimation();cameraGoal=cameraCurrent?{...cameraCurrent}:null;
+  manualZoom=cameraWide&&cameraCurrent?cameraClamp(cameraWide.w/cameraCurrent.w,1,3.5):1;
+ }
+ syncCameraControls();
+}
+function fitFullDiagram(){
+ if(!cameraSvg||!cameraWide)return;cameraAuto=false;manualZoom=1;moveCamera(cameraWide);syncCameraControls();
+}
+function setCameraZoom(z){
+ z=cameraClamp(z,1,3.5);
+ if(cameraAuto){
+  cameraZoom=z;try{localStorage.setItem("materia-lecture-camera-zoom",String(z))}catch(e){}
+  if(cameraWide)moveCamera(focusShot(cameraBase,cameraWide,cameraTarget,cameraZoom));
+ }else{
+  manualZoom=z;if(cameraWide&&cameraCurrent)moveCamera(boundedShot(cameraWide,cameraCurrent.x+cameraCurrent.w/2,cameraCurrent.y+cameraCurrent.h/2,z));
+ }
+ syncCameraControls();
+}
+const cameraVisual=$("visual");
+cameraVisual.addEventListener("pointerdown",e=>{
+ if(!cameraSvg||!cameraCurrent||e.button!==0||!e.isPrimary)return;
+ cameraDrag={id:e.pointerId,x:e.clientX,y:e.clientY,active:false};
+ try{cameraVisual.setPointerCapture(e.pointerId)}catch(err){}
+});
+cameraVisual.addEventListener("pointermove",e=>{
+ if(!cameraDrag||cameraDrag.id!==e.pointerId||!cameraCurrent||!cameraWide)return;
+ const dx=e.clientX-cameraDrag.x,dy=e.clientY-cameraDrag.y;
+ if(!cameraDrag.active){
+  if(Math.hypot(dx,dy)<4)return;
+  setAutoCamera(false);cameraDrag.active=true;cameraVisual.classList.add("is-dragging");
+ }
+ cameraDrag.x=e.clientX;cameraDrag.y=e.clientY;e.preventDefault();
+ const sx=cameraCurrent.w/Math.max(1,cameraVisual.clientWidth),sy=cameraCurrent.h/Math.max(1,cameraVisual.clientHeight);
+ moveCamera(boundedShot(cameraWide,cameraCurrent.x+cameraCurrent.w/2-dx*sx,cameraCurrent.y+cameraCurrent.h/2-dy*sy,manualZoom),true);
+});
+function endCameraDrag(e){if(cameraDrag?.id!==e.pointerId)return;cameraDrag=null;cameraVisual.classList.remove("is-dragging")}
+cameraVisual.addEventListener("pointerup",endCameraDrag);cameraVisual.addEventListener("pointercancel",endCameraDrag);cameraVisual.addEventListener("lostpointercapture",endCameraDrag);
+cameraVisual.addEventListener("keydown",e=>{
+ if(!cameraSvg||!cameraCurrent||!cameraWide)return;
+ if(e.key==="0"){e.preventDefault();e.stopPropagation();fitFullDiagram();return}
+ if(e.key==="+"||e.key==="="||e.key==="-"){e.preventDefault();e.stopPropagation();if(cameraAuto)setAutoCamera(false);setCameraZoom(manualZoom+(e.key==="-"?-.1:.1));return}
+ const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(!delta)return;
+ e.preventDefault();e.stopPropagation();if(cameraAuto)setAutoCamera(false);
+ moveCamera(boundedShot(cameraWide,cameraCurrent.x+cameraCurrent.w/2+delta[0]*cameraCurrent.w*.12,cameraCurrent.y+cameraCurrent.h/2+delta[1]*cameraCurrent.h*.12,manualZoom));
+});
+if(typeof ResizeObserver==="function"){const cameraObserver=new ResizeObserver(()=>refreshCameraFrame());cameraObserver.observe(cameraVisual)}
+else window.addEventListener("resize",()=>refreshCameraFrame());
+try{const z=Number(localStorage.getItem("materia-lecture-camera-zoom"));if(z>=1&&z<=3.5)cameraZoom=z;const saved=Number(localStorage.getItem("materia-lecture-speed"));if(saved>=.5&&saved<=1.5)speed=saved}catch(e){}
+$("cameraAuto").onclick=()=>setAutoCamera(!cameraAuto);
+$("cameraFit").onclick=()=>fitFullDiagram();
+$("zoom").oninput=e=>setCameraZoom(Number(e.target.value));
+syncCameraControls();
+
 function makeCueMarks(key,text){
  const all=[];
  const collect=(rules,explicit)=>{for(const [pattern,role,targets] of rules){
@@ -367,23 +561,8 @@ function applyDiagramFocus(mark){
  if(!labels.length)return;
  for(const el of labels){el.classList.add("narrated-target");el.setAttribute("data-role",mark.role)}
  addFocusOutlines(svg,labels,mark.role);
- // Pan only to existing labels; do not crop, redraw, rotate, or relabel chemical structures.
- if(v.classList.contains("tall-diagram")){
-  requestAnimationFrame(()=>{
-   if(signature!==lastVisualKey||!focusEnabled||!labels[0].isConnected)return;
-   const viewport=v.getBoundingClientRect();
-   const rects=labels.map(el=>el.getBoundingClientRect()).filter(x=>x.width>0&&x.height>0);
-   if(!rects.length||!viewport.height)return;
-   const top=Math.min(...rects.map(x=>x.top)),bottom=Math.max(...rects.map(x=>x.bottom));
-   const left=Math.min(...rects.map(x=>x.left)),right=Math.max(...rects.map(x=>x.right));
-   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-   const target=bottom-top>viewport.height*.70||right-left>viewport.width*.8?rects[0]:{top,bottom,left,right};
-   let nextTop=v.scrollTop,nextLeft=v.scrollLeft;
-   if(target.top<viewport.top+12||target.bottom>viewport.bottom-12)nextTop+=((target.top+target.bottom)/2-(viewport.top+viewport.height*.48));
-   if(target.left<viewport.left+10||target.right>viewport.right-10)nextLeft+=((target.left+target.right)/2-(viewport.left+viewport.width*.5));
-   v.scrollTo({top:Math.max(0,Math.min(v.scrollHeight-v.clientHeight,nextTop)),left:Math.max(0,Math.min(v.scrollWidth-v.clientWidth,nextLeft)),behavior:reduced?"auto":"smooth"});
-  })
- }
+ // The camera tracks only curated labels and preserves the SVG chemistry geometry.
+ followCamera(svg,labels);
 }
 function paintFocus(charIndex,force=false){
  focusChar=Math.max(0,charIndex);
@@ -422,7 +601,7 @@ function render(){
  const s=scenes[current],v=$("visual"),stage=$("stage");
  $("sectionName").textContent=s.title;$("source").textContent=s.source;$("sceneTitle").textContent=s.heading;$("formula").textContent=s.equation;$("sceneCount").textContent=String(current+1).padStart(2,"0")+" / "+scenes.length;
  $("transcriptText").textContent=s.narration;
- v.replaceChildren();v.scrollTop=0;v.scrollLeft=0;v.classList.remove("tall-diagram");lastVisualKey="";
+ resetCamera();v.replaceChildren();v.scrollTop=0;v.scrollLeft=0;v.classList.remove("tall-diagram");lastVisualKey="";
  $("filmScene").textContent="SCENE "+String(current+1).padStart(2,"0")+" / "+scenes.length;
  const supplied=extra[s.key];
  const markup=s.diagram&&(diagrams[s.diagram]||customVisual(s.diagram))||supplied?.svg;
@@ -439,6 +618,7 @@ function prepareVisual(v){
  // Keep original bonds and arrows intact; animate a non-chemical halo along existing arrow paths only.
  const paths=[...svg.querySelectorAll("path[marker-end]")].filter(p=>!p.closest("defs"));
  paths.forEach((p,i)=>{p.classList.add("narrative-arrow");p.style.setProperty("--flow-delay",(i*.19)+"s")});
+ attachCamera(svg);
 }
 function renderCue(){
  const s=scenes[current],cue=s.cues[cueIndex];clearDiagramFocus();buildNarrationCaption(cue?.text||s.narration);
@@ -449,7 +629,31 @@ function renderCue(){
  const showThrough=s.cues.length===1?max:Math.round(max*cueIndex/(s.cues.length-1));
  for(const tile of tiles)tile.classList.toggle("future-step",Number(tile.dataset.reveal)>showThrough);
 }
-function updateClock(){const t=Math.min(duration,scenes[current].start+offset);$("seek").value=String(Math.floor(t));$("elapsed").textContent=fmt(t)}
+let scrubbing=false,resumeAfterScrub=false;
+function updateClock(){
+ if(scrubbing)return;
+ const t=Math.max(0,Math.min(duration,scenes[current].start+offset));$("seek").value=String(Math.floor(t));$("elapsed").textContent=fmt(t);$("seek").setAttribute("aria-valuetext",fmt(t)+" of "+fmt(duration));
+}
+function cueCharAtOffset(){
+ const cue=scenes[current].cues[cueIndex];
+ return Math.floor(Math.max(0,Math.min(.999,(offset-cue.start)/Math.max(.1,cue.length)))*cue.text.length);
+}
+function restartAtWord(cue,requested){
+ let i=Math.max(0,Math.min(Math.max(0,cue.text.length-1),Math.floor(requested)||0));
+ while(i>0&&!/\s/.test(cue.text[i-1]))i--;
+ return i;
+}
+function syncSpeed(){
+ $("speed").value=String(speed);$("speedValue").textContent=speed.toFixed(2)+"×";$("speed").setAttribute("aria-valuetext",speed.toFixed(2)+" times");
+ const mins=Math.ceil(duration/Math.max(.5,speed)/60);
+ $("chapterSubtitle").textContent=unit.subtitle+" · "+sections.length+" sections · ~"+mins+" min at "+speed.toFixed(2)+"×";
+}
+function seekTo(t,keep=playing){
+ t=Math.max(0,Math.min(duration,Number(t)||0));
+ const i=scenes.findIndex(s=>t<s.start+s.length),j=i<0?scenes.length-1:i;
+ selectScene(j,keep,Math.min(scenes[j].length-.001,Math.max(0,t-scenes[j].start)));
+}
+
 function voiceScore(v){
  const name=v.name.toLowerCase(),lang=v.lang.toLowerCase();
  return (/natural|neural|premium|enhanced/.test(name)?100:0)+(/google|ava|allison|samantha|daniel|serena|jenny|aria|guy|andrew|emma/.test(name)?15:0)+(lang==="en-us"?12:lang==="en-gb"?10:5)+(v.default?3:0);
@@ -470,20 +674,22 @@ function stopSpeech(){
  speechToken++;voiceRunning=false;utterance=null;cueFinished=false;gap=0;hold=0;
  if(voiceSupported){try{speechSynthesis.cancel()}catch(e){}}
 }
-function speakCue(){
+function speakCue(fromChar=0){
  stopSpeech();
  if(!playing||!voiceOn)return;
  const cue=scenes[current].cues[cueIndex];if(!cue)return;
- resetFocusTiming();clearDiagramFocus();paintFocus(0,true);
+ const start=restartAtWord(cue,fromChar);
+ offset=cue.start+cue.length*(start/Math.max(1,cue.text.length));
+ resetFocusTiming();clearDiagramFocus();paintFocus(start,true);updateClock();
  const token=++speechToken;
  try{
-  const u=new SpeechSynthesisUtterance(cue.text);utterance=u;u.lang=selectedVoice?.lang||"en-US";
+  const u=new SpeechSynthesisUtterance(cue.text.slice(start));utterance=u;u.lang=selectedVoice?.lang||"en-US";
   if(selectedVoice)u.voice=selectedVoice;
   u.rate=.94*speed;u.pitch=1;u.volume=1;
   voiceRunning=true;
   u.onstart=()=>{if(token===speechToken){narrationStarted=true;$("voiceStatus").textContent="English narration · "+(selectedVoice?.name||"Automatic voice")}};
-  u.onboundary=e=>{if(token!==speechToken||!Number.isFinite(e.charIndex)||e.name==="sentence")return;narrationStarted=true;hasSpeechBoundary=true;paintFocus(e.charIndex)};
-  u.onend=()=>{if(token===speechToken){voiceRunning=false;cueFinished=true;gap=0;paintFocus(cue.text.length)}};
+  u.onboundary=e=>{if(token!==speechToken||!Number.isFinite(e.charIndex)||e.name==="sentence")return;narrationStarted=true;hasSpeechBoundary=true;paintFocus(start+e.charIndex)};
+  u.onend=()=>{if(token===speechToken){voiceRunning=false;cueFinished=true;gap=0;offset=cue.start+cue.length;paintFocus(cue.text.length)}};
   u.onerror=e=>{if(token!==speechToken)return;voiceRunning=false;cueFinished=false;voiceOn=false;$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="English audio unavailable. Continuing with synchronized text; select a different voice to retry."};
   speechSynthesis.speak(u);
  }catch(e){voiceRunning=false;voiceOn=false;$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="Audio unavailable. Captions continue."}
@@ -491,13 +697,13 @@ function speakCue(){
 function setPlaying(v){
  playing=v;$("play").textContent=v?"Pause":"Play";$("stage").classList.toggle("is-playing",v);
  if(!v){cancelAnimationFrame(frame);frame=0;previous=0;stopSpeech()}
- else{previous=0;if(voiceOn){offset=scenes[current].cues[cueIndex].start;speakCue()}if(!frame)frame=requestAnimationFrame(tick)}
+ else{previous=0;if(voiceOn){speakCue(hasSpeechBoundary?focusChar:cueCharAtOffset())}if(!frame)frame=requestAnimationFrame(tick)}
 }
 function selectScene(i,keep=playing,seekOffset=0){
  stopSpeech();current=Math.max(0,Math.min(scenes.length-1,i));const s=scenes[current];
  const found=s.cues.findIndex(c=>seekOffset<c.start+c.length);
- cueIndex=found<0?s.cues.length-1:found;offset=s.cues[cueIndex].start;ended=false;render();
- if(keep){playing=true;$("play").textContent="Pause";$("stage").classList.add("is-playing");speakCue();if(!frame)frame=requestAnimationFrame(tick)}
+ cueIndex=found<0?s.cues.length-1:found;offset=Math.max(s.cues[cueIndex].start,Math.min(s.cues[cueIndex].start+s.cues[cueIndex].length-.001,seekOffset));ended=false;render();paintFocus(cueCharAtOffset(),true);
+ if(keep){playing=true;$("play").textContent="Pause";$("stage").classList.add("is-playing");speakCue(cueCharAtOffset());if(!frame)frame=requestAnimationFrame(tick)}
  else setPlaying(false);
 }
 function advanceCue(){
@@ -509,14 +715,14 @@ function advanceCue(){
 function tick(ts){
  frame=0;if(!playing)return;
  const dt=previous?Math.min((ts-previous)/1000,.25):0;previous=ts;
- const cue=scenes[current].cues[cueIndex],end=cue.start+cue.length;offset=Math.min(end,offset+dt*speed);updateNarrationFocus();
+ const cue=scenes[current].cues[cueIndex],end=cue.start+cue.length;if(!voiceOn||narrationStarted||cueFinished)offset=Math.min(end,offset+dt*speed);updateNarrationFocus();
  if(voiceOn){
-  if(cueFinished){gap+=dt;if(gap>=.19/speed)advanceCue()}
-  else if(offset>=end){hold+=dt;if(hold>25){voiceOn=false;stopSpeech();$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="Audio stopped responding. Captions continue.";advanceCue()}}
+  if(cueFinished){gap+=dt;if(gap>=.42/speed)advanceCue()}
+  else if(!narrationStarted||offset>=end){hold+=dt;if(hold>(narrationStarted?25:12)){voiceOn=false;stopSpeech();$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="Audio stopped responding. Captions continue.";if(offset>=end)advanceCue()}}else hold=0;
  }else if(offset>=end)advanceCue();
  updateClock();if(playing&&!frame)frame=requestAnimationFrame(tick);
 }
-$("chapterTitle").textContent="Chapter "+chapter+" — "+unit.title;$("chapterSubtitle").textContent=unit.subtitle+" · "+sections.length+" sections · ~"+Math.ceil(duration/60)+" min at 1×";
+$("chapterTitle").textContent="Chapter "+chapter+" — "+unit.title;syncSpeed();
 $("guide").href="./#attraction/"+unit.route;
 for(const n of Object.keys(D)){const a=document.createElement("a");a.href="?chapter="+n;a.textContent="CH "+n+" / "+D[n].title;if(Number(n)===chapter)a.setAttribute("aria-current","page");$("chapterLinks").append(a)}
 for(const sec of sections){const li=document.createElement("li"),b=document.createElement("button"),small=document.createElement("small");b.type="button";b.dataset.section=sec.id;b.textContent=sec.title;small.textContent=sec.source+" · "+fmt(sec.duration);b.append(small);b.onclick=()=>{selectScene(sec.first,playing);try{const url=new URL(location.href);url.searchParams.set("section",sec.id);history.replaceState(null,"",url)}catch(e){}};li.append(b);$("sections").append(li)}
@@ -528,18 +734,26 @@ $("voiceSelect").onchange=e=>{
  selectedVoice=voiceList.find(v=>v.voiceURI===e.target.value)||voiceList[0]||null;
  try{localStorage.setItem("materia-lecture-english-voice",selectedVoice?.voiceURI||"")}catch(e){}
  if(voiceSupported){voiceOn=true;$("voice").textContent="Voice on";$("voice").setAttribute("aria-pressed","true")}
- if(playing){offset=scenes[current].cues[cueIndex].start;speakCue()}else $("voiceStatus").textContent="Voice selected · "+(selectedVoice?.name||"Automatic English voice");
+ if(playing){speakCue(hasSpeechBoundary?focusChar:cueCharAtOffset())}else $("voiceStatus").textContent="Voice selected · "+(selectedVoice?.name||"Automatic English voice");
 };
 $("play").onclick=()=>{if(playing)setPlaying(false);else{if(ended)selectScene(index,false);setPlaying(true)}};
 $("prev").onclick=()=>selectScene(current-1,playing);$("next").onclick=()=>selectScene(current+1,playing);
 $("restart").onclick=()=>selectScene(index,playing);
-$("voice").onclick=()=>{voiceOn=!voiceOn;$("voice").textContent=voiceOn?"Voice on":"Voice off";$("voice").setAttribute("aria-pressed",String(voiceOn));if(voiceOn&&playing){offset=scenes[current].cues[cueIndex].start;speakCue()}else stopSpeech()};
+$("voice").onclick=()=>{voiceOn=!voiceOn;$("voice").textContent=voiceOn?"Voice on":"Voice off";$("voice").setAttribute("aria-pressed",String(voiceOn));if(voiceOn&&playing){speakCue(cueCharAtOffset())}else stopSpeech()};
 $("cc").onclick=()=>{captions=!captions;$("captionArea").dataset.captions=captions?"on":"off";$("cc").textContent=captions?"CC on":"CC off";$("cc").setAttribute("aria-pressed",String(captions))};
-$("speed").onchange=e=>{speed=Number(e.target.value)||1;if(playing&&voiceOn){offset=scenes[current].cues[cueIndex].start;speakCue()}};
-$("seek").onchange=e=>{const t=Number(e.target.value),i=scenes.findIndex(s=>t<s.start+s.length),j=i<0?scenes.length-1:i;selectScene(j,playing,t-scenes[j].start)};
-$("focusToggle").onclick=()=>{focusEnabled=!focusEnabled;$("stage").dataset.focus=focusEnabled?"on":"off";$("focusToggle").textContent=focusEnabled?"Focus on":"Fit diagram";$("focusToggle").setAttribute("aria-pressed",String(focusEnabled));lastVisualKey="";clearDiagramFocus();if(!focusEnabled){$("visual").scrollTop=0;$("visual").scrollLeft=0}else paintFocus(focusChar,true)};
-$("cinema").onclick=()=>{cinemaEnabled=!cinemaEnabled;document.querySelector(".layout").classList.toggle("cinema",cinemaEnabled);$("cinema").setAttribute("aria-pressed",String(cinemaEnabled));$("cinema").textContent=cinemaEnabled?"Exit cinema":"Cinema";requestAnimationFrame(()=>{lastVisualKey="";clearDiagramFocus();paintFocus(focusChar,true)})};
+$("speed").oninput=e=>{const z=Number(e.target.value)||.85;$("speedValue").textContent=z.toFixed(2)+"×";$("speed").setAttribute("aria-valuetext",z.toFixed(2)+" times")};
+$("speed").onchange=e=>{const pos=hasSpeechBoundary?focusChar:cueCharAtOffset();speed=cameraClamp(Number(e.target.value)||.85,.5,1.5);try{localStorage.setItem("materia-lecture-speed",String(speed))}catch(err){}syncSpeed();if(playing&&voiceOn)speakCue(pos)};
+const seekBar=$("seek");
+seekBar.addEventListener("pointerdown",()=>{if(scrubbing)return;resumeAfterScrub=playing;scrubbing=true;if(playing)setPlaying(false)});
+seekBar.addEventListener("input",()=>{const t=Number(seekBar.value)||0;$("elapsed").textContent=fmt(t);seekBar.setAttribute("aria-valuetext",fmt(t)+" of "+fmt(duration))});
+function commitScrub(){const keep=scrubbing?resumeAfterScrub:playing;const t=Number(seekBar.value)||0;scrubbing=false;resumeAfterScrub=false;seekTo(t,keep)}
+seekBar.addEventListener("change",commitScrub);
+seekBar.addEventListener("pointerup",()=>requestAnimationFrame(()=>{if(scrubbing)commitScrub()}));
+seekBar.addEventListener("pointercancel",()=>{if(!scrubbing)return;const resume=resumeAfterScrub;scrubbing=false;resumeAfterScrub=false;updateClock();if(resume)setPlaying(true)});
+
+$("focusToggle").onclick=()=>{focusEnabled=!focusEnabled;$("stage").dataset.focus=focusEnabled?"on":"off";$("focusToggle").textContent=focusEnabled?"Focus on":"Focus off";$("focusToggle").setAttribute("aria-pressed",String(focusEnabled));lastVisualKey="";clearDiagramFocus();if(!focusEnabled)fitFullDiagram();else{setAutoCamera(true);paintFocus(focusChar,true)}};
+$("cinema").onclick=()=>{cinemaEnabled=!cinemaEnabled;document.querySelector(".layout").classList.toggle("cinema",cinemaEnabled);$("cinema").setAttribute("aria-pressed",String(cinemaEnabled));$("cinema").textContent=cinemaEnabled?"Exit cinema":"Cinema";requestAnimationFrame(()=>{refreshCameraFrame(true);lastVisualKey="";clearDiagramFocus();paintFocus(focusChar,true)})};
 $("theme").onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("materia-theme",root.dataset.theme)}catch(e){}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&playing)setPlaying(false);if(e.target.closest("button,input,select,a,summary"))return;if(e.code==="Space"){e.preventDefault();$("play").click()}else if(e.key==="ArrowRight"){e.preventDefault();selectScene(current+1,playing)}else if(e.key==="ArrowLeft"){e.preventDefault();selectScene(current-1,playing)}});
-window.addEventListener("pagehide",()=>setPlaying(false));render();
+window.addEventListener("pagehide",()=>{setPlaying(false);cancelCameraAnimation()});render();
 </script></body></html>
