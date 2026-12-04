@@ -1,6 +1,6 @@
 # MATERIA — Chapter 9–12 coverage audit
 
-Source inventory: 238 PDF pages (66 + 31 + 27 + 61 + 53). Website revision 8fa5b51. This register is not a claim of complete coverage. Each row maps a source page to a website section. Verified evidence denotes only the specific item listed; all other elements remain open until individually confirmed. Browser rendering remains unverified. Original restricted artwork is not republished.
+Source inventory: 238 PDF pages (66 + 31 + 27 + 61 + 53). Website revision 6f8bb5b. This register is not a claim of complete coverage. Each row maps a source page to a website section. Verified evidence denotes only the specific item listed; all other elements remain open until individually confirmed. Browser rendering remains unverified. Original restricted artwork is not republished.
 
 Legend: [x] = listed specific content verified in source and implemented; [ ] = remaining element-level comparison; BLOCKED = source image unavailable for at least one item. For each page, check concepts, structures, reagents, conditions, electron arrows, stereochemistry, numeric data, examples, figures, and rendering wherever applicable. Cover/overview pages are tracked but do not require reproduction of administrative details.
 
@@ -48,7 +48,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 38 | Stereochemistry of the E2 Reaction (2) | 9.5 | — | [ ] Open |
 | 39 | Stereochemistry of the E2 Reaction (3) | 9.5 | — | [ ] Open |
 | 40 | Stereochemistry of the E2 Reaction (4) | 9.5 | [x] R,R vs R,S anti elimination outcomes | [ ] Open |
-| 41 | Stereochemistry of the E2 Reaction (5) | 9.5 | — | [ ] BLOCKED: image unavailable |
+| 41 | Stereochemistry of the E2 Reaction (5) | 9.5 | [x] Source rendered; anti Newman configuration and E product added to practice. | [ ] Open: remaining element and visual audit |
 | 42 | Multiple Products Possible for E2 Reactions | 9.5 | — | [ ] Open |
 | 43 | Regioselectivity of E2--Most Stable Alkene Isomer | 9.5 | [x] 70/30 regioselectivity | [ ] Open |
 | 44 | Regioselectivity of E2 -- Effect of base structure | 9.5 | [x] 28/72 bulky-base comparison | [ ] Open |
@@ -68,7 +68,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 58 | Product Distribution in SN1/E1 Reactions (1) | 9.6 | — | [ ] Open |
 | 59 | Product Distribution in SN1/E1 Reactions (2) | 9.6 | — | [ ] Open |
 | 60 | Rearrangements in Solvolysis (SN1/E1)---1,2-methyl shift | 9.6 | — | [ ] Open |
-| 61 | Rearrangements in Solvolysis (SN1/E1)---1,2-hydride shift | 9.6 | — | [ ] BLOCKED: image unavailable |
+| 61 | Rearrangements in Solvolysis (SN1/E1)---1,2-hydride shift | 9.6 | [x] Source rendered; direct and hydride-shift substitution/elimination pathways added to practice. | [ ] Open: remaining element and visual audit |
 | 62 | Stereochemistry of the SN1 Reaction (1) | 9.6 | — | [ ] Open |
 | 63 | Stereochemistry of the SN1 Reaction (2) | 9.6 | [x] 39.5/60.5 stereochemical distribution | [ ] Open |
 | 64 | Explaining the Observed Stereochemistry of the | 9.6 | — | [ ] Open |
@@ -89,7 +89,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 9 | Steric Effects in Transition States: | 10.1 | — | [ ] Open |
 | 10 | Free-Radical | 10.1 | [x] Eight radical formation enthalpies | [ ] Open |
 | 11 | Summary: | 10.1 | — | [ ] Open |
-| 12 | Bond-Dissociation Energies (BDE) | 10.1 | — | [ ] BLOCKED: image unavailable |
+| 12 | Bond-Dissociation Energies (BDE) | 10.1 | [x] Source rendered; BDE definition confirmed; fishhook diagram still needs comparison. | [ ] Open: remaining element and visual audit |
 | 13 | Why Peroxide Effect is not observed with HI? | 10.1 | — | [ ] Open |
 | 14 | Conversion of Internal Alkynes into trans Alkenes | 10.2 | — | [ ] Open |
 | 15 | Mechanism of Alkyne Conversion, Part 1 | 10.2 | — | [ ] Open |
@@ -139,7 +139,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 24 | Outlined Synthesis of Heptanal | 10.8 | — | [ ] Open |
 | 25 | Synthetic Network for Alkynes | 10.8 | — | [ ] Open |
 | 26 | Synthetic Network for Alkenes | 10.8 | — | [ ] Open |
-| 27 | Synthesis Question (Focused problem 10.33)ͶIn the course of the synthesis of the sex attractant of | 10.9 | — | [ ] BLOCKED: image unavailable |
+| 27 | Synthesis Question (Focused problem 10.33)ͶIn the course of the synthesis of the sex attractant of | 10.9 | [x] Source rendered; acetylide coupling and trans reduction route added to practice. | [ ] Open: remaining element and visual audit |
 ## Chapter 11 (61 pages)
 
 | PDF page | Topic | Website section | Specific verified evidence | Full element audit |
@@ -184,8 +184,8 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 38 | Mechanism of Alcohol Reaction with SOCl2 | 11.4–5 | — | [ ] Open |
 | 39 | Reactions of Alcohols with Ph3PBr2 (1) | 11.4–5 | [x] Bromocyclopentane 83% | [ ] Open |
 | 40 | Reactions of Alcohols with Ph3PBr2 (2) | 11.4–5 | [x] Phosphine oxide conjugate acid pKa | [ ] Open |
-| 41 | Reactions of Alcohols with Ph3PBr2 (3) | 11.4–5 | — | [ ] BLOCKED: image unavailable |
-| 42 | Reactions of Alcohols with Ph3PBr2 (4) | 11.4–5 | — | [ ] BLOCKED: image unavailable |
+| 41 | Reactions of Alcohols with Ph3PBr2 (3) | 11.4–5 | [x] Source rendered; SN2 inversion described; full arrow diagram remains open. | [ ] Open: remaining element and visual audit |
+| 42 | Reactions of Alcohols with Ph3PBr2 (4) | 11.4–5 | [x] Source rendered; double inversion exercise and original schematic added. | [ ] Open: remaining element and visual audit |
 | 43 | All molecules in the same box have the same oxidation number. | 11.6 | — | [ ] Open |
 | 44 | Assigning Oxidation level of Carbon Atoms | 11.6 | — | [ ] Open |
 | 45 | Writing a Balanced Half-Reaction | 11.6 | — | [ ] Open |
@@ -228,7 +228,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 17 | Mechanism of Cyclization of Halohydrins | 12.3 | — | [ ] Open |
 | 18 | Cleavage of Ethers with Primary Alkyl Groups (1) | 12.4 | — | [ ] Open |
 | 19 | Cleavage of Ethers with Primary Alkyl Groups (2) | 12.4 | — | [ ] Open |
-| 20 | Cleavage of Ethers with Primary Alkyl Groups (3) | 12.4 | — | [ ] BLOCKED: image unavailable |
+| 20 | Cleavage of Ethers with Primary Alkyl Groups (3) | 12.4 | [x] Source rendered; unsymmetrical ether cleavage products added. | [ ] Open: remaining element and visual audit |
 | 21 | Cleavage of Ethers with Tertiary Alkyl Groups | 12.4 | — | [ ] Open |
 | 22 | Ring-Opening Reactions of Epoxides under | 12.5 | — | [ ] Open |
 | 23 | Ring-Opening Reactions of Epoxides under Basic | 12.5 | — | [ ] Open |
@@ -237,7 +237,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 26 | Mechanism of Ring-Opening under Acidic | 12.5 | — | [ ] Open |
 | 27 | Mechanism of Ring-Opening under Acidic | 12.5 | — | [ ] Open |
 | 28 | Ring-Opening under Acidic Conditions (4) | 12.5 | — | [ ] Open |
-| 29 | Ring-Opening Reaction of Epoxides—Practice | 12.5 | — | [ ] BLOCKED: image unavailable |
+| 29 | Ring-Opening Reaction of Epoxides—Practice | 12.5 | [x] Source rendered; acidic/basic site and relative stereochemistry answers added. | [ ] Open: remaining element and visual audit |
 | 30 | Grignard Reagents React with Epoxides to Give | 12.5 | — | [ ] Open |
 | 31 | Applications to Organic Synthesis | 12.5 | — | [ ] Open |
 | 32 | Lithium Organocuprate Reagents | 12.5 | — | [ ] Open |
@@ -245,7 +245,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 34 | Organocuprate Reacts at Less-Substituted | 12.5 | — | [ ] Open |
 | 35 | Preparation of Glycols (1) | 12.6 | — | [ ] Open |
 | 36 | Preparation of Glycols (2) | 12.6 | — | [ ] Open |
-| 37 | Preparation of Glycols (3) | 12.6 | — | [ ] BLOCKED: image unavailable |
+| 37 | Preparation of Glycols (3) | 12.6 | [x] Source rendered; cis/trans 3-hexene syn diol stereochemistry added. | [ ] Open: remaining element and visual audit |
 | 38 | Preparation of Glycols (4) | 12.6 | [x] Meso versus racemic diol routes | [ ] Open |
 | 39 | Preparation of Glycols (5) | 12.6 | [x] Cyclopentanediol 45% | [ ] Open |
 | 40 | Oxidative Cleavage of Glycols with H5IO6 (1) | 12.6 | [x] Benzaldehyde and acetone cleavage | [ ] Open |
@@ -255,7 +255,7 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 | 44 | Intramolecular Reactions: Neighboring-Group | 12.8 | — | [ ] Open |
 | 45 | Intramolecular Reactions: Neighboring-Group | 12.8 | — | [ ] Open |
 | 46 | Epoxide Formation: An Example of Neighboring- | 12.8 | — | [ ] Open |
-| 47 | Intramolecular Reactions: Entropic Factors and | 12.8 | — | [ ] BLOCKED: image unavailable |
+| 47 | Intramolecular Reactions: Entropic Factors and | 12.8 | [x] Source rendered; translation and rotation entropy explanation present. | [ ] Open: remaining element and visual audit |
 | 48 | Intramolecular Reactions: Entropic Factors and | 12.8 | — | [ ] Open |
 | 49 | Compare Rates of Intramolecular Reactions | 12.8 | [x] Ring closure relative rates | [ ] Open |
 | 50 | Oxidation of Ethers | 12.9 | — | [ ] Open |
@@ -273,3 +273,11 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 - [ ] Every original reaction structure and arrow independently matched.
 - [ ] All original exercises verified, including blocked images.
 - [ ] Public Cloudflare deployment verified.
+
+## Direct PDF access — 2026-12-04
+
+- [x] All five original PDF files received and opened (238 pages).
+- [x] All ten formerly inaccessible pages rendered and visually examined.
+- [x] Q9.47b, Q9.49, 10.33, Chapter 11 p.42, Chapter 12 pp.29 and 37 added to practice sections with solutions.
+- [x] Unsymmetrical ether cleavage, 4-octyne yield, inductive-effect pKa data, alcohol oxidation examples and temperature-dependent solvolysis distribution expanded.
+- [ ] Full element-by-element verification of all 238 pages and browser rendering still pending. Source accessibility no longer blocks the audit.
