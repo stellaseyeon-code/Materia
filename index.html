@@ -310,6 +310,22 @@ body{font-size:16px;line-height:1.68}
 .chapter-pager .chapter-pager-link.is-disabled{background:none;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.materia-prism-fragments polygon{transition:none!important;animation:none!important}}
 
+/* MATERIA / editorial keyword highlights and soft definition reveals */
+:root{--keyword-ink:#a5dff2;--keyword-wash:rgba(75,188,245,.075);--keyword-hover-wash:rgba(75,188,245,.16);--keyword-popover:color-mix(in srgb,var(--panel) 96%,var(--accent) 4%)}
+:root[data-theme="light"]{--keyword-ink:#155e78;--keyword-wash:rgba(1,153,250,.065);--keyword-hover-wash:rgba(1,153,250,.13);--keyword-popover:color-mix(in srgb,var(--panel) 98%,var(--accent) 2%)}
+.keyword{color:var(--keyword-ink);font-weight:600;text-decoration:none;cursor:help;border-radius:3px;padding-inline:.09em;background-color:var(--keyword-wash);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 180ms ease,color 180ms ease}
+.keyword:hover,.keyword:focus,.keyword.keyword-active{cursor:help;background-color:var(--keyword-hover-wash)}
+.keyword:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.keyword-tip{
+ background:var(--keyword-popover);border:1px solid color-mix(in srgb,var(--tip-line) 65%,var(--accent) 35%);
+ border-radius:9px;padding:14px 17px;font-size:13px;line-height:1.65;
+ opacity:0;visibility:hidden;transform:translateY(4px);
+ transition:opacity 180ms ease-in,transform 180ms ease-in,visibility 0s linear 180ms,background-color 200ms ease,color 200ms ease,border-color 200ms ease;
+}
+.keyword-tip.is-visible{opacity:1;visibility:visible;transform:translateY(0);transition:opacity 240ms ease-out,transform 240ms cubic-bezier(.22,.72,.22,1),visibility 0s,background-color 200ms ease,color 200ms ease,border-color 200ms ease}
+.keyword-tip strong{font-weight:600;letter-spacing:.01em;margin-bottom:6px;color:var(--keyword-ink)}
+@media(prefers-reduced-motion:reduce){.keyword,.keyword-tip,.keyword-tip.is-visible{transition:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -704,12 +720,38 @@ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
 const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
 const highlightedTerms=new Set();
 for(const n of nodes){const str=n.nodeValue;pattern.lastIndex=0;let m,last=0,frag=document.createDocumentFragment(),found=false;while((m=pattern.exec(str))){const key=lookup[m[2].toLowerCase()];if(highlightedTerms.has(key))continue;highlightedTerms.add(key);found=true;const start=m.index+m[1].length;frag.append(document.createTextNode(str.slice(last,start)));const b=document.createElement('span');b.className='keyword';b.tabIndex=0;b.dataset.term=lookup[m[2].toLowerCase()];b.textContent=m[2];b.setAttribute('aria-label',m[2]+': '+glossary[b.dataset.term]);frag.append(b);last=start+m[2].length;}if(found){frag.append(document.createTextNode(str.slice(last)));n.replaceWith(frag)}}
-const tip=document.createElement('div');tip.className='keyword-tip';tip.setAttribute('role','tooltip');tip.hidden=true;root.append(tip);
-function show(el){tip.replaceChildren();const heading=document.createElement('strong');heading.textContent=el.dataset.term;const body=document.createElement('div');body.textContent=glossary[el.dataset.term];tip.append(heading,body);tip.hidden=false;let r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';tip.style.top=(r.bottom+h+12<window.innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+'px';}
-function hide(){tip.hidden=true}
-root.querySelectorAll('.keyword').forEach(el=>{el.addEventListener('pointerenter',()=>show(el));el.addEventListener('pointerleave',hide);el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);el.addEventListener('click',e=>{e.stopPropagation();show(el)});el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el)}})});
+const tip=document.createElement('div');tip.className='keyword-tip';tip.setAttribute('role','tooltip');tip.setAttribute('aria-hidden','true');root.append(tip);
+let activeTerm=null;
+function positionTip(el){
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
+ tip.style.top=(r.bottom+h+14<window.innerHeight?r.bottom+9:Math.max(8,r.top-h-9))+'px';
+}
+function show(el){
+ if(!el.isConnected)return;
+ if(activeTerm!==el){
+  tip.replaceChildren();const heading=document.createElement('strong');heading.textContent=el.dataset.term;
+  const body=document.createElement('div');body.textContent=glossary[el.dataset.term];tip.append(heading,body);
+  if(activeTerm)activeTerm.classList.remove('keyword-active');
+ }
+ activeTerm=el;el.classList.add('keyword-active');positionTip(el);
+ tip.setAttribute('aria-hidden','false');tip.classList.add('is-visible');
+}
+function hide(el){
+ if(el&&el!==activeTerm)return;
+ if(activeTerm)activeTerm.classList.remove('keyword-active');activeTerm=null;
+ tip.classList.remove('is-visible');tip.setAttribute('aria-hidden','true');
+}
+root.querySelectorAll('.keyword').forEach(el=>{
+ el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show(el)});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&document.activeElement!==el)hide(el)});
+ el.addEventListener('focus',()=>show(el));
+ el.addEventListener('blur',()=>hide(el));
+ el.addEventListener('click',e=>{e.stopPropagation();show(el)});
+ el.addEventListener('keydown',e=>{if(e.key==='Escape'){hide(el);e.preventDefault();e.stopPropagation()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el)}});
+});
 root.addEventListener('click',e=>{if(!e.target.closest('.keyword'))hide()});
-const note=document.createElement('p');note.className='glossary-hint';note.textContent='Each term is underlined at its first appearance only. Hover, tap, or focus to reveal its definition.';root.querySelector('.chapter-nav').after(note);
+const note=document.createElement('p');note.className='glossary-hint';note.textContent='Key terms are softly highlighted at their first appearance. Hover, tap, or focus to reveal a definition.';root.querySelector('.chapter-nav').after(note);
 }
 
 
