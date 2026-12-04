@@ -31,16 +31,92 @@
 @media(max-width:650px){.stage{min-height:345px}.visual.has-diagram.tall-diagram{max-height:520px}.caption-area{padding:15px}.stage h2{font-size:clamp(23px,6vw,35px)}}
 @media(prefers-reduced-motion:reduce){.caption-enter,.stage.is-playing .narrative-arrow{animation:none!important}.cinematic-equation .tile,.cinematic-equation .step-arrow,.cue-track span{transition:none!important}}
 
+
+/* MATERIA / cinematic narration direction */
+:root{--focus-donor:#79dce9;--focus-center:#efc58e;--focus-leaving:#c8b6f5;--focus-bond:#8bd5b2;--focus-general:#a8c9f4;--film-glass:rgba(10,16,26,.70)}
+:root[data-theme="light"]{--focus-donor:#116d83;--focus-center:#80500f;--focus-leaving:#63529c;--focus-bond:#246b4a;--focus-general:#285e95;--film-glass:rgba(247,249,251,.82)}
+[data-role="donor"]{--narrated-color:var(--focus-donor)}
+[data-role="center"]{--narrated-color:var(--focus-center)}
+[data-role="leaving"]{--narrated-color:var(--focus-leaving)}
+[data-role="bond"]{--narrated-color:var(--focus-bond)}
+[data-role="focus"]{--narrated-color:var(--focus-general)}
+.layout{gap:clamp(16px,2vw,26px)}
+.player{border-radius:8px;border-color:var(--line);box-shadow:0 22px 65px #0002;container-type:inline-size}
+.stage{position:relative;display:flex;flex-direction:column;gap:0;aspect-ratio:16/9;height:auto;min-height:445px;padding:clamp(18px,2.6vw,32px);overflow:hidden;background:radial-gradient(ellipse at 82% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 65%),var(--surface)}
+.stage:after{display:none}
+.film-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:none;min-width:0}
+.film-top .eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.film-mark{flex:none;color:var(--muted);font:10px/1.5 monospace;letter-spacing:.14em;white-space:nowrap}
+.stage h2{font-size:clamp(22px,3.2vw,38px);line-height:1.12;margin:12px 0 4px;font-weight:450;letter-spacing:-.044em;flex:none}
+.stage-source{font-size:10px;letter-spacing:.045em}
+.formula{border:0;text-align:left;font-size:clamp(13px,1.9vw,20px);font-weight:500;line-height:1.35;padding:4px 0 12px;margin:0;flex:none;color:var(--accent)}
+.film-viewport{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.visual,.visual.has-diagram,.visual.has-diagram.tall-diagram{flex:1;min-height:0;width:100%;max-height:none;margin:0;padding:8px 0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scroll-behavior:auto}
+.visual.has-diagram{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.visual.has-diagram.tall-diagram{display:block}
+.visual.has-diagram:not(.tall-diagram) figure{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.visual.has-diagram:not(.tall-diagram) svg{width:100%;height:100%;max-height:100%;aspect-ratio:auto!important;overflow:visible}
+.visual.has-diagram.tall-diagram svg{width:100%;height:auto;max-height:none;display:block}
+.visual.has-diagram figcaption{display:none}
+.stage[data-focus="off"] .visual.has-diagram.tall-diagram{display:flex;align-items:center;justify-content:center}
+.stage[data-focus="off"] .visual.has-diagram.tall-diagram figure{height:100%;width:100%;display:flex;align-items:center;justify-content:center}
+.stage[data-focus="off"] .visual.has-diagram.tall-diagram svg{height:100%;width:100%;max-height:100%;aspect-ratio:auto!important}
+.visual .cinematic-equation{align-items:center;margin:0;gap:12px}
+.cinematic-equation .tile{border:0;min-height:0;padding:14px 8px;font-size:clamp(16px,2.4vw,27px);font-weight:500;color:var(--fg)}
+.cinematic-equation .step-arrow{font-size:clamp(20px,3vw,34px);color:var(--accent)}
+.cinematic-equation .future-step{opacity:.22;transform:translateY(3px)}
+.concept-visual{font-size:clamp(19px,3.1vw,33px);font-weight:450;color:var(--fg);padding:16px}
+.visual-credit{display:none}
+.film-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px;min-height:24px;flex:none}
+.film-focus{display:flex;align-items:center;gap:8px;min-width:0;color:var(--muted);font-size:12px}
+.film-focus .focus-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--narrated-color,var(--muted))}
+.film-focus .focus-caption{font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.film-focus #focusTerm{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:500;color:var(--narrated-color,var(--fg))}
+.film-scene{font:10px monospace;color:var(--muted);flex:none}
+.focus-legend{display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap;padding:11px 21px 10px;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.35}
+.focus-legend span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.focus-legend i{display:inline-block;width:7px;height:7px;background:var(--narrated-color);border-radius:1px;transform:rotate(45deg)}
+.caption-area{border-top:0;min-height:120px;padding:14px 23px 16px;background:var(--panel)}
+.caption-area p{font-size:clamp(15px,1.9vw,19px);line-height:1.55;margin:8px 0 13px;min-height:3.1em;letter-spacing:0}
+.caption-area .eyebrow{font-size:10px;letter-spacing:.1em}
+.cue-term{color:var(--fg);transition:color .22s ease,background-color .22s ease,box-shadow .22s ease;border-radius:3px}
+.cue-term[data-role]{color:color-mix(in srgb,var(--narrated-color) 67%,var(--fg))}
+.cue-term.is-spoken{color:var(--narrated-color);background:color-mix(in srgb,var(--narrated-color) 12%,transparent);box-shadow:0 2px 0 color-mix(in srgb,var(--narrated-color) 55%,transparent)}
+.visual svg text.narrated-target{fill:var(--narrated-color)!important;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--narrated-color) 40%,transparent));transition:fill .24s ease}
+.visual svg .focus-outline{fill:none;stroke:var(--narrated-color);stroke-width:1.2;stroke-opacity:.8;vector-effect:non-scaling-stroke;pointer-events:none;animation:focusAppear .45s ease both}
+@keyframes focusAppear{from{opacity:0}to{opacity:1}}
+.stage.is-playing .narrative-arrow{animation:none;filter:none}
+.controls{padding:13px 19px 15px;gap:10px}.toolbar{gap:6px}
+.toolbar button{border:0;background:transparent;min-height:34px;padding:6px 9px;border-radius:5px;color:var(--muted);font-size:12px}
+.toolbar button.primary{min-width:72px;background:var(--fg);color:var(--bg);font-weight:600}
+.toolbar button[aria-pressed="true"]:not(.primary){color:var(--accent);background:var(--quiet)}
+.toolbar button:hover{color:var(--fg);background:var(--quiet)}.toolbar button.primary:hover{background:var(--accent);color:var(--bg)}
+.timeline input{height:4px}.voice-control select{font-size:12px}
+.layout.cinema{grid-template-columns:minmax(0,1fr)}.layout.cinema .playlist{display:none}.layout.cinema .player{width:min(1120px,100%);margin:auto}
+.layout.cinema .stage{min-height:530px}
+.stage.enter>*{animation-duration:.44s}.stage.enter .film-viewport{animation-delay:.07s}
+:root[data-theme="light"] .visual svg text[fill="#e49d91"],:root[data-theme="light"] .visual svg [stroke="#e49d91"]{fill:var(--accent2)}
+:root[data-theme="light"] .visual svg [stroke="#e49d91"]{stroke:var(--accent2);fill:none}
+:root[data-theme="light"] .visual svg text[fill="#e1c98d"]{fill:#79531a}
+:root[data-theme="light"] .visual svg [stroke="#e1c98d"]{stroke:#79531a}
+:root[data-theme="light"] .visual svg text[fill="#99dfae"]{fill:#246b4a}
+:root[data-theme="light"] .visual svg text[fill="#95a5aa"],:root[data-theme="light"] .visual svg text[fill="#9aa9ae"],:root[data-theme="light"] .visual svg text[fill="#888"]{fill:var(--muted)}
+:root[data-theme="light"] .visual svg rect[fill="#0f1316"],:root[data-theme="light"] .visual svg rect[fill="#121212"],:root[data-theme="light"] .visual svg rect[fill="#101418"],:root[data-theme="light"] .visual svg rect[fill="#0d1113"],:root[data-theme="light"] .visual svg circle[fill="#151515"]{fill:var(--panel);stroke:var(--line)}
+@media(max-width:850px){.stage,.layout.cinema .stage{min-height:420px}.film-mark{font-size:9px}}
+@media(max-width:520px){.stage,.layout.cinema .stage{aspect-ratio:auto;height:420px;min-height:420px;padding:15px 12px}.stage h2{font-size:22px}.formula{font-size:14px}.film-top .eyebrow{font-size:9px}.film-mark{display:none}.film-focus .focus-caption{display:none}.focus-legend{padding:10px 12px;gap:8px 12px}.caption-area{padding:13px 14px;min-height:134px}.caption-area p{font-size:15px;min-height:4.6em}.controls{padding:12px}.visual.has-diagram.tall-diagram svg{min-width:540px}.stage[data-focus="off"] .visual.has-diagram.tall-diagram svg{min-width:0}}
+@media(prefers-reduced-motion:reduce){.cue-term,.visual svg text.narrated-target{transition:none!important}.visual svg .focus-outline{animation:none!important}}
+
 </style></head>
 <body><header><a class="brand" href="./">materia<span>.</span></a><div class="header-links"><a id="guide" href="./#attraction/research">← Concept guide</a><button id="theme" type="button" aria-label="Toggle light or dark mode">Theme</button></div></header>
 <main><div class="eyebrow" id="chapterMeta">ORGANIC CHEMISTRY / MOTION LECTURES</div><h1 id="chapterTitle">Concept lectures</h1><p class="muted" id="chapterSubtitle"></p><nav class="chapter-nav" id="chapterLinks" aria-label="Chapter lectures"></nav>
 <div class="layout"><section class="player" aria-label="Animated lecture player">
-<div class="stage" id="stage"><div class="eyebrow" id="sectionName"></div><div class="stage-source" id="source"></div><h2 id="sceneTitle"></h2><div class="formula" id="formula"></div><div class="visual" id="visual"></div><div class="visual-credit" id="visualCredit"></div></div>
+<div class="stage" id="stage" data-focus="on"><div class="film-top"><div><div class="eyebrow" id="sectionName"></div><div class="stage-source" id="source"></div></div><span class="film-mark">MATERIA / FIELD NOTES</span></div><h2 id="sceneTitle"></h2><div class="formula" id="formula"></div><div class="film-viewport"><div class="visual" id="visual" tabindex="0" aria-label="Chemistry illustration; scroll to inspect"></div></div><div class="visual-credit" id="visualCredit"></div><div class="film-bottom"><div class="film-focus" id="filmFocus" data-role="focus"><span class="focus-dot"></span><span class="focus-caption" id="focusRole">Concept</span><span id="focusTerm">Molecular overview</span></div><span class="film-scene" id="filmScene"></span></div></div>
+<div class="focus-legend" aria-label="Narration highlight colors"><span data-role="donor"><i></i>Electron donor</span><span data-role="center"><i></i>Reaction center</span><span data-role="leaving"><i></i>Leaving / cleavage</span><span data-role="bond"><i></i>Bond / product</span><span data-role="focus"><i></i>Concept focus</span></div>
 <div class="caption-area" id="captionArea" data-captions="on"><div class="eyebrow"><span>ENGLISH NARRATION</span><span id="sceneCount"></span></div><p id="caption" lang="en"></p><div class="cue-footer"><span id="cueCount"></span><div class="cue-track"><span id="cueProgress"></span></div></div></div>
-<div class="controls"><div class="timeline"><span class="time" id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Seek lecture timeline"><span class="time" id="total">0:00</span></div><div class="toolbar"><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="play" class="primary">Play</button><button type="button" id="next" aria-label="Next scene">→</button><button type="button" id="voice" aria-pressed="true">Voice on</button><button type="button" id="cc" aria-pressed="true">CC on</button><label>Speed <select id="speed"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><button type="button" id="restart">Restart</button></div><div class="voice-control"><label for="voiceSelect">Narrator</label><select id="voiceSelect" aria-label="English narrator voice"><option value="">Automatic English voice</option></select></div><div class="muted" id="voiceStatus" style="font-size:12px" role="status"></div></div><details class="transcript"><summary>Read full scene transcript</summary><p id="transcriptText" lang="en"></p></details>
+<div class="controls"><div class="timeline"><span class="time" id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Seek lecture timeline"><span class="time" id="total">0:00</span></div><div class="toolbar"><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="play" class="primary">Play</button><button type="button" id="next" aria-label="Next scene">→</button><button type="button" id="voice" aria-pressed="true">Voice on</button><button type="button" id="cc" aria-pressed="true">CC on</button><button type="button" id="focusToggle" aria-pressed="true" title="Follow narration or fit the complete diagram">Focus on</button><button type="button" id="cinema" aria-pressed="false" title="Widen the lecture player">Cinema</button><label>Speed <select id="speed"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><button type="button" id="restart">Restart</button></div><div class="voice-control"><label for="voiceSelect">Narrator</label><select id="voiceSelect" aria-label="English narrator voice"><option value="">Automatic English voice</option></select></div><div class="muted" id="voiceStatus" style="font-size:12px" role="status"></div></div><details class="transcript"><summary>Read full scene transcript</summary><p id="transcriptText" lang="en"></p></details>
 </section><aside class="playlist"><h2>Lecture sections</h2><ol id="sections"></ol><p class="note">Choose any section to start its scenes. The lecture continues through the remaining sections. Select Play to begin. Choose an available English narrator for the most natural voice on your device.</p></aside></div>
-<p class="note">Original animated concept review based on the supplied Chapter 9–12 lecture outline. These are study explanations, not instructor-recorded videos or replacements for the original problem sets. Page references identify the corresponding lecture PDF ranges. English narration is synthesized by your browser; voice quality varies by device. The complete English transcript and sentence-level captions remain available without audio.</p>
-</main><script src="./lecture-data.js"></script><script src="./lecture-visuals.js"></script><script>
+<p class="note">Original animated concept review based on the supplied Chapter 9–12 lecture outline. These are study explanations, not instructor-recorded videos or replacements for the original problem sets. Page references identify the corresponding lecture PDF ranges. English narration is synthesized by your browser; voice quality varies by device. The complete English transcript and color-coded captions remain available without audio. Diagram labels follow curated narration cues. Word timing uses browser speech-boundary events when available and estimated timing otherwise. Turn Focus off to fit the full diagram; scroll to inspect a tall figure.</p>
+</main><script src="./lecture-data.js"></script><script src="./lecture-visuals.js"></script><script src="./lecture-focus.js"></script><script>
 function makeStereoAudit(n){
  const out=[], ink="var(--fg)", accent="var(--accent)", muted="var(--muted)", warn="var(--accent2)";
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -172,7 +248,7 @@ function makeStereoAudit(n){
 const $=id=>document.getElementById(id),D=window.MATERIA_LECTURES;
 if(!D){$("chapterTitle").textContent="Lecture data unavailable";$("voiceStatus").textContent="Reload the page to try again.";throw new Error("Missing lecture data")}
 const params=new URLSearchParams(location.search),chapter=D[params.get("chapter")]?Number(params.get("chapter")):9,unit=D[chapter];
-const extra=window.MATERIA_LECTURE_ILLUSTRATIONS||{};
+const extra=window.MATERIA_LECTURE_ILLUSTRATIONS||{};const directions=window.MATERIA_FOCUS_CUES||{};
 const scenes=[],sections=[];let duration=0;
 const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
 function sentences(t){
@@ -221,6 +297,117 @@ function customVisual(k){
  return "";
 }
 
+
+const roleNames={donor:"Electron donor",center:"Reaction center",leaving:"Leaving / cleavage",bond:"Bond / product",focus:"Concept focus"};
+const genericDirections=[
+ ["nucleophiles?|electron pair|lone pair|alkoxides?|thiolates?|acetylides?|electron donor|electron-rich","donor",[]],
+ ["electrophiles?|reaction center|carbocations?|attacked carbon|beta hydrogen|activation barrier|transition state|positive charge","center",[]],
+ ["leaving groups?|bond breaks|bond cleavage|departs|displaces|elimination|chloride loss","leaving",[]],
+ ["new (?:carbon-carbon |carbon-oxygen |pi |sulfur-sulfur )?bond|bond formation|product|inversion|retention|stereochemistry|syn addition|anti addition","bond",[]],
+ ["S N (?:one|two)|E (?:one|two)|Markovnikov|C I P|equilibrium|regioselectivity|acidic conditions|basic conditions|protic solvent|aprotic solvent|oxidation|reduction|radical|meso|racemic|Z geometry|E geometry","focus",[]]
+];
+let focusEnabled=true,cinemaEnabled=false,cueMarks=[],spokenSpans=[],lastSpoken=-2,lastVisualKey="",focusChar=0,hasSpeechBoundary=false,narrationStarted=false;
+const normalizeLabel=t=>String(t).trim().replace(/\s+/g," ");
+function makeCueMarks(key,text){
+ const all=[];
+ const collect=(rules,explicit)=>{for(const [pattern,role,targets] of rules){
+  const re=new RegExp("(^|[^A-Za-z0-9])("+pattern+")(?![A-Za-z0-9])","gi");
+  for(const m of text.matchAll(re)){
+   const start=m.index+m[1].length,end=start+m[2].length;
+   all.push({start,end,role,targets,explicit,text:m[2]});
+  }
+ }};
+ collect(directions[key]||[],true);collect(genericDirections,false);
+ // Keep the more specific authored phrase when it overlaps a general term.
+ all.sort((a,b)=>Number(b.explicit)-Number(a.explicit)||(b.end-b.start)-(a.end-a.start)||a.start-b.start);
+ const chosen=[];
+ for(const m of all)if(!chosen.some(x=>m.start<x.end&&m.end>x.start))chosen.push(m);
+ return chosen.sort((a,b)=>a.start-b.start);
+}
+function resetFocusTiming(){focusChar=0;hasSpeechBoundary=false;narrationStarted=false;lastSpoken=-2;lastVisualKey=""}
+function buildNarrationCaption(text){
+ cueMarks=makeCueMarks(scenes[current].key,text);
+ spokenSpans=[];const caption=$("caption");caption.replaceChildren();
+ let start=0;
+ for(const [i,m] of cueMarks.entries()){
+  if(m.start>start)caption.append(document.createTextNode(text.slice(start,m.start)));
+  const span=document.createElement("span");span.className="cue-term";span.dataset.role=m.role;span.textContent=text.slice(m.start,m.end);caption.append(span);spokenSpans.push(span);start=m.end;
+ }
+ if(start<text.length)caption.append(document.createTextNode(text.slice(start)));
+ resetFocusTiming();paintFocus(0,true);
+}
+function clearDiagramFocus(){
+ const v=$("visual");
+ for(const el of v.querySelectorAll(".narrated-target")){el.classList.remove("narrated-target");el.removeAttribute("data-role")}
+ v.querySelector(".lecture-focus-overlay")?.remove();
+}
+function addFocusOutlines(svg,els,role){
+ if(!svg.getScreenCTM||!svg.createSVGPoint)return;
+ let inverse;try{inverse=svg.getScreenCTM()?.inverse()}catch(e){return}if(!inverse)return;
+ const g=document.createElementNS(ns,"g");g.setAttribute("class","lecture-focus-overlay");g.setAttribute("aria-hidden","true");g.setAttribute("pointer-events","none");
+ for(const el of els.slice(0,6)){
+  try{
+   const r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)continue;
+   const corners=[[r.left-3,r.top-2],[r.right+3,r.bottom+2]].map(([x,y])=>{const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(inverse)});
+   const x=Math.min(corners[0].x,corners[1].x),y=Math.min(corners[0].y,corners[1].y),w=Math.abs(corners[1].x-corners[0].x),h=Math.abs(corners[1].y-corners[0].y);
+   if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)continue;
+   const outline=document.createElementNS(ns,"rect");outline.setAttribute("class","focus-outline");outline.setAttribute("data-role",role);outline.setAttribute("x",String(x));outline.setAttribute("y",String(y));outline.setAttribute("width",String(w));outline.setAttribute("height",String(h));outline.setAttribute("rx","3");g.append(outline);
+  }catch(e){}
+ }
+ if(g.childNodes.length)svg.append(g);
+}
+function applyDiagramFocus(mark){
+ const signature=mark&&focusEnabled?mark.role+"|"+mark.targets.join("|"):"";
+ if(signature===lastVisualKey)return;lastVisualKey=signature;
+ clearDiagramFocus();if(!signature||!mark.targets.length)return;
+ const v=$("visual"),svg=v.querySelector("svg");if(!svg)return;
+ const wanted=new Set(mark.targets.map(normalizeLabel));
+ const labels=[...svg.querySelectorAll("text")].filter(el=>!el.closest("defs")&&wanted.has(normalizeLabel(el.textContent)));
+ if(!labels.length)return;
+ for(const el of labels){el.classList.add("narrated-target");el.setAttribute("data-role",mark.role)}
+ addFocusOutlines(svg,labels,mark.role);
+ // Pan only to existing labels; do not crop, redraw, rotate, or relabel chemical structures.
+ if(v.classList.contains("tall-diagram")){
+  requestAnimationFrame(()=>{
+   if(signature!==lastVisualKey||!focusEnabled||!labels[0].isConnected)return;
+   const viewport=v.getBoundingClientRect();
+   const rects=labels.map(el=>el.getBoundingClientRect()).filter(x=>x.width>0&&x.height>0);
+   if(!rects.length||!viewport.height)return;
+   const top=Math.min(...rects.map(x=>x.top)),bottom=Math.max(...rects.map(x=>x.bottom));
+   const left=Math.min(...rects.map(x=>x.left)),right=Math.max(...rects.map(x=>x.right));
+   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const target=bottom-top>viewport.height*.70||right-left>viewport.width*.8?rects[0]:{top,bottom,left,right};
+   let nextTop=v.scrollTop,nextLeft=v.scrollLeft;
+   if(target.top<viewport.top+12||target.bottom>viewport.bottom-12)nextTop+=((target.top+target.bottom)/2-(viewport.top+viewport.height*.48));
+   if(target.left<viewport.left+10||target.right>viewport.right-10)nextLeft+=((target.left+target.right)/2-(viewport.left+viewport.width*.5));
+   v.scrollTo({top:Math.max(0,Math.min(v.scrollHeight-v.clientHeight,nextTop)),left:Math.max(0,Math.min(v.scrollWidth-v.clientWidth,nextLeft)),behavior:reduced?"auto":"smooth"});
+  })
+ }
+}
+function paintFocus(charIndex,force=false){
+ focusChar=Math.max(0,charIndex);
+ let active=-1,mapped=null;
+ for(const [i,m] of cueMarks.entries()){
+  if(m.start>focusChar)break;
+  active=i;if(m.targets.length)mapped=m;
+ }
+ if(active!==lastSpoken||force){
+  spokenSpans.forEach((span,i)=>span.classList.toggle("is-spoken",i===active));
+  lastSpoken=active;const mark=cueMarks[active];
+  $("filmFocus").dataset.role=mark?.role||"focus";
+  $("focusRole").textContent=mark?roleNames[mark.role]:"Concept";
+  $("focusTerm").textContent=mark?.text||scenes[current].heading;
+ }
+ applyDiagramFocus(mapped);
+}
+function updateNarrationFocus(){
+ if(hasSpeechBoundary&&voiceOn)return;
+ if(voiceOn&&!narrationStarted&&!cueFinished)return;
+ const cue=scenes[current].cues[cueIndex];if(!cue)return;
+ const fraction=Math.max(0,Math.min(1,(offset-cue.start)/Math.max(.1,cue.length)));
+ paintFocus(Math.floor(fraction*cue.text.length));
+}
+
 function renderEquation(eq){
  const split=eq.split(/\s*(→|⇌)\s*/);
  if(split.length>1&&split.length<=7){
@@ -234,10 +421,11 @@ function render(){
  const s=scenes[current],v=$("visual"),stage=$("stage");
  $("sectionName").textContent=s.title;$("source").textContent=s.source;$("sceneTitle").textContent=s.heading;$("formula").textContent=s.equation;$("sceneCount").textContent=String(current+1).padStart(2,"0")+" / "+scenes.length;
  $("transcriptText").textContent=s.narration;
- v.replaceChildren();
+ v.replaceChildren();v.scrollTop=0;v.scrollLeft=0;v.classList.remove("tall-diagram");lastVisualKey="";
+ $("filmScene").textContent="SCENE "+String(current+1).padStart(2,"0")+" / "+scenes.length;
  const supplied=extra[s.key];
  const markup=s.diagram&&(diagrams[s.diagram]||customVisual(s.diagram))||supplied?.svg;
- if(markup){v.innerHTML=markup;v.classList.add("has-diagram");$("visualCredit").textContent=supplied?"Concept guide · "+supplied.title:"Mechanism and stereochemical illustration";prepareVisual(v)}
+ if(markup&&/<(?:text|path|line|polygon|circle|rect)\b/i.test(markup.replace(/<defs[\s\S]*?<\/defs>/gi,""))){v.innerHTML=markup;v.classList.add("has-diagram");$("visualCredit").textContent=supplied?"Concept guide · "+supplied.title:"Mechanism and stereochemical illustration";prepareVisual(v)}
  else{v.classList.remove("has-diagram");v.append(renderEquation(s.equation));$("visualCredit").textContent="Reaction pathway / concept schematic"}
  stage.classList.remove("enter");void stage.offsetWidth;stage.classList.add("enter");
  for(const b of $("sections").querySelectorAll("button"))b.setAttribute("aria-current",String(b.dataset.section===s.id));
@@ -252,7 +440,7 @@ function prepareVisual(v){
  paths.forEach((p,i)=>{p.classList.add("narrative-arrow");p.style.setProperty("--flow-delay",(i*.19)+"s")});
 }
 function renderCue(){
- const s=scenes[current],cue=s.cues[cueIndex];$("caption").textContent=cue?.text||s.narration;
+ const s=scenes[current],cue=s.cues[cueIndex];clearDiagramFocus();buildNarrationCaption(cue?.text||s.narration);
  $("caption").classList.remove("caption-enter");void $("caption").offsetWidth;$("caption").classList.add("caption-enter");
  $("cueCount").textContent="Narration "+(cueIndex+1)+" / "+s.cues.length;
  $("cueProgress").style.width=(100*(cueIndex+1)/s.cues.length)+"%";
@@ -285,14 +473,16 @@ function speakCue(){
  stopSpeech();
  if(!playing||!voiceOn)return;
  const cue=scenes[current].cues[cueIndex];if(!cue)return;
+ resetFocusTiming();clearDiagramFocus();paintFocus(0,true);
  const token=++speechToken;
  try{
   const u=new SpeechSynthesisUtterance(cue.text);utterance=u;u.lang=selectedVoice?.lang||"en-US";
   if(selectedVoice)u.voice=selectedVoice;
   u.rate=.94*speed;u.pitch=1;u.volume=1;
   voiceRunning=true;
-  u.onstart=()=>{if(token===speechToken)$("voiceStatus").textContent="English narration · "+(selectedVoice?.name||"Automatic voice")};
-  u.onend=()=>{if(token===speechToken){voiceRunning=false;cueFinished=true;gap=0}};
+  u.onstart=()=>{if(token===speechToken){narrationStarted=true;$("voiceStatus").textContent="English narration · "+(selectedVoice?.name||"Automatic voice")}};
+  u.onboundary=e=>{if(token!==speechToken||!Number.isFinite(e.charIndex)||e.name==="sentence")return;narrationStarted=true;hasSpeechBoundary=true;paintFocus(e.charIndex)};
+  u.onend=()=>{if(token===speechToken){voiceRunning=false;cueFinished=true;gap=0;paintFocus(cue.text.length)}};
   u.onerror=e=>{if(token!==speechToken)return;voiceRunning=false;cueFinished=false;voiceOn=false;$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="English audio unavailable. Continuing with synchronized text; select a different voice to retry."};
   speechSynthesis.speak(u);
  }catch(e){voiceRunning=false;voiceOn=false;$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="Audio unavailable. Captions continue."}
@@ -318,7 +508,7 @@ function advanceCue(){
 function tick(ts){
  frame=0;if(!playing)return;
  const dt=previous?Math.min((ts-previous)/1000,.25):0;previous=ts;
- const cue=scenes[current].cues[cueIndex],end=cue.start+cue.length;offset=Math.min(end,offset+dt*speed);
+ const cue=scenes[current].cues[cueIndex],end=cue.start+cue.length;offset=Math.min(end,offset+dt*speed);updateNarrationFocus();
  if(voiceOn){
   if(cueFinished){gap+=dt;if(gap>=.19/speed)advanceCue()}
   else if(offset>=end){hold+=dt;if(hold>25){voiceOn=false;stopSpeech();$("voice").textContent="Voice off";$("voice").setAttribute("aria-pressed","false");$("voiceStatus").textContent="Audio stopped responding. Captions continue.";advanceCue()}}
@@ -346,6 +536,8 @@ $("voice").onclick=()=>{voiceOn=!voiceOn;$("voice").textContent=voiceOn?"Voice o
 $("cc").onclick=()=>{captions=!captions;$("captionArea").dataset.captions=captions?"on":"off";$("cc").textContent=captions?"CC on":"CC off";$("cc").setAttribute("aria-pressed",String(captions))};
 $("speed").onchange=e=>{speed=Number(e.target.value)||1;if(playing&&voiceOn){offset=scenes[current].cues[cueIndex].start;speakCue()}};
 $("seek").onchange=e=>{const t=Number(e.target.value),i=scenes.findIndex(s=>t<s.start+s.length),j=i<0?scenes.length-1:i;selectScene(j,playing,t-scenes[j].start)};
+$("focusToggle").onclick=()=>{focusEnabled=!focusEnabled;$("stage").dataset.focus=focusEnabled?"on":"off";$("focusToggle").textContent=focusEnabled?"Focus on":"Fit diagram";$("focusToggle").setAttribute("aria-pressed",String(focusEnabled));lastVisualKey="";clearDiagramFocus();if(!focusEnabled){$("visual").scrollTop=0;$("visual").scrollLeft=0}else paintFocus(focusChar,true)};
+$("cinema").onclick=()=>{cinemaEnabled=!cinemaEnabled;document.querySelector(".layout").classList.toggle("cinema",cinemaEnabled);$("cinema").setAttribute("aria-pressed",String(cinemaEnabled));$("cinema").textContent=cinemaEnabled?"Exit cinema":"Cinema";requestAnimationFrame(()=>{lastVisualKey="";clearDiagramFocus();paintFocus(focusChar,true)})};
 $("theme").onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("materia-theme",root.dataset.theme)}catch(e){}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&playing)setPlaying(false);if(e.target.closest("button,input,select,a,summary"))return;if(e.code==="Space"){e.preventDefault();$("play").click()}else if(e.key==="ArrowRight"){e.preventDefault();selectScene(current+1,playing)}else if(e.key==="ArrowLeft"){e.preventDefault();selectScene(current-1,playing)}});
 window.addEventListener("pagehide",()=>setPlaying(false));render();
