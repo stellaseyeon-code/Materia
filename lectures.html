@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Materia — Motion Lectures</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("materia-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#101725;--fg:#eef3f8;--muted:#a9b9cc;--line:#263343;--accent:#a5dff2;--accent2:#e49d91;--accent3:#c1b5ff;--quiet:#152539;--control:#162335;--surface:#101a2b}
+:root[data-theme="light"]{color-scheme:light;--bg:#f7f7f5;--panel:#fff;--fg:#202b36;--muted:#4f606f;--line:#d7dfe6;--accent:#155e78;--accent2:#963e43;--accent3:#62589f;--quiet:#e6f0f7;--control:#eaf1f5;--surface:#f0f5fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}button,input,select{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;color:var(--fg);border:1px solid var(--line);background:var(--control);border-radius:7px;padding:8px 13px;min-height:40px}button:hover,a:hover{color:var(--accent)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a{color:var(--accent);text-decoration:none}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(5vw,18px);border-bottom:1px solid var(--line)}.brand{font-size:26px;letter-spacing:-1.3px;color:var(--fg)}.brand span{color:var(--accent)}.header-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px}main{max-width:1300px;margin:auto;padding:32px max(3vw,16px) 64px}.eyebrow{font:11px/1.6 monospace;letter-spacing:.12em;color:var(--accent)}h1{font-size:clamp(28px,4vw,52px);font-weight:450;line-height:1.1;letter-spacing:-.045em;margin:10px 0}p{margin:8px 0}.muted{color:var(--muted)}.chapter-nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 25px}.chapter-nav a{padding:9px 13px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}.chapter-nav a[aria-current=page]{color:var(--accent);border-bottom:2px solid var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:22px;align-items:start}.player{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.stage{position:relative;display:flex;flex-direction:column;min-height:440px;padding:clamp(18px,3vw,32px);background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 58%),var(--surface)}.stage h2{font-size:clamp(24px,3.4vw,39px);letter-spacing:-.04em;line-height:1.18;margin:10px 0 16px;font-weight:500}.stage-source{font:11px monospace;color:var(--muted)}.formula{font:600 clamp(16px,2.5vw,25px)/1.55 Arial,sans-serif;overflow-wrap:anywhere;text-align:center;padding:17px 12px;margin:8px 0 14px;color:var(--accent);white-space:normal}.visual{min-height:195px;display:flex;flex:1;align-items:center;justify-content:center;min-width:0}.visual figure{margin:0;width:100%}.visual .meta{display:none}.visual svg{display:block;width:100%;height:auto;max-height:425px}.visual figcaption{margin-top:8px;font:12px/1.5 Arial;color:var(--muted)}.equation-tiles{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:9px;width:100%;margin:12px 0}.equation-tiles .tile{background:var(--panel);padding:18px 12px;flex:1 1 145px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 clamp(15px,2vw,19px)/1.55 Arial;overflow-wrap:anywhere;min-height:110px}.equation-tiles .step-arrow{align-self:center;color:var(--accent);font-size:24px;flex:none}.concept-visual{padding:22px 12px;text-align:center;color:var(--accent);font-size:clamp(18px,3vw,28px);line-height:1.5}.caption-area{padding:16px 22px;background:var(--panel);border-top:1px solid var(--line);min-height:112px}.caption-area .eyebrow{display:flex;justify-content:space-between;gap:10px}.caption-area p{font-size:15px;line-height:1.8;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}.caption-area[data-captions=off] p{display:none}.controls{border-top:1px solid var(--line);padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}.timeline{display:flex;align-items:center;gap:10px}.timeline input{flex:1;min-width:0;accent-color:var(--accent);cursor:pointer}.time{font:12px monospace;color:var(--muted);white-space:nowrap}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar button.primary{background:var(--accent);color:var(--bg);border-color:transparent;min-width:90px;font-weight:600}.toolbar label{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px}.toolbar select{color:var(--fg);background:var(--control);border:1px solid var(--line);padding:7px;border-radius:6px}.playlist{min-width:0}.playlist h2{font-size:18px;font-weight:500;margin:0 0 12px}.playlist ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}.playlist button{display:block;text-align:left;width:100%;background:transparent;padding:11px 10px;border:1px solid transparent;line-height:1.4}.playlist button[aria-current=true]{background:var(--quiet);border-color:var(--line);color:var(--accent)}.playlist small{display:block;font-size:11px;color:var(--muted);margin-top:4px}.note{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.6}.stage.enter>*{animation:reveal .48s cubic-bezier(.22,.72,.22,1) both}.stage.enter .formula{animation-delay:.08s}.stage.enter .visual{animation-delay:.16s}.stage.enter .equation-tiles .tile{animation:tileReveal .52s both;animation-delay:var(--delay)}@keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes tileReveal{from{opacity:0;transform:translateX(-7px)}to{opacity:1;transform:translateX(0)}}@media(max-width:850px){.layout{grid-template-columns:1fr}.playlist ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:345px}}@media(max-width:450px){.playlist ol{grid-template-columns:1fr}.caption-area{padding:14px}.stage{padding:15px}.toolbar{gap:6px}.toolbar button{padding:7px 10px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><header><a class="brand" href="./">materia<span>.</span></a><div class="header-links"><a id="guide" href="./#attraction/research">← Concept guide</a><button id="theme" type="button" aria-label="Toggle light or dark mode">Theme</button></div></header>
+<main><div class="eyebrow" id="chapterMeta">ORGANIC CHEMISTRY / MOTION LECTURES</div><h1 id="chapterTitle">Concept lectures</h1><p class="muted" id="chapterSubtitle"></p><nav class="chapter-nav" id="chapterLinks" aria-label="Chapter lectures"></nav>
+<div class="layout"><section class="player" aria-label="Animated lecture player">
+<div class="stage" id="stage"><div class="eyebrow" id="sectionName"></div><div class="stage-source" id="source"></div><h2 id="sceneTitle"></h2><div class="formula" id="formula"></div><div class="visual" id="visual"></div></div>
+<div class="caption-area" id="captionArea" data-captions="on"><div class="eyebrow"><span>NARRATION / 한국어</span><span id="sceneCount"></span></div><p id="caption" lang="ko"></p></div>
+<div class="controls"><div class="timeline"><span class="time" id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Seek lecture timeline"><span class="time" id="total">0:00</span></div><div class="toolbar"><button type="button" id="prev" aria-label="Previous scene">←</button><button type="button" id="play" class="primary">Play</button><button type="button" id="next" aria-label="Next scene">→</button><button type="button" id="voice" aria-pressed="true">Voice on</button><button type="button" id="cc" aria-pressed="true">CC on</button><label>Speed <select id="speed"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><button type="button" id="restart">Restart</button></div><div class="muted" id="voiceStatus" style="font-size:12px" role="status"></div></div>
+</section><aside class="playlist"><h2>Lecture sections</h2><ol id="sections"></ol><p class="note">Choose any section to start its scenes. The lecture continues through the remaining sections. Select Play to begin; narration uses the browser's speech synthesis.</p></aside></div>
+<p class="note">Original animated concept review based on the supplied Chapter 9–12 lecture outline. These are study explanations, not instructor-recorded videos or replacements for the original problem sets. Page references identify the corresponding lecture PDF ranges. Korean voice availability varies by browser and device; English formulas and Korean captions remain available without audio.</p>
+</main><script src="./lecture-data.js"></script><script>
+function makeStereoAudit(n){
+ const out=[], ink="var(--fg)", accent="var(--accent)", muted="var(--muted)", warn="var(--accent2)";
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const L=(a,b,col=ink,w=2.15)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const T=(x,y,s,col=ink,size=16,anchor="middle")=>`<text x="${x}" y="${y}" fill="${col}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" text-anchor="${anchor}" dominant-baseline="middle">${esc(s)}</text>`;
+ const C=(x,y,r,stroke=ink,fill="none")=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${stroke}" stroke-width="1.8" fill="${fill}"/>`;
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+ const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const poly=(p,fill,stroke="none",width=2)=>`<polygon points="${p.map(v=>v.join(",")).join(" ")}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round"/>`;
+ function bond(a,b,kind="line",label="",color=ink,gap=12,width=12){
+   const d=dist(a,b),u=[(b[0]-a[0])/d,(b[1]-a[1])/d],v=[-u[1],u[0]],e=add(b,[-u[0]*(label?gap:0),-u[1]*(label?gap:0)]),len=dist(a,e);
+   let s=kind==="wedge"?poly([a,add(e,[v[0]*width/2,v[1]*width/2]),add(e,[-v[0]*width/2,-v[1]*width/2])],color):kind==="hash"?Array.from({length:7},(_,i)=>{const f=(i+1)/7,p=add(a,[u[0]*len*f,u[1]*len*f]),w=width*f/2;return L(add(p,[v[0]*w,v[1]*w]),add(p,[-v[0]*w,-v[1]*w]),color,1.65)}).join(""):L(a,e,color);
+   if(label)s+=T(b[0],b[1],label,color,15);return s;
+ }
+ const ring=(pts,dbl=-1)=>pts.map((p,i)=>{const q=pts[(i+1)%pts.length];let s=L(p,q);if(i===dbl){const center=[pts.reduce((a,x)=>a+x[0],0)/pts.length,pts.reduce((a,x)=>a+x[1],0)/pts.length];const inP=p.map((v,k)=>v+(center[k]-v)*.18),inQ=q.map((v,k)=>v+(center[k]-v)*.18);s+=L(inP,inQ)}return s}).join("");
+ const hex=(cx,cy,r=43)=>[[.866,.5],[.866,-.5],[0,-1],[-.866,-.5],[-.866,.5],[0,1]].map(p=>[cx+p[0]*r,cy+p[1]*r]);
+ const arrow=(x,y,label="",x2=x+60)=>L([x,y],[x2-8,y],accent,2)+poly([[x2,y],[x2-10,y-5],[x2-10,y+5]],accent)+(label?T((x+x2)/2,y-19,label,accent,12):"");
+ const captionLine=(s,y=25)=>T(380,y,s,accent,17);
+ const sep=y=>L([22,y],[738,y],"var(--line)",1);
+ const panel=(key,title,h,body,caption)=>`<figure class="figure stereo-audit-figure" data-stereo-key="${esc(key)}"><div class="meta">${esc(title)}</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 ${h}" role="img" aria-label="${esc(title)}" data-materia-layout="1" data-materia-bonds="1" data-stereo-audit="1">${body}</svg><figcaption>${esc(caption)}</figcaption></figure>`;
+ const put=(mode,target,key,title,h,body,caption)=>out.push({mode,target,key,html:panel(key,title,h,body,caption)});
+ const wedgeType=b=>b?"wedge":"hash";
+ function center(cx,cy,left,right,up,down,frontUp=true){const p=[cx,cy];return bond(p,[cx-72,cy+29],"line",left,ink,Math.min(32,Math.max(15,left.length*4)))+bond(p,[cx+72,cy+29],"line",right,ink,Math.min(32,Math.max(15,right.length*4)))+bond(p,[cx-25,cy-58],wedgeType(frontUp),up,accent,Math.max(13,up.length*3))+bond(p,[cx+25,cy-58],wedgeType(!frontUp),down,ink,Math.max(13,down.length*3));}
+ function alkene(cx,cy,lu,ld,ru,rd,span=65){const a=[cx-span/2,cy],b=[cx+span/2,cy];return L([a[0],cy-3.5],[b[0],cy-3.5])+L([a[0],cy+3.5],[b[0],cy+3.5])+bond(a,[a[0]-43,cy-36],"line",lu)+bond(a,[a[0]-43,cy+36],"line",ld)+bond(b,[b[0]+43,cy-36],"line",ru)+bond(b,[b[0]+43,cy+36],"line",rd);}
+ function newman(cx,cy,front,rear,R=28,len=66){
+   const p=(deg,r)=>[cx+r*Math.cos(deg*Math.PI/180),cy+r*Math.sin(deg*Math.PI/180)];let s=C(cx,cy,R);
+   rear.forEach(([deg,label,col])=>{s+=bond(p(deg,R),p(deg,len),"line",label,col||ink,13)});
+   front.forEach(([deg,label,col])=>{s+=bond([cx,cy],p(deg,len),"line",label,col||ink,13)});
+   return s;
+ }
+ function saw(cx,cy,r1,r2,r3,r4,h="H",x="Br"){
+   const a=[cx-34,cy+22],b=[cx+34,cy-22];
+   return L(a,b)+bond(a,[a[0],a[1]-61],"line",h,accent)+bond(b,[b[0],b[1]+61],"line",x,warn)+bond(a,[a[0]-48,a[1]+25],"hash",r2)+bond(a,[a[0]+17,a[1]+57],"wedge",r1)+bond(b,[b[0]-17,b[1]-57],"hash",r3)+bond(b,[b[0]+48,b[1]-25],"wedge",r4);
+ }
+ function triangle(cx,cy,left,right,lf,rf,top="O",halos=false){
+   const a=[cx-43,cy+24],b=[cx+43,cy+24],o=[cx,cy-49];let s=L(a,b)+L(a,top==="O"?[cx-5,cy-38]:o)+L(b,top==="O"?[cx+5,cy-38]:o);
+   if(top==="O")s+=T(cx,cy-52,"O",accent,17);
+   else if(halos){s+=bond(o,[cx-34,cy-87],"hash","Cl")+bond(o,[cx+34,cy-87],"wedge","Cl")}
+   s+=bond(a,[cx-96,cy+43],wedgeType(lf),left,accent)+bond(a,[cx-47,cy+77],wedgeType(!lf),"H")+bond(b,[cx+96,cy+43],wedgeType(rf),right,accent)+bond(b,[cx+47,cy+77],wedgeType(!rf),"H");
+   return s;
+ }
+ function diol(cx,cy,lf,rf){const a=[cx-37,cy],b=[cx+37,cy];return L(a,b)+bond(a,[cx-99,cy+25],"line","Me")+bond(b,[cx+99,cy+25],"line","Me")+bond(a,[a[0]-11,cy-58],wedgeType(lf),"OH",accent)+bond(a,[a[0]+25,cy-58],wedgeType(!lf),"H")+bond(b,[b[0]+11,cy-58],wedgeType(rf),"OH",accent)+bond(b,[b[0]-25,cy-58],wedgeType(!rf),"H");}
+ function substitutedHex(cx,cy,a,b,af,bf,double=-1,methyls=false,explicitH=false){
+   const pts=hex(cx,cy,43);let s=ring(pts,double);
+   const sp2=i=>double>=0&&(i===double||i===(double+1)%pts.length);
+   if(a)s+=bond(pts[0],[cx+91,cy+49],sp2(0)?"line":wedgeType(af),a,accent);
+   if(b)s+=bond(pts[1],[cx+91,cy-49],sp2(1)?"line":wedgeType(bf),b,accent);
+   if(methyls){s+=bond(pts[0],[cx+23,cy+84],wedgeType(!af),"Me")+bond(pts[1],[cx+23,cy-84],wedgeType(!bf),"Me");}
+   else if(explicitH){
+    if(a&&!sp2(0))s+=bond(pts[0],[cx+19,cy+62],wedgeType(!af),"H");
+    if(b&&!sp2(1))s+=bond(pts[1],[cx+19,cy-62],wedgeType(!bf),"H");
+   }
+   return s;
+ }
+ function cyclicBridge(cx,cy,type="O",r=45){const p=hex(cx,cy,r),q=[cx+87,cy];let s=ring(p)+bond(p[0],q,"wedge","",accent,0,10)+bond(p[1],q,"wedge","",accent,0,10)+T(q[0]+11,q[1],type,accent,16,"start");s+=bond(p[0],[p[0][0]+13,p[0][1]+47],"hash","H")+bond(p[1],[p[1][0]+13,p[1][1]-47],"hash","H");return s;}
+ function chair(cx,cy,flip,subs,scale=43){
+   const p3=Array.from({length:6},(_,i)=>{const a=(i*60-30)*Math.PI/180;return [Math.cos(a),Math.sin(a),(i%2===0?1:-1)*flip*.24]});
+   const project=p=>[cx+scale*(p[0]+.23*p[1]),cy+scale*(.54*p[1]-.92*p[2])];
+   const pts=p3.map(project);let s=ring(pts);
+   for(const sub of subs){const [idx,face,label,col]=sub,p=p3[idx],ax=(idx%2===0?1:-1)*flip===face;const v=ax?[0,0,face*1.24]:[p[0]*.93,p[1]*.93,face*.35];const end=project([p[0]+v[0],p[1]+v[1],p[2]+v[2]]);s+=bond(pts[idx],end,"line",label,col||ink,9);}
+   return s;
+ }
+ if(n===9){
+   put("replace","#inversionPlot","sn2-octane","SN2 / ABSOLUTE CONFIGURATION AND BACKSIDE INVERSION",230,T(172,22,"(R)-2-bromooctane",accent,16)+center(172,114,"Me","C₆H₁₃","Br","H",true)+arrow(293,114,"EtS⁻ / EtOH",465)+T(380,143,"60 °C",muted,13)+T(587,22,"(S)-2-(ethylthio)octane",accent,16)+center(587,114,"Me","C₆H₁₃","SEt","H",false)+T(172,205,"Br toward · H away",muted,14)+T(587,205,"SEt away · H toward",accent,14),"Chapter 9, slide 14 (PDF p.16). The carbon framework remains fixed while nucleophilic attack reverses the reacting center. CIP: Br or S first, n-hexyl second, methyl third, H fourth.");
+   const genericFront=[[-90,"H",accent],[30,"R¹"],[150,"R²"]],genericRear=[[90,"X",warn],[-150,"R³"],[-30,"R⁴"]];
+   put("replace","#e2PathPlot","e2-map","E2 / NEWMAN → SAWHORSE → ALKENE",266,captionLine("Preserve the identity of each substituent",17)+T(125,41,"Newman",muted,13)+newman(125,128,genericFront,genericRear,27,65)+T(375,41,"Anti sawhorse",muted,13)+saw(375,138,"R¹","R²","R³","R⁴","H","X")+T(636,41,"Alkene",muted,13)+alkene(636,138,"R²","R¹","R³","R⁴",54)+arrow(209,138,"",255)+arrow(478,138,"",526)+T(380,246,"R² / R³ remain on one side; R¹ / R⁴ on the other.",accent,15),"Chapter 9, slide 37 (PDF p.39). H and X are anti-periplanar. The stereochemical mapping is maintained through the planar alkene.");
+   let di="";
+   for(let i=0;i<2;i++){const y=129+i*235,f=i===0?["Me","Ph"]:["Ph","Me"];di+=T(380,y-106,i===0?"(1R,2R)-1-bromo-1,2-diphenylpropane":"(1R,2S)-1-bromo-1,2-diphenylpropane",accent,16)+newman(120,y,[[-90,"H",accent],[30,f[0]],[150,f[1]]],[[90,"Br",warn],[-150,"Ph"],[-30,"H"]],27,61)+saw(376,y,f[0],f[1],"Ph","H")+alkene(625,y,f[1],f[0],"Ph","H",54)+arrow(205,y,"",253)+arrow(478,y,"",523)+T(625,y+76,i===0?"Z · phenyls cis":"E · phenyls trans",accent,15)+(i===0?sep(235):"");}
+   put("replace","#diastereoPlot","e2-diastereomers","E2 / DIAStereomer-specific products".toUpperCase(),470,di,"Chapter 9, slide 38 (PDF p.40). The anti conformer is shown as a Newman and a wedge/hashed-wedge sawhorse. The second diastereomer gives the opposite alkene geometry.");
+   const flat=T(155,20,"Trans starting halide",accent,15)+substitutedHex(105,111,"Cl","Me",true,false)+arrow(230,111,"KOtBu",290)+substitutedHex(342,111,"","Me",false,false,5)+T(342,186,"3-methylcyclohexene",ink,14)+sep(205)+T(155,228,"Cis starting halide",accent,15)+substitutedHex(105,315,"Cl","Me",true,true)+arrow(230,315,"KOtBu",290)+substitutedHex(365,315,"","Me",false,true,0)+T(365,392,"1-methylcyclohexene",ink,14)+T(495,315,"+",muted,20)+substitutedHex(575,315,"","Me",false,true,5)+T(575,392,"3-methylcyclohexene",ink,14);
+   put("replace","TWO CYCLOHEXYL PRODUCT PATTERNS","e2-flat-cyclohexyl","E2 / CIS–TRANS SUBSTRATES AND ACTUAL PRODUCTS",417,flat,"Chapter 9, slide 43 (PDF p.45). Solid wedge = toward; hashed wedge = away. The methyl-bearing carbon retains its geometry when it remains sp³; it is no longer a stereocenter in the alkene with the double bond at C1–C2.");
+   put("replace","CYCLOHEXYL ELIMINATION / ACTUAL ALKENE CONNECTIVITY","e2-chair-detail","E2 / REACTIVE CHAIR AND AVAILABLE β-H",260,T(190,24,"Trans: methyl occupies one axial site",accent,15)+chair(190,119,1,[[0,1,"Cl",warn],[1,-1,"Me",accent],[5,-1,"Hβ",accent]],53)+T(190,224,"Only C6 β-H can eliminate",ink,14)+T(570,24,"Cis: methyl is equatorial",accent,15)+chair(570,119,1,[[0,1,"Cl",warn],[1,1,"Me",ink],[1,-1,"Hβ",accent],[5,-1,"Hβ",accent]],53)+T(570,224,"C2 and C6 axial β-H available",ink,14),"Chapter 9, slide 43. Both reactive chairs have axial Cl. The adjacent axial bonds point oppositely. Chair inversion exchanges axial and equatorial, never up/down.");
+   let sn=T(380,18,"R = (CH₂)₃CHMe₂  ·  Et = CH₂CH₃",muted,14)+center(116,112,"Et","R","Cl","Me",true)+T(116,198,"(R) starting halide",ink,14)+arrow(222,112,"H₂O",287)+T(342,110,"C⁺",accent,20)+bond([342,110],[342,65],"line","Me")+bond([342,110],[296,151],"line","Et")+bond([342,110],[388,151],"line","R")+T(342,198,"Planar cation",ink,14)+arrow(423,112,"capture",480)+center(585,112,"Et","R","OH","Me",true)+T(585,198,"(R) alcohol · 39.5%",ink,14)+sep(221)+T(380,245,"Capture from the other face",accent,16)+center(380,333,"Et","R","OH","Me",false)+T(380,415,"(S) alcohol · 60.5% (net inversion)",accent,15);
+   put("replace","#racePlot","sn1-products","SN1 / EXPLICIT RACEMIZATION PRODUCTS",445,sn,"Chapter 9, slide 61 (PDF p.63). The measured example uses (R)-6-chloro-2,6-dimethyloctane in 80% aqueous acetone at 60 °C. The nearby ion pair biases capture; the measured products are 39.5% R and 60.5% S.");
+   put("after","#rotationPlot","e1-start","E1 / E2 — TRACK THE STARTING STEREOCENTERS",470,T(150,20,"E2 · concerted",accent,16)+saw(150,128,"Me","Ph","Ph","H")+arrow(265,128,"anti elimination",440)+alkene(570,128,"Ph","Me","Ph","H",65)+T(570,207,"Z · stereospecific",accent,14)+sep(235)+T(150,258,"E1 · stepwise",accent,16)+saw(150,365,"Me","Ph","Ph","H")+arrow(265,365,"ionize, rotate, −H⁺",440)+alkene(570,365,"Ph","Me","H","Ph",65)+T(570,443,"E accessible after σ rotation",accent,14),"Chapter 9, slide 63 (PDF p.65). The starting anti conformer is the stereoisomer shown in the slide. E1 ionization permits rotation before β-deprotonation; the E product is accessible, not an exclusive E1 product.");
+ }
+ if(n===10){
+   let pol="";
+   for(const [i,vals] of [[0,[true,true,true,true]],[1,[true,false,true,false]],[2,[true,false,false,true]]]){const y=94+i*128;pol+=T(87,y-12,["Isotactic","Syndiotactic","Atactic"][i],accent,15);let pts=Array.from({length:9},(_,j)=>[185+j*60,y+(j%2===0?23:0)]);pol+=pts.slice(0,-1).map((p,j)=>L(p,pts[j+1])).join("");vals.forEach((v,j)=>{const p=pts[j*2+1];pol+=bond(p,[p[0]-19,p[1]-57],wedgeType(!v),"H")+bond(p,[p[0]+19,p[1]-57],wedgeType(v),"X",accent)});if(i<2)pol+=sep(y+43);}
+   put("replace","TACTICITY","polymer-stereo","POLYMER TACTICITY / EXPLICIT H AND X",395,pol,"Chapter 10 Part 1, p.23. The same fixed zigzag backbone convention is used throughout: isotactic X groups share a face, syndiotactic groups alternate, and atactic configurations are irregular.");
+   function cycloRows(key,mode,target,title,top,group,reactant,reagent,caption){
+     const a=alkene(115,107,group,"H",group,"H",55),b=alkene(115,331,group,"H","H",group,55);
+     let h=T(115,24,"cis-"+reactant,accent,14)+a+arrow(212,107,reagent,275)+triangle(420,107,group,group,true,true,top,top!=="O"&&top!=="CH₂")+T(420,198,"Meso cis product",accent,14)+sep(218)+T(115,247,"trans-"+reactant,accent,14)+b+arrow(212,331,reagent,275)+triangle(400,331,group,group,true,false,top,top!=="O"&&top!=="CH₂")+T(400,423,"One enantiomer",ink,13)+T(515,331,"+",muted,19)+triangle(637,331,group,group,false,true,top,top!=="O"&&top!=="CH₂")+T(637,423,"Mirror image",ink,13);
+     put(mode,target,key,title,450,h,caption);
+   }
+   cycloRows("carbene-products","replace","DICHLOROCARBENE / CIS AND TRANS PRODUCTS","DICHLOROCARBENE / CIS AND TRANS CYCLOPROPANES","CCl₂","Me","2-butene",":CCl₂","Chapter 10 Part 2, slide 14 (PDF p.18). Syn addition preserves the alkene's relative substitution. The cis product is meso; trans addition gives the enantiomeric pair.");
+   cycloRows("simmons-products","after","DICHLOROCARBENE / CIS AND TRANS PRODUCTS","SIMMONS–SMITH / CIS AND TRANS CYCLOPROPANES","CH₂","Et","3-hexene","ICH₂ZnI","Chapter 10 Part 2, slide 16 (PDF p.20). The cis alkene gives meso cis-1,2-diethylcyclopropane. The trans alkene gives racemic trans-1,2-diethylcyclopropane.");
+   put("after","CYCLOPROPANATION","simmons-ring","SIMMONS–SMITH / CYCLIC ALKENE",205,T(140,22,"Cyclohexene",accent,15)+ring(hex(140,102,49),0)+arrow(245,102,"CH₂I₂ / Zn–Cu",382)+cyclicBridge(500,102,"CH₂",45)+T(500,184,"bicyclo[4.1.0]heptane",ink,14),"Chapter 10 Part 2, slide 15 (PDF p.19). Both new C–C bonds are formed from one face. The bridgehead hydrogens are on the opposite face.");
+ }
+ if(n===11){
+   const sec=T(115,18,"(S)-2-butanol",accent,15)+center(115,105,"Me","Et","OH","H",false)+arrow(218,105,"TsCl / Py",285)+center(380,105,"Me","Et","OTs","H",false)+T(380,185,"(S) · retained",accent,14)+arrow(480,105,"Nu⁻",545)+center(640,105,"Me","Et","Nu","H",true)+T(640,185,"Inverted geometry",accent,14);
+   put("replace","ACTIVATION THEN SUBSTITUTION","tosylate-retention","SULFONATE / RETENTION THEN INVERSION",211,sec,"Chapter 11, slide 30 (PDF p.32). Sulfonylation occurs at oxygen; the original C–O bond is unchanged. A later SN2 at the carbon reverses its geometry. R/S after substitution must be reassigned using the actual nucleophile.");
+   function sourceHexyl(cx,cy,group,front){
+   const p=[cx,cy],chain=[[cx-27,cy-20],[cx-53,cy-2],[cx-79,cy-20],[cx-104,cy-2]];
+   return L(p,chain[0])+L(chain[0],chain[1])+L(chain[1],chain[2])+L(chain[2],chain[3])+L(p,[cx+37,cy-28])+bond(p,[cx+20,cy+58],wedgeType(front),group,accent)+bond(p,[cx-23,cy+54],wedgeType(!front),"H");
+ }
+ const az=T(380,18,"2-Hexanol — original six-carbon skeleton",accent,15)+sourceHexyl(120,90,"OH",false)+arrow(171,90,"TsCl / Py",265)+sourceHexyl(380,90,"OTs",false)+arrow(434,90,"NaN₃ / DMF",525)+sourceHexyl(640,90,"N₃",true)+T(120,185,"(S) · OH away",muted,13)+T(380,185,"(S) · OTs away",muted,13)+T(640,185,"(R) · N₃ toward",accent,14);
+   put("after","SULFONATE STRUCTURES","tosylate-azide","SULFONATE / SOURCE AZIDE SUBSTITUTION",212,az,"Chapter 11, slide 33 (PDF p.35). The source uses 2-hexanol: the n-butyl chain is on the left, methyl on the right, and the original C–OH bond is a hashed wedge. The alcohol and tosylate are S; the azide is R. The priority order is O or N > n-butyl > methyl > H.");
+   function methylRing(cx,cy,group,face){const p=Array.from({length:6},(_,i)=>[cx+45*Math.sin(i*Math.PI/3),cy-45*Math.cos(i*Math.PI/3)]);return ring(p)+bond(p[0],[cx,cy-95],wedgeType(face),group,accent)+bond(p[4],[cx-83,cy+58],"hash","Me")}
+   put("after","SULFONATE / SOURCE AZIDE SUBSTITUTION","tosylate-cyclic","SULFONATE / CYCLIC ALCOHOL TO SULFIDE",236,T(130,17,"trans starting alcohol",accent,14)+methylRing(130,117,"OH",true)+arrow(250,107,"1. TsCl / Py",487)+T(368,137,"2. PhS⁻ (SN2)",accent,13)+methylRing(600,117,"SPh",false)+T(600,219,"cis product",accent,14),"Chapter 11, slide 33 (PDF p.35). The remote methyl stereocenter stays unchanged. Activation preserves the C–O configuration; phenylthiolate substitution inverts the reacting center.");
+   put("after","SULFONATE / CYCLIC ALCOHOL TO SULFIDE","tosylate-e2","SULFONATE / TRANS-DIAXIAL E2",245,T(106,23,"Trans methyl / OTs",accent,14)+substitutedHex(87,108,"OTs","Me",false,true)+arrow(205,108,"EtO⁻",257)+chair(363,108,-1,[[0,-1,"OTs",warn],[1,1,"Me",accent],[5,1,"Hβ",accent]],51)+T(363,202,"Only the other β-site has axial H",muted,13)+arrow(480,108,"E2",530)+substitutedHex(591,108,"","Me",false,true,5)+T(591,202,"3-methylcyclohexene",accent,14),"Chapter 11, slide 34 (PDF p.36). The trans methyl and OTs are both axial in the reactive chair, preventing elimination toward the methyl-bearing carbon. The methyl retains its configuration.");
+   put("after","Ph₃PBr₂ / ALKOXYPHOSPHONIUM ELECTRON ACCOUNTING","phosphine-inversion","Ph₃PBr₂ / CHIRAL CARBON TRACKING",228,T(115,20,"Chiral alcohol",accent,14)+center(115,108,"Me","Et","OH","H",false)+arrow(215,108,"Ph₃PBr₂",282)+center(380,108,"Me","Et","OPPh₃⁺","H",false)+T(380,195,"C–O retained",accent,14)+arrow(480,108,"Br⁻",545)+center(640,108,"Me","Et","Br","H",true)+T(640,195,"Inversion at C",accent,14),"Chapter 11, PDF p.41 states inversion in step 3. This is a separately drawn (S)-2-butanol illustration of that rule, not a claim to reproduce the inaccessible exact slide 41 substrate. The detailed electron-pair mechanism remains above.");
+   put("after","SOCl₂ / CHLOROSULFITE ELECTRON ACCOUNTING","chloride-inversion","SOCl₂ / PYRIDINE-ASSISTED SN2",217,T(115,20,"Chiral alcohol",accent,14)+center(115,105,"Me","Et","OH","H",false)+arrow(215,105,"SOCl₂ / Py",282)+center(380,105,"Me","Et","OS(O)Cl","H",false)+arrow(480,105,"Cl⁻",545)+center(640,105,"Me","Et","Cl","H",true)+T(380,186,"Retention at activation",muted,13)+T(640,186,"SN2 inversion",accent,14),"Illustrative chiral extension of the pyridine-assisted SN2 pathway in Chapter 11, slide 36 (PDF p.38); the slide itself uses a primary alcohol. SOCl₂ stereochemical outcome can depend on conditions.");
+ }
+ if(n===12){
+   let st=T(111,24,"trans-stilbene",accent,15)+alkene(110,111,"Ph","H","H","Ph",53)+arrow(202,111,"PhCO₃H",265)+triangle(390,111,"Ph","Ph",true,false)+T(390,207,"trans oxide",accent,14)+T(505,111,"+",muted,20)+triangle(636,111,"Ph","Ph",false,true)+T(636,207,"mirror image",ink,14)+sep(229)+T(111,253,"cis-stilbene",accent,15)+alkene(110,335,"Ph","H","Ph","H",53)+arrow(202,335,"PhCO₃H",265)+triangle(450,335,"Ph","Ph",false,false)+T(450,431,"meso cis-stilbene oxide",accent,14);
+   put("after","OXYGEN TRANSFER","stilbene-epoxidation","EPOXIDATION / STEREOSPECIFIC SYN OXYGEN TRANSFER",456,st,"Chapter 12, slide 13 (PDF p.15). Peroxybenzoic acid preserves the alkene geometry: trans-stilbene gives racemic trans oxide (55%); cis-stilbene gives meso cis oxide (52%).");
+   const nf=[[-90,"O⁻",accent],[30,"Me"],[150,"H"]],rg=[[-30,"Br",warn],[90,"Me"],[-150,"H"]],ra=[[90,"Br",warn],[-150,"Me"],[-30,"H"]];
+   let hg=T(120,22,"Gauche (60°)",accent,15)+newman(120,106,nf,rg,28,64)+arrow(209,106,"rotate C–C",261)+T(380,22,"Anti (180°)",accent,15)+newman(380,106,nf,ra,28,64)+arrow(473,106,"SN2",525)+triangle(640,107,"Me","Me",true,false)+T(640,207,"(2R,3R) epoxide",accent,14)+T(250,207,"C2 = R, C3 = S before closure",muted,14);
+   put("replace","HALOHYDRIN / ROTATE FROM GAUCHE TO ANTI","halohydrin-newman","HALOHYDRIN / EXACT NEWMAN CONFIGURATION AND INVERSION",229,hg,"Chapter 12, slide 15 (PDF p.17). View along C2 (front) toward C3 (rear). O⁻/Br rotate from gauche to anti; H and Me are ordered to retain the source (2R,3S) configuration. Backside substitution at C3 gives the trans (R,R) epoxide.");
+   put("after","HALOHYDRIN / EXACT NEWMAN CONFIGURATION AND INVERSION","halohydrin-chair","HALOHYDRIN / DIEQUATORIAL TO DIAXIAL RING CLOSURE",232,T(140,22,"Diequatorial",accent,15)+chair(140,112,-1,[[0,1,"O⁻",accent],[1,-1,"Br",warn]],53)+arrow(237,112,"chair flip",293)+T(380,22,"Diaxial",accent,15)+chair(380,112,1,[[0,1,"O⁻",accent],[1,-1,"Br",warn]],53)+arrow(476,112,"SN2",532)+cyclicBridge(590,111,"O",42)+T(140,206,"Not aligned",muted,14)+T(380,206,"Backside closure",accent,14)+T(640,206,"Cyclohexene oxide",ink,14),"Chapter 12, slide 15 (PDF p.17). The trans alkoxide and bromide retain their up/down configurations during the chair flip. Cyclization inverts the bromine-bearing carbon.");
+   let bs=T(135,22,"meso-2,3-dimethyloxirane",accent,15)+triangle(135,105,"Me","Me",false,false)+arrow(248,105,"NaOH / H₂O",310)+diol(410,105,true,false)+T(410,189,"(2R,3R)",accent,14)+T(535,105,"+",muted,20)+diol(645,105,false,true)+T(645,189,"(2S,3S)",accent,14);
+   put("after","BASIC EPOXIDE OPENING / LEWIS STRUCTURES","basic-meso-opening","BASIC EPOXIDE OPENING / MESO → ENANTIOMERIC DIOLS",215,bs,"Chapter 12, slide 22 (PDF p.24). Hydroxide attacks either equivalent epoxide carbon from the opposite face. One C–O bond breaks, the other is retained, and the product is a racemic pair of 2,3-butanediols.");
+   let ac="";
+   for(let i=0;i<2;i++){const y=105+i*216;ac+=T(140,y-83,"Cyclohexene oxide",accent,15)+cyclicBridge(110,y,"O",40)+arrow(245,y,i===0?"MeOH / H₂SO₄":"H₂O / HClO₄",380)+substitutedHex(506,y,i===0?"OMe":"OH","OH",false,true,-1,false,true)+T(506,y+85,i===0?"(±)-trans-2-methoxycyclohexanol":"(±)-trans-1,2-cyclohexanediol",accent,14)+T(694,y,"+ mirror",muted,13)+(i===0?sep(212):"");}
+   put("after","ACIDIC EPOXIDE OPENING / LEWIS STRUCTURES","acid-cyclic-opening","ACIDIC EPOXIDE OPENING / TRANS PRODUCTS",435,ac,"Chapter 12, slide 26 (PDF p.28). The original oxygen retains its bond at the un-attacked carbon; solvent adds from the opposite face at the other carbon. One enantiomer of each racemic product is drawn.");
+   function cpent(cx,cy,prod){const p=[[cx+39,cy-29],[cx-39,cy-29],[cx-61,cy+24],[cx,cy+64],[cx+61,cy+24]],a=p[0],b=p[1],o=[cx,cy-91];let s=ring(p)+bond(a,[cx+106,cy-49],"hash","Me")+bond(b,[cx-106,cy-49],prod?"hash":"hash",prod?"Et":"H",prod?accent:ink);if(prod){s+=bond(a,[cx+50,cy-102],"wedge","OH",accent)+bond(b,[cx-45,cy-102],"wedge","H")}else{s+=bond(a,o,"wedge","",accent,0,10)+bond(b,o,"wedge","",accent,0,10)+T(o[0],o[1]-12,"O",accent,16)}return s;}
+   put("replace","ORGANOCUPRATE / CYCLIC EPOXIDE INVERSION","cuprate-cip","ORGANOCUPRATE / VERIFIED ABSOLUTE CONFIGURATION",260,T(183,21,"(1S,2R) epoxide",accent,16)+cpent(183,139,false)+arrow(310,137,"Et₂Cu(CN)Li₂",448)+T(379,166,"then H₃O⁺",accent,13)+T(578,21,"(1S,2S) alcohol",accent,16)+cpent(578,139,true)+T(183,229,"C1 right · C2 left",muted,13)+T(578,229,"C1 retained · C2 inverted",accent,14),"Chapter 12, slide 32 (PDF p.34). The methyl group is behind the ring at C1, both epoxide C–O bonds point forward, and Et enters behind C2. Absolute configurations are assigned with CIP priorities for the actual reactant and product, not by assuming every inversion changes the R/S letter.");
+   put("replace","STEREOCHEMICAL OUTCOMES","syn-anti-glycol","DIHYDROXYLATION / SOLID AND HASHED WEDGES",224,T(167,21,"Syn · same face",accent,16)+substitutedHex(139,112,"OH","OH",true,true,-1,false,true)+T(167,198,"OsO₄ or cold KMnO₄",ink,14)+T(548,21,"Anti · opposite faces",accent,16)+substitutedHex(519,112,"OH","OH",false,true,-1,false,true)+T(548,198,"Epoxidation then opening",ink,14),"Relative geometry is explicit. Both new C–O bonds are drawn with solid wedges for syn addition; one is drawn as a true hashed wedge for anti addition.");
+   put("after","DIHYDROXYLATION / SOLID AND HASHED WEDGES","meso-racemic-cyclic","GLYCOL SYNTHESIS / MESO AND RACEMIC DIMETHYL PRODUCTS",275,T(103,21,"1,2-dimethylcyclohexene",accent,13)+substitutedHex(72,131,"Me","Me",true,true,0)+arrow(170,131,"",241)+T(353,21,"meso (cis OH)",accent,15)+substitutedHex(318,137,"OH","OH",true,true,-1,true)+T(353,250,"OsO₄ / workup",ink,14)+T(600,21,"(±) trans OH",accent,15)+substitutedHex(575,137,"OH","OH",false,true,-1,true)+T(600,250,"Peracid → H₃O⁺",ink,14),"Chapter 12, slide 36 (PDF p.38), Study Problem 12.4. Each methyl occupies the opposite face from OH on its carbon. Syn addition gives the meso diol; anti opening gives the trans racemic diol (one enantiomer drawn).");
+   function decalin(cx,cy){const z=.23,k=Math.sqrt(3)/2;const p=[[0,-.5,z],[0,.5,-z],[-k,1,z],[-2*k,.5,-z],[-2*k,-.5,z],[-k,-1,-z],[k,-1,-z],[2*k,-.5,z],[2*k,.5,-z],[k,1,z]];const pr=v=>[cx+69*(v[0]+.22*v[1]),cy+69*(.53*v[1]-.95*v[2])];const s=[0,1,2,3,4,5],t=[0,6,7,8,9,1];let h=ring(s.map(i=>pr(p[i])))+ring(t.map(i=>pr(p[i])));h+=bond(pr(p[0]),pr([0,-.5,z+1.1]),"line","OH",accent,10)+bond(pr(p[1]),pr([0,.5,-z-1.1]),"line","OH",accent,10);return h;}
+   put("replace","PERIODATE / CONSTRAINED DIOLS","periodate-constrained","PERIODATE / CONSTRAINED O–O GEOMETRY",257,T(220,23,"Rigid trans-fused junction diol",accent,15)+decalin(220,124)+T(220,237,"Opposite axial OH groups",ink,14)+T(567,23,"Cyclic ester requirement",accent,15)+T(533,98,"O",accent,19)+T(601,98,"O",accent,19)+T(567,48,"I",accent,19)+L([539,86],[559,60],accent)+L([595,86],[575,60],accent)+L([533,111],[533,153])+L([601,111],[601,153])+L([533,153],[601,153])+T(567,184,"Both oxygens must reach iodine",ink,13)+T(567,229,"No closure → no cleavage",accent,14),"Chapter 12, slide 39 (PDF p.41). A rigid trans-fused bridgehead diol has opposing OH directions and cannot form the required cyclic ester. The second panel explains the geometric test rather than inventing the exact stereochemistry of the slide's other constrained-ring exercise.");
+ }
+ return out;
+}
+
+
+const $=id=>document.getElementById(id),D=window.MATERIA_LECTURES;
+if(!D){$("chapterTitle").textContent="Lecture data unavailable";$("voiceStatus").textContent="Reload the page to try again.";throw new Error("Missing lecture data")}
+const params=new URLSearchParams(location.search),chapter=D[params.get("chapter")]?Number(params.get("chapter")):9,unit=D[chapter];
+const scenes=[],sections=[];let duration=0;
+for(const [id,title,source,steps] of unit.sections){
+ const first=scenes.length;
+ for(const [heading,equation,narration,diagram] of steps){
+  const length=Math.max(11,Math.ceil(narration.length/4.1)+2);
+  scenes.push({id,title,source,heading,equation,narration,diagram,start:duration,length});duration+=length;
+ }
+ sections.push({id,title,source,first,end:scenes.length,duration:duration-scenes[first].start});
+}
+const index=sections.find(s=>s.id===params.get("section"))?.first??0;
+let current=index,offset=0,playing=false,frame=0,previous=0,voiceOn=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined",captions=true,speechToken=0,voiceRunning=false,hold=0,speed=1,ended=false,utterance=null;
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const ns="http://www.w3.org/2000/svg";
+const colors={ink:"var(--fg)",accent:"var(--accent)",warn:"var(--accent2)",muted:"var(--muted)"};
+const diagrams=Object.fromEntries(makeStereoAudit(chapter).map(p=>[p.key,p.html]));
+function svgWrap(label,w,h,body){return '<svg xmlns="'+ns+'" role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'}
+function line(x1,y1,x2,y2,c=colors.ink,width=2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round"/>'}
+function tx(x,y,t,c=colors.ink,size=17,anchor="middle"){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-family="Arial,sans-serif" font-size="'+size+'">'+t+'</text>'}
+function arrow(x1,y1,x2,y2,c=colors.accent){const a=Math.atan2(y2-y1,x2-x1),u=9;return line(x1,y1,x2,y2,c,2)+line(x2,y2,x2-u*Math.cos(a-.46),y2-u*Math.sin(a-.46),c,2)+line(x2,y2,x2-u*Math.cos(a+.46),y2-u*Math.sin(a+.46),c,2)}
+function customVisual(k){
+ if(k==="energy"){
+  const path=(d,c)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3"/>';
+  return svgWrap("Qualitative free-energy profiles",760,290,line(80,245,705,245)+line(80,245,80,30)+arrow(80,245,80,20)+arrow(80,245,715,245)+path("M100 170 C215 170 215 32 340 32 S450 211 680 211",colors.warn)+path("M100 170 C215 170 240 99 340 99 S470 211 680 211",colors.accent)+line(100,170,680,170,colors.muted,1)+line(525,170,525,211,colors.muted,1)+tx(340,20,"Higher ΔG‡",colors.warn,15)+tx(340,87,"Lower ΔG‡",colors.accent,15)+tx(535,194,"ΔG°",colors.muted,14,"start")+tx(395,277,"Reaction coordinate",colors.muted,14)+tx(87,18,"G",colors.ink,16,"start")+tx(107,158,"Reactants",colors.muted,13,"start")+tx(675,231,"Products",colors.muted,13,"end"));
+ }
+ if(k==="trans-alkene"||k==="cis-alkene"){
+  const cis=k==="cis-alkene",l=275,r=485,y=126;
+  return svgWrap(cis?"Z alkene, higher-priority groups on the same side":"E alkene, higher-priority groups on opposite sides",760,248,line(l,y-5,r,y-5)+line(l,y+5,r,y+5)+line(l,y,l-65,y-56)+line(l,y,l-65,y+56)+line(r,y,r+65,y-56)+line(r,y,r+65,y+56)+tx(l-84,y-65,"R",colors.accent,25)+tx(l-84,y+76,"H")+tx(r+84,y-65,cis?"R′":"H",cis?colors.accent:colors.ink,25)+tx(r+84,y+76,cis?"H":"R′",cis?colors.ink:colors.accent,25)+tx(380,225,cis?"Z · higher-priority groups together":"E · higher-priority groups opposite",colors.accent,17));
+ }
+ if(k==="radical-selectivity"){
+  return svgWrap("Isobutane has nine primary hydrogens and one tertiary hydrogen",760,255,line(380,115,245,65)+line(380,115,515,65)+line(380,115,380,205)+line(380,115,380,55,colors.accent,3)+tx(380,120,"C",colors.ink,18)+tx(227,63,"CH₃",colors.ink,21)+tx(533,63,"CH₃",colors.ink,21)+tx(380,228,"CH₃",colors.ink,21)+tx(380,43,"H",colors.accent,23)+tx(150,172,"9 primary H",colors.muted,18)+tx(610,172,"1 tertiary H",colors.accent,18)+tx(380,251,"Compare number of H × reactivity per H",colors.muted,14));
+ }
+ if(k==="basic-epoxide"||k==="acid-epoxide"){
+  const acid=k==="acid-epoxide",target=acid?230:345;
+  const ring=line(230,130,345,130)+line(230,130,280,56)+line(345,130,295,56)+tx(287,45,acid?"OH⁺":"O",colors.warn,24)+tx(223,151,"C",colors.ink,17)+tx(354,151,"CH₂",colors.ink,17)+line(230,130,174,88)+line(230,130,170,173)+tx(151,85,"Me")+tx(144,184,"Me");
+  const fromX=acid?103:460,fromY=acid?211:205;
+  const product=acid?"HOCH₂–C(Me)₂–OMe":"(Me)₂C(O⁻)–CH₂–OEt";
+  return svgWrap(acid?"Acidic opening at tertiary carbon":"Basic opening at primary carbon",760,270,ring+tx(fromX,fromY+15,acid?"MeOH":"EtO⁻",colors.accent,20)+arrow(fromX+(acid?20:-20),fromY-10,target+(acid?-12:13),145)+arrow(435,110,495,110)+tx(607,105,product,colors.accent,16)+tx(607,138,acid?"after deprotonation":"alkoxide intermediate",colors.muted,13)+tx(380,250,"Attack at selected carbon; original O stays attached to the other carbon.",colors.muted,14));
+ }
+ return "";
+}
+function renderEquation(eq){
+ const split=eq.split(/\s*(→|⇌)\s*/);
+ if(split.length>1&&split.length<=7){
+  const wrap=document.createElement("div");wrap.className="equation-tiles";
+  split.forEach((piece,i)=>{const el=document.createElement("div");el.className=i%2?"step-arrow":"tile";el.textContent=piece;el.style.setProperty("--delay",(i*.095)+"s");wrap.append(el)});
+  return wrap;
+ }
+ const el=document.createElement("div");el.className="concept-visual";el.textContent=eq;return el;
+}
+function render(){
+ const s=scenes[current],v=$("visual"),stage=$("stage");
+ $("sectionName").textContent=s.title;$("source").textContent=s.source;$("sceneTitle").textContent=s.heading;$("formula").textContent=s.equation;$("caption").textContent=s.narration;$("sceneCount").textContent=(current+1)+" / "+scenes.length;
+ v.replaceChildren();
+ const markup=s.diagram&&(diagrams[s.diagram]||customVisual(s.diagram));
+ if(markup){v.innerHTML=markup}else{v.append(renderEquation(s.equation))}
+ stage.classList.remove("enter");void stage.offsetWidth;stage.classList.add("enter");
+ for(const b of $("sections").querySelectorAll("button"))b.setAttribute("aria-current",String(b.dataset.section===s.id));
+ $("prev").disabled=current===0;$("next").disabled=current===scenes.length-1;updateClock();
+}
+function updateClock(){const t=Math.min(duration,scenes[current].start+offset);$("seek").value=String(Math.floor(t));$("elapsed").textContent=fmt(t)}
+function stopSpeech(){speechToken++;voiceRunning=false;utterance=null;if(voiceOn||typeof speechSynthesis!=="undefined"){try{speechSynthesis.cancel()}catch(e){}}}
+function speak(){
+ stopSpeech();if(!playing||!voiceOn)return;
+ const token=++speechToken;
+ try{const u=new SpeechSynthesisUtterance(scenes[current].narration);utterance=u;u.lang="ko-KR";u.rate=speed;const voices=speechSynthesis.getVoices(),ko=voices.find(v=>v.lang.toLowerCase()==="ko-kr")||voices.find(v=>v.lang.toLowerCase().startsWith("ko"));if(ko)u.voice=ko;
+ voiceRunning=true;u.onend=()=>{if(token===speechToken)voiceRunning=false};u.onerror=e=>{if(token===speechToken){voiceRunning=false;if(e.error!=="canceled"&&e.error!=="interrupted")$("voiceStatus").textContent="Voice unavailable on this device. Captions continue."}};
+ speechSynthesis.speak(u);$("voiceStatus").textContent=ko?"Korean browser narration · estimated timeline":"Voice depends on browser language support; captions always available.";
+ }catch(e){voiceRunning=false;$("voiceStatus").textContent="Voice unavailable. Captions continue."}
+}
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Play";if(!v){cancelAnimationFrame(frame);frame=0;previous=0;stopSpeech()}else{previous=0;speak();if(!frame)frame=requestAnimationFrame(tick)}}
+function selectScene(i,keep=playing){
+ stopSpeech();current=Math.max(0,Math.min(scenes.length-1,i));offset=0;hold=0;ended=false;render();if(keep){playing=true;$("play").textContent="Pause";speak();if(!frame)frame=requestAnimationFrame(tick)}else setPlaying(false);
+}
+function tick(ts){
+ frame=0;if(!playing)return;
+ const dt=previous?Math.min((ts-previous)/1000,.25):0;previous=ts;offset+=dt*speed;
+ const s=scenes[current];
+ if(offset>=s.length){
+  if(voiceRunning&&hold<20){hold+=dt;offset=s.length-.001}
+  else if(current<scenes.length-1){selectScene(current+1,true)}
+  else{offset=s.length;ended=true;setPlaying(false);updateClock();$("voiceStatus").textContent="End of chapter. Choose a section or replay.";return}
+ }
+ updateClock();if(playing&&!frame)frame=requestAnimationFrame(tick);
+}
+$("chapterTitle").textContent="Chapter "+chapter+" — "+unit.title;$("chapterSubtitle").textContent=unit.subtitle+" · "+sections.length+" sections · ~"+Math.ceil(duration/60)+" min at 1×";
+$("guide").href="./#attraction/"+unit.route;
+for(const n of Object.keys(D)){const a=document.createElement("a");a.href="?chapter="+n;a.textContent="CH "+n+" / "+D[n].title;if(Number(n)===chapter)a.setAttribute("aria-current","page");$("chapterLinks").append(a)}
+for(const sec of sections){const li=document.createElement("li"),b=document.createElement("button"),small=document.createElement("small");b.type="button";b.dataset.section=sec.id;b.textContent=sec.title;small.textContent=sec.source+" · "+fmt(sec.duration);b.append(small);b.onclick=()=>{selectScene(sec.first,playing);try{const url=new URL(location.href);url.searchParams.set("section",sec.id);history.replaceState(null,"",url)}catch(e){}};li.append(b);$("sections").append(li)}
+$("seek").max=String(duration);$("total").textContent=fmt(duration);
+$("voice").disabled=!voiceOn;$("voice").textContent=voiceOn?"Voice on":"Voice unavailable";$("voice").setAttribute("aria-pressed",String(voiceOn));
+$("voiceStatus").textContent=voiceOn?"Press Play to start Korean narration.":"Audio synthesis is unsupported; captions remain available.";
+$("play").onclick=()=>{if(playing){setPlaying(false)}else{if(ended){selectScene(0,false)}else if(voiceOn&&offset>0){offset=0;updateClock()}setPlaying(true)}};
+$("prev").onclick=()=>selectScene(current-1,playing);$("next").onclick=()=>selectScene(current+1,playing);
+$("restart").onclick=()=>selectScene(index,playing);
+$("voice").onclick=()=>{voiceOn=!voiceOn;$("voice").textContent=voiceOn?"Voice on":"Voice off";$("voice").setAttribute("aria-pressed",String(voiceOn));if(voiceOn&&playing){offset=0;speak()}else stopSpeech()};
+$("cc").onclick=()=>{captions=!captions;$("captionArea").dataset.captions=captions?"on":"off";$("cc").textContent=captions?"CC on":"CC off";$("cc").setAttribute("aria-pressed",String(captions))};
+$("speed").onchange=e=>{speed=Number(e.target.value)||1;if(playing&&voiceOn){offset=0;speak()}};
+$("seek").onchange=e=>{const t=Number(e.target.value),i=scenes.findIndex(s=>t<s.start+s.length);selectScene(i<0?scenes.length-1:i,playing)};
+$("theme").onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("materia-theme",root.dataset.theme)}catch(e){}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&playing)setPlaying(false);if(e.target.closest("button,input,select,a"))return;if(e.code==="Space"){e.preventDefault();$("play").click()}else if(e.key==="ArrowRight"){e.preventDefault();selectScene(current+1,playing)}else if(e.key==="ArrowLeft"){e.preventDefault();selectScene(current-1,playing)}});
+window.addEventListener("pagehide",()=>setPlaying(false));render();
+
+</script></body></html>
