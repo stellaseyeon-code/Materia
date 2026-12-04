@@ -718,9 +718,43 @@ const c=document.getElementById('epCanvas');if(!c)return;const ctx=c.getContext(
 const el=id=>document.getElementById(id),mix=(a,b,t)=>a+(b-a)*t;
 function project(p){let [x,y,z]=p,a=x*Math.cos(ry)+z*Math.sin(ry),b=z*Math.cos(ry)-x*Math.sin(ry),d=y*Math.cos(rx)-b*Math.sin(rx),e=y*Math.sin(rx)+b*Math.cos(rx),f=9/(9-e);return[W/2+a*110*f,H/2-d*110*f,e,f]}
 function draw(){if(!document.contains(c))return;c.__materiaRedraw=draw;let t=q*q*(3-2*q),atoms=[],bonds=[],blue='#a1dbef',red='#e49d91',caption='';const A=(p,l,col='#d5dadc',r=.18)=>{atoms.push({p,l,col,r});return p},B=(a,b,o=1,offset=0)=>{if(o>.02)bonds.push({a,b,o,offset})};let a=A([-.7,0,0],'C'),b=A([.7,0,0],'C');B(a,b);
-if(m<3){let left=m===1,target=left?a:b,stay=left?b:a,sign=left?-1:1;let o=A([mix(0,stay[0],t),mix(1.05,1.35,t),0],q>.98?(m===1?'OH':'O⁻'):m===1?'OH⁺':'O',red,.2);B(stay,o);B(target,o,1-t);let nu=A([target[0]+sign*mix(2.0,.55,t),mix(-.7,-.85,t),mix(-.65,-.5,t)],m===2?'Et':m===1?(q>.98?'O⁺(H)Me':'MeOH'):(q>.98?'OEt':'EtO⁻'),blue,.22);B(target,nu,t);for(let k=0;k<2;k++){let z=k?-.8:.8;B(a,A([-1.35,-.55,z],'Me'));B(b,A([1.35,-.55,z],'H'))}caption=q<.02?(m===1?'Protonated epoxide: more substituted carbon selected in this example.':'Nucleophile approaches the less substituted carbon.') :q>.98?'Ring-opened intermediate: original oxygen stays on the un-attacked carbon. Proton transfer or workup yields the neutral product.':'Backside attack forms the new bond as the attacked C–O bond breaks.'}
-else if(m===3){B(a,b,1-t,9);let o=A([0,mix(2.0,1.05,t),0],'O',red,.2);B(a,o,t);B(b,o,t);B(a,A([-1.5,-.6,.65],'R'));B(a,A([-1.5,-.6,-.65],'H'));B(b,A([1.5,-.6,.65],'R′'));B(b,A([1.5,-.6,-.65],'H'));caption='Concerted oxygen transfer: two C–O bonds form on the same face as the π bond is consumed.'}
-else {B(a,b,1-t,9);let o=A([-.7,mix(2,1.2,t),0],'OH',red,.2),p=A([.7,mix(m===4?2:-2,m===4?1.2:-1.2,t),0],'OH',red,.2);B(a,o,t);B(b,p,t);B(a,A([-1.45,-.4,.6],'R'));B(a,A([-1.45,-.4,-.6],'H'));B(b,A([1.45,m===4?-.4:.4,.6],'R′'));B(b,A([1.45,m===4?-.4:.4,-.6],'H'));caption=m===4?'Syn dihydroxylation: both OH groups occupy the same face.':'Anti glycol: net stereochemical outcome of epoxidation followed by backside opening; this view summarizes the net change, not a one-step mechanism.'}
+if(m<3){
+ let left=m===1,target=left?a:b,stay=left?b:a,sign=left?-1:1;
+ const o=A([mix(0,stay[0]+(left?.12:-.12),t),mix(1.05,1.23,t),0],q>.98?(m===1?'OH':'O⁻'):m===1?'OH⁺':'O',red,.2);
+ B(stay,o);B(target,o,1-t);
+ // Nu approaches on the extension of the original O—C bond, opposite O.
+ const v=[sign*.7,-1.05,0],d=Math.hypot(v[0],v[1]),reach=mix(2.1,1.12,t);
+ const nu=A([target[0]+reach*v[0]/d,target[1]+reach*v[1]/d,0],m===2?'Et':m===1?(q>.98?'O⁺(H)Me':'MeOH'):(q>.98?'OEt':'EtO⁻'),blue,.22);B(target,nu,t);
+ for(let k=0;k<2;k++){
+  const z=k?-.80:.80;
+  for(const [carbon,side,label] of [[a,-1,'Me'],[b,1,'H']]){
+   // The attacked carbon's two remaining substituents undergo umbrella inversion;
+   // the un-attacked carbon retains the original spatial order of its substituents.
+   const moving=carbon===target;
+   const shift=moving?mix(-.48,.48,t):-.48;
+   B(carbon,A([carbon[0]+side*(moving?mix(.66,.47,t):.66),shift,z],label));
+  }
+ }
+ caption=q<.02?(m===1?'Protonated epoxide: nucleophile approaches the more substituted carbon along the opposite C–O axis.':'Nucleophile approaches the less substituted carbon opposite its C–O bond.'):q>.98?'Ring-opened intermediate: the original oxygen stays on the un-attacked carbon. Proton transfer or workup gives the neutral product.':'Backside attack: new bond formation accompanies C–O cleavage; the attacked center undergoes umbrella inversion.';
+}else if(m===3){
+ B(a,b,1-t,9);
+ const o=A([0,0,mix(2.0,1.1,t)],'O',red,.2);B(a,o,t);B(b,o,t);
+ // At t=0 all four alkene substituents lie in the xy plane; oxygen approaches +z.
+ for(const [carbon,side,group] of [[a,-1,'R'],[b,1,'R′']]){
+  B(carbon,A([carbon[0]+side*.68,.84,-.52*t],group));
+  B(carbon,A([carbon[0]+side*.68,-.84,-.52*t],'H'));
+ }
+ caption='Concerted oxygen transfer: the planar alkene receives two C–O bonds from the same face (+z); relative alkene geometry is preserved.';
+}else{
+ B(a,b,1-t,9);
+ const faces=[1,m===4?1:-1];
+ for(const [j,carbon,side,group] of [[0,a,-1,'R'],[1,b,1,'R′']]){
+  const face=faces[j],o=A([carbon[0]+side*.1*t,0,face*mix(2,1.12,t)],'OH',red,.2);B(carbon,o,t);
+  B(carbon,A([carbon[0]+side*.68,.84,-face*.52*t],group));
+  B(carbon,A([carbon[0]+side*.68,-.84,-face*.52*t],'H'));
+ }
+ caption=m===4?'Syn glycol: both C–O bonds form on the same face of the initially planar alkene.':'Anti glycol: opposite-face OH bonds illustrate the net result of epoxidation followed by backside opening, not a concerted anti addition.';
+}
 ctx.fillStyle=canvasThemeColor('#080909');ctx.fillRect(0,0,W,H);ctx.strokeStyle=canvasThemeColor('#25292a');ctx.beginPath();ctx.arc(W/2,H/2,180,0,Math.PI*2);ctx.stroke();
 bonds.sort((x,y)=>(project(x.a)[2]+project(x.b)[2])-(project(y.a)[2]+project(y.b)[2])).forEach(({a,b,o,offset})=>{let p=project(a),v=project(b);ctx.save();ctx.globalAlpha=o;ctx.strokeStyle=canvasThemeColor('#b9c4c7');ctx.lineWidth=4;if(o<.98)ctx.setLineDash([7,7]);ctx.beginPath();ctx.moveTo(p[0],p[1]+offset);ctx.lineTo(v[0],v[1]+offset);ctx.stroke();ctx.restore()});atoms.map(a=>({...a,v:project(a.p)})).sort((a,b)=>a.v[2]-b.v[2]).forEach(a=>{let [x,y,z,f]=a.v,R=a.r*110*f,g=ctx.createRadialGradient(x-R*.35,y-R*.4,0,x,y,R);g.addColorStop(0,'#fff');g.addColorStop(.4,a.col);g.addColorStop(1,'#30383c');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,Math.PI*2);ctx.fill();ctx.fillStyle=canvasThemeColor(a.col);ctx.font='19px Arial';ctx.textAlign='center';ctx.fillText(a.l,x,y-R-8)});el('epCaption').textContent=caption;el('epTime').value=Math.round(q*100)}
 function tick(now){raf=null;if(!document.contains(c))return;let dt=last?Math.min(now-last,80):0;last=now;if(playing){q=Math.min(1,q+dt/3200*+el('epSpeed').value);if(q===1){playing=false;el('epPlay').textContent='Play'}draw();if(playing)raf=requestAnimationFrame(tick)}}
@@ -803,11 +837,16 @@ function makeStereoAudit(n){
    return s;
  }
  function diol(cx,cy,lf,rf){const a=[cx-37,cy],b=[cx+37,cy];return L(a,b)+bond(a,[cx-99,cy+25],"line","Me")+bond(b,[cx+99,cy+25],"line","Me")+bond(a,[a[0]-11,cy-58],wedgeType(lf),"OH",accent)+bond(a,[a[0]+25,cy-58],wedgeType(!lf),"H")+bond(b,[b[0]+11,cy-58],wedgeType(rf),"OH",accent)+bond(b,[b[0]-25,cy-58],wedgeType(!rf),"H");}
- function substitutedHex(cx,cy,a,b,af,bf,double=-1,methyls=false){
+ function substitutedHex(cx,cy,a,b,af,bf,double=-1,methyls=false,explicitH=false){
    const pts=hex(cx,cy,43);let s=ring(pts,double);
-   if(a)s+=bond(pts[0],[cx+91,cy+49],double===0||double===5?"line":wedgeType(af),a,accent);
-   if(b)s+=bond(pts[1],[cx+91,cy-49],double===0?"line":wedgeType(bf),b,accent);
+   const sp2=i=>double>=0&&(i===double||i===(double+1)%pts.length);
+   if(a)s+=bond(pts[0],[cx+91,cy+49],sp2(0)?"line":wedgeType(af),a,accent);
+   if(b)s+=bond(pts[1],[cx+91,cy-49],sp2(1)?"line":wedgeType(bf),b,accent);
    if(methyls){s+=bond(pts[0],[cx+23,cy+84],wedgeType(!af),"Me")+bond(pts[1],[cx+23,cy-84],wedgeType(!bf),"Me");}
+   else if(explicitH){
+    if(a&&!sp2(0))s+=bond(pts[0],[cx+19,cy+62],wedgeType(!af),"H");
+    if(b&&!sp2(1))s+=bond(pts[1],[cx+19,cy-62],wedgeType(!bf),"H");
+   }
    return s;
  }
  function cyclicBridge(cx,cy,type="O",r=45){const p=hex(cx,cy,r),q=[cx+87,cy];let s=ring(p)+bond(p[0],q,"wedge","",accent,0,10)+bond(p[1],q,"wedge","",accent,0,10)+T(q[0]+11,q[1],type,accent,16,"start");s+=bond(p[0],[p[0][0]+13,p[0][1]+47],"hash","H")+bond(p[1],[p[1][0]+13,p[1][1]-47],"hash","H");return s;}
@@ -848,8 +887,12 @@ function makeStereoAudit(n){
  if(n===11){
    const sec=T(115,18,"(S)-2-butanol",accent,15)+center(115,105,"Me","Et","OH","H",false)+arrow(218,105,"TsCl / Py",285)+center(380,105,"Me","Et","OTs","H",false)+T(380,185,"(S) · retained",accent,14)+arrow(480,105,"Nu⁻",545)+center(640,105,"Me","Et","Nu","H",true)+T(640,185,"Inverted geometry",accent,14);
    put("replace","ACTIVATION THEN SUBSTITUTION","tosylate-retention","SULFONATE / RETENTION THEN INVERSION",211,sec,"Chapter 11, slide 30 (PDF p.32). Sulfonylation occurs at oxygen; the original C–O bond is unchanged. A later SN2 at the carbon reverses its geometry. R/S after substitution must be reassigned using the actual nucleophile.");
-   const az=T(380,18,"Open-chain substitution — keep the same carbon skeleton",accent,15)+center(115,106,"R","Me","H","OH",true)+arrow(218,106,"TsCl / Py",285)+center(380,106,"R","Me","H","OTs",true)+arrow(480,106,"NaN₃ / DMF",545)+center(640,106,"R","Me","H","N₃",false)+T(115,185,"Alcohol: OH away",muted,13)+T(380,185,"OTs away",muted,13)+T(640,185,"N₃ toward",accent,14);
-   put("after","SULFONATE STRUCTURES","tosylate-azide","SULFONATE / SOURCE AZIDE SUBSTITUTION",212,az,"Chapter 11, slide 33 (PDF p.35). The source's longer alkyl chain is condensed to R. The original OH and OTs bonds have the same stereochemical direction; the azide bond has the opposite direction.");
+   function sourceHexyl(cx,cy,group,front){
+   const p=[cx,cy],chain=[[cx-27,cy-20],[cx-53,cy-2],[cx-79,cy-20],[cx-104,cy-2]];
+   return L(p,chain[0])+L(chain[0],chain[1])+L(chain[1],chain[2])+L(chain[2],chain[3])+L(p,[cx+37,cy-28])+bond(p,[cx+20,cy+58],wedgeType(front),group,accent)+bond(p,[cx-23,cy+54],wedgeType(!front),"H");
+ }
+ const az=T(380,18,"2-Hexanol — original six-carbon skeleton",accent,15)+sourceHexyl(120,90,"OH",false)+arrow(171,90,"TsCl / Py",265)+sourceHexyl(380,90,"OTs",false)+arrow(434,90,"NaN₃ / DMF",525)+sourceHexyl(640,90,"N₃",true)+T(120,185,"(S) · OH away",muted,13)+T(380,185,"(S) · OTs away",muted,13)+T(640,185,"(R) · N₃ toward",accent,14);
+   put("after","SULFONATE STRUCTURES","tosylate-azide","SULFONATE / SOURCE AZIDE SUBSTITUTION",212,az,"Chapter 11, slide 33 (PDF p.35). The source uses 2-hexanol: the n-butyl chain is on the left, methyl on the right, and the original C–OH bond is a hashed wedge. The alcohol and tosylate are S; the azide is R. The priority order is O or N > n-butyl > methyl > H.");
    function methylRing(cx,cy,group,face){const p=Array.from({length:6},(_,i)=>[cx+45*Math.sin(i*Math.PI/3),cy-45*Math.cos(i*Math.PI/3)]);return ring(p)+bond(p[0],[cx,cy-95],wedgeType(face),group,accent)+bond(p[4],[cx-83,cy+58],"hash","Me")}
    put("after","SULFONATE / SOURCE AZIDE SUBSTITUTION","tosylate-cyclic","SULFONATE / CYCLIC ALCOHOL TO SULFIDE",236,T(130,17,"trans starting alcohol",accent,14)+methylRing(130,117,"OH",true)+arrow(250,107,"1. TsCl / Py",487)+T(368,137,"2. PhS⁻ (SN2)",accent,13)+methylRing(600,117,"SPh",false)+T(600,219,"cis product",accent,14),"Chapter 11, slide 33 (PDF p.35). The remote methyl stereocenter stays unchanged. Activation preserves the C–O configuration; phenylthiolate substitution inverts the reacting center.");
    put("after","SULFONATE / CYCLIC ALCOHOL TO SULFIDE","tosylate-e2","SULFONATE / TRANS-DIAXIAL E2",245,T(106,23,"Trans methyl / OTs",accent,14)+substitutedHex(87,108,"OTs","Me",false,true)+arrow(205,108,"EtO⁻",257)+chair(363,108,-1,[[0,-1,"OTs",warn],[1,1,"Me",accent],[5,1,"Hβ",accent]],51)+T(363,202,"Only the other β-site has axial H",muted,13)+arrow(480,108,"E2",530)+substitutedHex(591,108,"","Me",false,true,5)+T(591,202,"3-methylcyclohexene",accent,14),"Chapter 11, slide 34 (PDF p.36). The trans methyl and OTs are both axial in the reactive chair, preventing elimination toward the methyl-bearing carbon. The methyl retains its configuration.");
@@ -866,11 +909,11 @@ function makeStereoAudit(n){
    let bs=T(135,22,"meso-2,3-dimethyloxirane",accent,15)+triangle(135,105,"Me","Me",false,false)+arrow(248,105,"NaOH / H₂O",310)+diol(410,105,true,false)+T(410,189,"(2R,3R)",accent,14)+T(535,105,"+",muted,20)+diol(645,105,false,true)+T(645,189,"(2S,3S)",accent,14);
    put("after","BASIC EPOXIDE OPENING / LEWIS STRUCTURES","basic-meso-opening","BASIC EPOXIDE OPENING / MESO → ENANTIOMERIC DIOLS",215,bs,"Chapter 12, slide 22 (PDF p.24). Hydroxide attacks either equivalent epoxide carbon from the opposite face. One C–O bond breaks, the other is retained, and the product is a racemic pair of 2,3-butanediols.");
    let ac="";
-   for(let i=0;i<2;i++){const y=105+i*216;ac+=T(140,y-83,"Cyclohexene oxide",accent,15)+cyclicBridge(110,y,"O",40)+arrow(245,y,i===0?"MeOH / H₂SO₄":"H₂O / HClO₄",380)+substitutedHex(506,y,i===0?"OMe":"OH","OH",false,true)+T(506,y+85,i===0?"(±)-trans-2-methoxycyclohexanol":"(±)-trans-1,2-cyclohexanediol",accent,14)+T(694,y,"+ mirror",muted,13)+(i===0?sep(212):"");}
+   for(let i=0;i<2;i++){const y=105+i*216;ac+=T(140,y-83,"Cyclohexene oxide",accent,15)+cyclicBridge(110,y,"O",40)+arrow(245,y,i===0?"MeOH / H₂SO₄":"H₂O / HClO₄",380)+substitutedHex(506,y,i===0?"OMe":"OH","OH",false,true,-1,false,true)+T(506,y+85,i===0?"(±)-trans-2-methoxycyclohexanol":"(±)-trans-1,2-cyclohexanediol",accent,14)+T(694,y,"+ mirror",muted,13)+(i===0?sep(212):"");}
    put("after","ACIDIC EPOXIDE OPENING / LEWIS STRUCTURES","acid-cyclic-opening","ACIDIC EPOXIDE OPENING / TRANS PRODUCTS",435,ac,"Chapter 12, slide 26 (PDF p.28). The original oxygen retains its bond at the un-attacked carbon; solvent adds from the opposite face at the other carbon. One enantiomer of each racemic product is drawn.");
    function cpent(cx,cy,prod){const p=[[cx+39,cy-29],[cx-39,cy-29],[cx-61,cy+24],[cx,cy+64],[cx+61,cy+24]],a=p[0],b=p[1],o=[cx,cy-91];let s=ring(p)+bond(a,[cx+106,cy-49],"hash","Me")+bond(b,[cx-106,cy-49],prod?"hash":"hash",prod?"Et":"H",prod?accent:ink);if(prod){s+=bond(a,[cx+50,cy-102],"wedge","OH",accent)+bond(b,[cx-45,cy-102],"wedge","H")}else{s+=bond(a,o,"wedge","",accent,0,10)+bond(b,o,"wedge","",accent,0,10)+T(o[0],o[1]-12,"O",accent,16)}return s;}
    put("replace","ORGANOCUPRATE / CYCLIC EPOXIDE INVERSION","cuprate-cip","ORGANOCUPRATE / VERIFIED ABSOLUTE CONFIGURATION",260,T(183,21,"(1S,2R) epoxide",accent,16)+cpent(183,139,false)+arrow(310,137,"Et₂Cu(CN)Li₂",448)+T(379,166,"then H₃O⁺",accent,13)+T(578,21,"(1S,2S) alcohol",accent,16)+cpent(578,139,true)+T(183,229,"C1 right · C2 left",muted,13)+T(578,229,"C1 retained · C2 inverted",accent,14),"Chapter 12, slide 32 (PDF p.34). The methyl group is behind the ring at C1, both epoxide C–O bonds point forward, and Et enters behind C2. Absolute configurations are assigned with CIP priorities for the actual reactant and product, not by assuming every inversion changes the R/S letter.");
-   put("replace","STEREOCHEMICAL OUTCOMES","syn-anti-glycol","DIHYDROXYLATION / SOLID AND HASHED WEDGES",224,T(167,21,"Syn · same face",accent,16)+substitutedHex(139,112,"OH","OH",true,true)+T(167,198,"OsO₄ or cold KMnO₄",ink,14)+T(548,21,"Anti · opposite faces",accent,16)+substitutedHex(519,112,"OH","OH",false,true)+T(548,198,"Epoxidation then opening",ink,14),"Relative geometry is explicit. Both new C–O bonds are drawn with solid wedges for syn addition; one is drawn as a true hashed wedge for anti addition.");
+   put("replace","STEREOCHEMICAL OUTCOMES","syn-anti-glycol","DIHYDROXYLATION / SOLID AND HASHED WEDGES",224,T(167,21,"Syn · same face",accent,16)+substitutedHex(139,112,"OH","OH",true,true,-1,false,true)+T(167,198,"OsO₄ or cold KMnO₄",ink,14)+T(548,21,"Anti · opposite faces",accent,16)+substitutedHex(519,112,"OH","OH",false,true,-1,false,true)+T(548,198,"Epoxidation then opening",ink,14),"Relative geometry is explicit. Both new C–O bonds are drawn with solid wedges for syn addition; one is drawn as a true hashed wedge for anti addition.");
    put("after","DIHYDROXYLATION / SOLID AND HASHED WEDGES","meso-racemic-cyclic","GLYCOL SYNTHESIS / MESO AND RACEMIC DIMETHYL PRODUCTS",275,T(103,21,"1,2-dimethylcyclohexene",accent,13)+substitutedHex(72,131,"Me","Me",true,true,0)+arrow(170,131,"",241)+T(353,21,"meso (cis OH)",accent,15)+substitutedHex(318,137,"OH","OH",true,true,-1,true)+T(353,250,"OsO₄ / workup",ink,14)+T(600,21,"(±) trans OH",accent,15)+substitutedHex(575,137,"OH","OH",false,true,-1,true)+T(600,250,"Peracid → H₃O⁺",ink,14),"Chapter 12, slide 36 (PDF p.38), Study Problem 12.4. Each methyl occupies the opposite face from OH on its carbon. Syn addition gives the meso diol; anti opening gives the trans racemic diol (one enantiomer drawn).");
    function decalin(cx,cy){const z=.23,k=Math.sqrt(3)/2;const p=[[0,-.5,z],[0,.5,-z],[-k,1,z],[-2*k,.5,-z],[-2*k,-.5,z],[-k,-1,-z],[k,-1,-z],[2*k,-.5,z],[2*k,.5,-z],[k,1,z]];const pr=v=>[cx+69*(v[0]+.22*v[1]),cy+69*(.53*v[1]-.95*v[2])];const s=[0,1,2,3,4,5],t=[0,6,7,8,9,1];let h=ring(s.map(i=>pr(p[i])))+ring(t.map(i=>pr(p[i])));h+=bond(pr(p[0]),pr([0,-.5,z+1.1]),"line","OH",accent,10)+bond(pr(p[1]),pr([0,.5,-z-1.1]),"line","OH",accent,10);return h;}
    put("replace","PERIODATE / CONSTRAINED DIOLS","periodate-constrained","PERIODATE / CONSTRAINED O–O GEOMETRY",257,T(220,23,"Rigid trans-fused junction diol",accent,15)+decalin(220,124)+T(220,237,"Opposite axial OH groups",ink,14)+T(567,23,"Cyclic ester requirement",accent,15)+T(533,98,"O",accent,19)+T(601,98,"O",accent,19)+T(567,48,"I",accent,19)+L([539,86],[559,60],accent)+L([595,86],[575,60],accent)+L([533,111],[533,153])+L([601,111],[601,153])+L([533,153],[601,153])+T(567,184,"Both oxygens must reach iodine",ink,13)+T(567,229,"No closure → no cleavage",accent,14),"Chapter 12, slide 39 (PDF p.41). A rigid trans-fused bridgehead diol has opposing OH directions and cannot form the required cyclic ester. The second panel explains the geometric test rather than inventing the exact stereochemistry of the slide's other constrained-ring exercise.");
