@@ -205,6 +205,44 @@ header{border-bottom-color:color-mix(in srgb,var(--accent) 20%,var(--line))}.log
   .context-ref-footer{padding:10px 14px;color:var(--muted);border-top:1px solid var(--line);font-size:11px;flex:none}
 }
 @media(prefers-reduced-motion:reduce){.context-ref-rail,.context-ref-rail.is-visible{transition:none!important;transform:none!important}}
+
+/* Reading-scale refinement: strengthen text hierarchy without shrinking chemistry labels. */
+body{font-size:16px;line-height:1.68}
+#chapter{font-size:17px;line-height:1.72}
+#chapter .chapter-intro{font-size:18px;line-height:1.75}
+#chapter .lesson p,#chapter .lesson li,#chapter .card p,#chapter .reaction-reference-card p{font-size:16.5px;line-height:1.72}
+#chapter .lesson h3{font-size:23px;line-height:1.35}
+#chapter .lesson h4{font-size:18px;line-height:1.45}
+#chapter .figure figcaption{font-size:15px;line-height:1.65;margin-top:14px;padding-top:10px}
+#chapter .figure>.meta{font-size:12px;margin-bottom:14px}
+#chapter .electron-notes dt,#chapter .electron-notes dd,#chapter .note,#chapter .reaction-stage{font-size:15px;line-height:1.65}
+#chapter table{font-size:15px;line-height:1.5}
+#chapter .formula{font-size:clamp(15px,1.7vw,19px);line-height:1.65}
+.chapter-tab-title{font-size:14px;line-height:1.4}
+.chapter-tab-number,.motion-fold>summary .meta{font-size:12px}
+.chapter-toc .chapter-nav button,.chapter-toc .chapter-nav a{font-size:14px}
+.source-note,.source-empty,.practice-toolbar,.practice-check{font-size:14px}
+#chapter .practice-prompt{font-size:18px;line-height:1.65}
+.context-reference-marker>summary{font-size:14px}
+.context-reference-marker .ref-takeaway{font-size:14px}
+.context-ref-summary,.context-ref-select{font-size:14px}
+.context-ref-row-title{font-size:15px}
+.context-ref-row dl>div,.context-ref-body table{font-size:13px}
+.context-ref-footer{font-size:12px}
+#chapter .figure{padding:clamp(12px,1.6vw,19px);margin:23px 0}
+#chapter .source-image{max-width:min(100%,780px);height:auto;object-fit:contain}
+@media(min-width:601px){
+  #chapter .figure>svg[viewBox],#chapter .figure>canvas{width:100%;max-width:690px;margin-inline:auto;height:auto}
+  #chapter .figure.atlas-figure>svg[viewBox],#chapter .figure.lewis-figure>svg[viewBox]{max-width:790px}
+  #chapter .figure>img{display:block;max-width:min(100%,740px);height:auto;margin-inline:auto}
+}
+@media(max-width:600px){
+  #chapter{font-size:16px}
+  #chapter .lesson p,#chapter .lesson li,#chapter .card p,#chapter .reaction-reference-card p{font-size:16px}
+  #chapter .figure figcaption{font-size:14px}
+  #chapter .figure{margin:20px 0}
+  #chapter table{font-size:14px}
+}
 </style>
 </head>
 <body>
