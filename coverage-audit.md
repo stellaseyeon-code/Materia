@@ -1,6 +1,6 @@
 # MATERIA — Chapter 9–12 coverage audit
 
-Source inventory: 238 PDF pages (66 + 31 + 27 + 61 + 53). Website revision 6f8bb5b. This register is not a claim of complete coverage. Each row maps a source page to a website section. Verified evidence denotes only the specific item listed; all other elements remain open until individually confirmed. Browser rendering remains unverified. Original restricted artwork is not republished.
+Source inventory: 238 PDF pages (66 + 31 + 27 + 61 + 53). Website revision e87903b. This register is not a claim of complete coverage. Each row maps a source page to a website section. Verified evidence denotes only the specific item listed; all other elements remain open until individually confirmed. Browser rendering remains unverified. Original restricted artwork is not republished.
 
 Legend: [x] = listed specific content verified in source and implemented; [ ] = remaining element-level comparison; BLOCKED = source image unavailable for at least one item. For each page, check concepts, structures, reagents, conditions, electron arrows, stereochemistry, numeric data, examples, figures, and rendering wherever applicable. Cover/overview pages are tracked but do not require reproduction of administrative details.
 
@@ -281,3 +281,17 @@ Legend: [x] = listed specific content verified in source and implemented; [ ] = 
 - [x] Q9.47b, Q9.49, 10.33, Chapter 11 p.42, Chapter 12 pp.29 and 37 added to practice sections with solutions.
 - [x] Unsymmetrical ether cleavage, 4-octyne yield, inductive-effect pKa data, alcohol oxidation examples and temperature-dependent solvolysis distribution expanded.
 - [ ] Full element-by-element verification of all 238 pages and browser rendering still pending. Source accessibility no longer blocks the audit.
+
+## Revision e87903b — detailed chemistry additions
+
+- [x] Solvent-dependent rate comparison — present in committed HTML; syntax verified.
+- [x] CONCERTED E2 / ELECTRON FLOW — present in committed HTML; syntax verified.
+- [x] Repeating-unit reference — present in committed HTML; syntax verified.
+- [x] Protonolysis examples — present in committed HTML; syntax verified.
+- [x] Functional group oxidation ladder — present in committed HTML; syntax verified.
+- [x] Peracid oxygen-transfer bookkeeping — present in committed HTML; syntax verified.
+- [x] Osmium catalytic cycle — present in committed HTML; syntax verified.
+- [x] Ring closure substrates and products — present in committed HTML; syntax verified.
+- [x] Ten additional practice entries placed at chapter ends.
+- [ ] Independent per-element visual and chemical verification across all 238 pages remains open.
+- [ ] Live browser and deployment verification remains open.
