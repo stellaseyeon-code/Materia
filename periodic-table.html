@@ -35,7 +35,7 @@ main{max-width:1560px;margin:auto;padding:clamp(24px,4vw,56px) max(2.5vw,16px) 4
 @media(prefers-reduced-motion:reduce){.element{transition:none!important;transform:none!important}}
 
 /* Shared Materia cross-document scene transition */
-@view-transition{navigation:auto}
+@view-transition{navigation:none}
 :root{--motion-ease:cubic-bezier(.22,.72,.22,1)}
 header{view-transition-name:materia-header}
 main{view-transition-name:materia-scene}
@@ -115,4 +115,6 @@ $("family").onchange=e=>setFilter(e.target.value);$("reset").onclick=()=>{$("sea
 function themeLabel(){$("theme").textContent=document.documentElement.dataset.theme==="light"?"Dark mode":"Light mode"}
 $("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("materia-theme",r.dataset.theme)}catch(e){}themeLabel()};
 themeLabel();select(6);applyFilter();
+</script><script>
+(()=>{const key='materia-scene-arrival';const main=document.querySelector('main');if(!main)return;const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let arriving=false;try{const saved=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key);arriving=!!saved&&saved.path===location.pathname&&Date.now()-saved.at<15000}catch(e){}if(arriving&&!reduced()){main.classList.remove('materia-boot');main.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,easing:'cubic-bezier(.22,.72,.22,1)',fill:'backwards'})}let busy=false;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||!(/periodic-table\.html$/.test(u.pathname)||/periodic-table\.html$/.test(location.pathname)&&/\/(?:index\.html)?$/.test(u.pathname)))return;if(reduced()||!main.animate)return;e.preventDefault();if(busy)return;busy=true;main.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-5px)'}],{duration:240,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{}).then(()=>{try{sessionStorage.setItem(key,JSON.stringify({path:u.pathname,at:Date.now()}))}catch(e){}location.assign(u.href)});});addEventListener('pageshow',e=>{if(e.persisted){busy=false;main.getAnimations().forEach(a=>a.cancel())}});})();
 </script></body></html>
