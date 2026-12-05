@@ -201,6 +201,8 @@ const flip=(g,ids)=>{for(const a of g.atoms)if(ids.includes(a.id))a.p[0]*=-1};
 const unchanged=x0.atoms.filter(a=>a.id!=='br'&&a.id!=='c').map(a=>a.id);
 const x1=edit(x0,g=>{detach(g,'br');flip(g,unchanged);attach(g,A('iod','I',-2.1,0,0),'c')});
 const x2=edit(x1,g=>{detach(g,'iod');flip(g,unchanged);attach(g,A('sul','S',1.82,0,0),'c');attach(g,A('sm','C',2.55,-1.63,0),'sul');methyl(g,'sm','sul',[.73,-1.63,0])});
+// Source PDF p.17 shows (S)-2-bromohexane (Br toward viewer, longer chain left); reflect all three stages to match S → R → S.
+for(const graph of [x0,x1,x2])for(const a of graph.atoms)a.p[0]*=-1;
 originalModels[0]=[x0,x1,x2];
 R.NaI=R['I⁻'];R.NaCN=R['CN⁻'];R.NaH=R['H⁻ (NaH)'];R.NaOEt=R['EtO⁻'];R['NaSCH₃']=edit(R['CH₃O⁻'],g=>{atom(g,'ro').e='S';move(g,'ro',[.98,0,0])});
 // Exact cyclic SN2 exercise: ethyl and bromine on opposite faces initially.
