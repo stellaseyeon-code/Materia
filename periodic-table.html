@@ -49,6 +49,17 @@ main{view-transition-name:materia-scene}
 @keyframes scene-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-5px)}}
 @keyframes scene-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+:root[data-theme=light]{--fg:#17212a;--muted:#35434c;--line:#b9c4ca}
+:root[data-theme=light] .element{color:#17212a;min-height:80px;gap:3px;background:color-mix(in srgb,var(--family) 5%,#fff)}
+:root[data-theme=light] .element .symbol{color:var(--family);font-weight:700;font-size:clamp(21px,2vw,26px)}
+:root[data-theme=light] .element .name{color:#17212a;font-size:10px;font-weight:550}
+:root[data-theme=light] .element .z,:root[data-theme=light] .element .weight{color:#35434c;font:11px/1.25 monospace;font-weight:500}
+:root[data-theme=light] .periodic-grid{grid-template-rows:22px repeat(7,minmax(80px,auto)) 12px repeat(2,minmax(80px,auto))}
+:root[data-theme=light] .detail-symbol{font-weight:700}
+:root[data-theme=light] .detail-name,:root[data-theme=light] .detail-value{color:#17212a;font-weight:600}
+:root[data-theme=light] .detail-label,:root[data-theme=light] .axis,:root[data-theme=light] .series-label,:root[data-theme=light] .legend,:root[data-theme=light] .tools label,:root[data-theme=light] .result-count{color:#35434c;font-size:12px}
+:root[data-theme=light] .element.dim{opacity:.5}
+:root[data-theme=light] .element.dim:hover,:root[data-theme=light] .element.dim:focus-visible{opacity:1}
 </style></head><body>
 <header><a class="brand" href="./">materia<span>.</span></a><div class="header-actions"><a href="./">← Home</a><button id="theme" type="button">Light mode</button></div></header>
 <main><div class="ref-head"><div><div class="eyebrow">ESSENTIAL SCIENTIFIC MATERIALS / 001</div><h1>Periodic table.</h1><p class="intro">The elements, arranged by atomic number and periodic position. Select an element to inspect its identity and standard atomic weight.</p></div></div>
