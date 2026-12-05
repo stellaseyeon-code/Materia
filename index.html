@@ -1510,7 +1510,23 @@ function makeStereoAudit(n){
    put("after","SULFONATE STRUCTURES","tosylate-azide","SULFONATE / SOURCE AZIDE SUBSTITUTION",212,az,"Chapter 11, slide 33 (PDF p.35). The source uses 2-hexanol: the n-butyl chain is on the left, methyl on the right, and the original C–OH bond is a hashed wedge. The alcohol and tosylate are S; the azide is R. The priority order is O or N > n-butyl > methyl > H.");
    function methylRing(cx,cy,group,face){const p=Array.from({length:6},(_,i)=>[cx+45*Math.sin(i*Math.PI/3),cy-45*Math.cos(i*Math.PI/3)]);return ring(p)+bond(p[0],[cx,cy-95],wedgeType(face),group,accent)+bond(p[4],[cx-83,cy+58],"hash","Me")}
    put("after","SULFONATE / SOURCE AZIDE SUBSTITUTION","tosylate-cyclic","SULFONATE / CYCLIC ALCOHOL TO SULFIDE",236,T(130,17,"trans starting alcohol",accent,14)+methylRing(130,117,"OH",true)+arrow(250,107,"1. TsCl / Py",487)+T(368,137,"2. PhS⁻ (SN2)",accent,13)+methylRing(600,117,"SPh",false)+T(600,219,"cis product",accent,14),"Chapter 11, slide 33 (PDF p.35). The remote methyl stereocenter stays unchanged. Activation preserves the C–O configuration; phenylthiolate substitution inverts the reacting center.");
-   put("after","SULFONATE / CYCLIC ALCOHOL TO SULFIDE","tosylate-e2","SULFONATE / TRANS-DIAXIAL E2",245,T(106,23,"Trans methyl / OTs",accent,14)+substitutedHex(87,108,"OTs","Me",false,true)+arrow(205,108,"EtO⁻",257)+chair(363,108,-1,[[0,-1,"OTs",warn],[1,1,"Me",accent],[5,1,"Hβ",accent]],51)+T(363,202,"Only the other β-site has axial H",muted,13)+arrow(480,108,"E2",530)+substitutedHex(591,108,"","Me",false,true,5)+T(591,202,"3-methylcyclohexene",accent,14),"Chapter 11, slide 34 (PDF p.36). The trans methyl and OTs are both axial in the reactive chair, preventing elimination toward the methyl-bearing carbon. The methyl retains its configuration.");
+   // Explicit six-vertex chair: C1 down; C2 and C6 up. Avoid overlapping projected ring vertices.
+   const e2ChairPts=[[408,151],[450,72],[390,90],[324,57],[282,136],[342,118]];
+   const e2Chair=ring(e2ChairPts)
+     +bond(e2ChairPts[0],[408,204],"line","OTs",warn,12)
+     +bond(e2ChairPts[1],[450,19],"line","Me",accent,12)
+     +bond(e2ChairPts[5],[342,80],"line","Hβ",accent,10)
+     +bond(e2ChairPts[1],[478,94],"line","H",ink,9)
+     +T(425,157,"C1",muted,11,"start")+T(463,62,"C2",muted,11,"start")
+     +T(340,137,"C6",muted,11)
+     +T(370,228,"C1–OTs ↓ / C6–Hβ ↑",accent,13)
+     +T(370,248,"C2: axial Me; equatorial H",muted,12);
+   put("after","SULFONATE / CYCLIC ALCOHOL TO SULFIDE","tosylate-e2","SULFONATE / TRANS-DIAXIAL E2",270,
+     T(106,23,"Trans methyl / OTs",accent,14)+substitutedHex(87,108,"OTs","Me",false,true)
+     +arrow(196,108,"",267)+T(231,84,"Chair view",muted,12)
+     +e2Chair+arrow(490,108,"NaOEt",566)+T(528,130,"DMSO",muted,12)+T(528,147,"E2",accent,12)
+     +substitutedHex(626,108,"","Me",false,true,5)+T(626,215,"3-methylcyclohexene",accent,14),
+     "Chapter 11, slide 34 (PDF p.36). In the reactive chair, C1–OTs is axial down and C2–Me is axial up. The C2 hydrogen is equatorial and cannot undergo trans-diaxial elimination. C6 has an axial up β-hydrogen anti to OTs; E2 forms C1=C6. The methyl-bearing stereocenter retains its spatial configuration. The chair view is a conformational representation, not a separate reaction step.");
    put("after","Ph₃PBr₂ / ALKOXYPHOSPHONIUM ELECTRON ACCOUNTING","phosphine-inversion","Ph₃PBr₂ / CHIRAL CARBON TRACKING",228,T(115,20,"Chiral alcohol",accent,14)+center(115,108,"Me","Et","OH","H",false)+arrow(215,108,"Ph₃PBr₂",282)+center(380,108,"Me","Et","OPPh₃⁺","H",false)+T(380,195,"C–O retained",accent,14)+arrow(480,108,"Br⁻",545)+center(640,108,"Me","Et","Br","H",true)+T(640,195,"Inversion at C",accent,14),"Chapter 11, PDF p.41 states inversion in step 3. This is a separately drawn (S)-2-butanol illustration of that rule, not a claim to reproduce the inaccessible exact slide 41 substrate. The detailed electron-pair mechanism remains above.");
    put("after","SOCl₂ / CHLOROSULFITE ELECTRON ACCOUNTING","chloride-inversion","SOCl₂ / PYRIDINE-ASSISTED SN2",217,T(115,20,"Chiral alcohol",accent,14)+center(115,105,"Me","Et","OH","H",false)+arrow(215,105,"SOCl₂ / Py",282)+center(380,105,"Me","Et","OS(O)Cl","H",false)+arrow(480,105,"Cl⁻",545)+center(640,105,"Me","Et","Cl","H",true)+T(380,186,"Retention at activation",muted,13)+T(640,186,"SN2 inversion",accent,14),"Illustrative chiral extension of the pyridine-assisted SN2 pathway in Chapter 11, slide 36 (PDF p.38); the slide itself uses a primary alcohol. SOCl₂ stereochemical outcome can depend on conditions.");
  }
