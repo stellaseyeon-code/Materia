@@ -383,6 +383,8 @@ html.materia-cross-document main.materia-boot{animation:none!important}
 html:has(#periodic-host) #main{max-width:1560px;width:100%;box-sizing:border-box}
 
 .materia-mascot-row{display:flex;justify-content:flex-end;margin:24px 0 0}.materia-mascot{display:inline-flex;align-items:center;gap:14px;padding:4px;max-width:100%;border-radius:12px}.materia-mascot img{display:block;width:112px;height:auto;border-radius:12px;transition:transform .3s ease;box-shadow:0 0 0 1px var(--line)}.materia-mascot-greeting{font-size:13px;letter-spacing:.02em;color:var(--muted);opacity:0;transform:translateX(6px);transition:opacity .25s ease,transform .25s ease}.materia-mascot:hover img,.materia-mascot:focus-visible img,.materia-mascot.is-greeting img{transform:translateY(-4px) rotate(-3deg)}.materia-mascot:hover .materia-mascot-greeting,.materia-mascot:focus-visible .materia-mascot-greeting,.materia-mascot.is-greeting .materia-mascot-greeting{opacity:1;transform:translateX(0)}@media(prefers-reduced-motion:reduce){.materia-mascot img,.materia-mascot-greeting{transition:none;transform:none!important}}
+
+.radical-compare-diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:14px 0}.radical-compare-panel{min-width:0}.radical-compare-panel svg{width:100%;height:auto;display:block;min-width:0;max-width:100%}.context-ref-body .radical-compare-diagram{grid-template-columns:1fr}.radical-compare-note{color:var(--fg);font-size:13px;line-height:1.6;margin:10px 0}.radical-compare-reference th,.radical-compare-reference td{overflow-wrap:anywhere}.context-ref-body table th[scope=row]{color:var(--fg)}
 </style>
 <script>addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('materia-cross-document')});</script></head>
 <body>
@@ -520,6 +522,7 @@ let referenceCleanup=()=>{};
 function clearContextReferences(){referenceCleanup();referenceCleanup=()=>{};main.classList.remove('materia-reference-layout')}
 function referenceRule(head){
  const h=head.join('|').toLowerCase(),first=head[0]?.toLowerCase();
+ if(first==='비교'&&h.includes('alkene + hbr')&&h.includes('alkane + br₂'))return ['Radical addition vs. substitution','첨가: Br 먼저, H 나중. 치환: H 먼저 제거, Br 나중. 두 예시의 유리한 중간체는 3차 탄소 라디칼이다.'];
  if(first==='solvent'&&h.includes('dielectric constant'))return ['Solvent property atlas','Know polar protic vs. polar aprotic, ion solvation, and the effect on SN2; numerical physical constants are lookup data.'];
  if(first==='leaving group'&&h.includes('pka'))return ['Leaving-group acidity data','Weaker conjugate bases are usually better leaving groups. Know the halide trend; use these pKa values for comparison.'];
  if(first==='nucleophile'&&h.includes('pka')&&h.includes('k ('))return ['Nucleophilicity rate data','Compare nucleophilicity only under defined conditions; solvent and polarizability modify basicity trends.'];
@@ -545,6 +548,24 @@ function initContextReferences(){
  const article=document.querySelector('#chapter');
  if(!article||!article.querySelector('section.lesson[id]'))return;
  const bySection=new Map();
+ // Editorial comparison: shared reference in both radical sections.
+ for(const sectionId of ['c10s1','c10s4']){
+   const section=article.querySelector('#'+sectionId);if(!section)continue;
+   const wrapper=sourceNode('div','table-scroll radical-compare-reference');
+   wrapper.innerHTML='<table><thead><tr><th scope="col">비교</th><th scope="col">Alkene + HBr / ROOR</th><th scope="col">Alkane + Br₂ / hν</th></tr></thead><tbody><tr><th scope="row">Br•의 첫 역할</th><td>말단 CH₂에 첨가</td><td>3차 탄소의 H를 떼어 감</td></tr><tr><th scope="row">3차 C• 위치</th><td>Br이 붙은 탄소의 옆자리</td><td>H가 빠진 바로 그 자리</td></tr><tr><th scope="row">C•에 붙는 원자</th><td>HBr에서 온 H</td><td>Br₂에서 온 Br</td></tr><tr><th scope="row">주생성물</th><td>BrCH₂–CH(CH₃)₂</td><td>(CH₃)₃C–Br</td></tr></tbody></table>';
+   const figure=sourceNode('div','radical-compare-diagram');
+   const panels=[{label:'ADDITION / HBr, ROOR',a:'CH₂=C(CH₃)₂ + Br•',b:'BrCH₂–C•(CH₃)₂',c:'BrCH₂–CH(CH₃)₂ + Br•',first:'Br• adds to terminal CH₂',last:'+ HBr · H atom transfer',note:'Br on terminal carbon'},{label:'SUBSTITUTION / Br₂, hν',a:'(CH₃)₃C–H + Br•',b:'(CH₃)₃C• + HBr',c:'(CH₃)₃C–Br + Br•',first:'Br• abstracts tertiary H',last:'+ Br₂ · Br atom transfer',note:'Br on tertiary carbon'}];
+   for(const p of panels){
+     const panel=sourceNode('div','radical-compare-panel');
+     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 216');svg.setAttribute('role','img');svg.setAttribute('aria-label',p.label+': '+p.a+' then '+p.b+' then '+p.c);
+     svg.innerHTML='<rect x="1" y="1" width="298" height="214" rx="10" fill="var(--panel2)" stroke="var(--line)"/><g font-family="Arial, Helvetica, sans-serif" text-anchor="middle"><text x="150" y="21" fill="var(--muted)" font-size="10" letter-spacing=".8">'+p.label+'</text><text x="150" y="47" fill="var(--fg)" font-size="16">'+p.a+'</text><path d="M150 53V77 M145 71L150 77L155 71" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text x="150" y="92" fill="var(--muted)" font-size="11">'+p.first+'</text><text x="150" y="117" fill="var(--accent)" font-weight="600" font-size="16">'+p.b+'</text><path d="M150 124V148 M145 142L150 148L155 142" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text x="150" y="163" fill="var(--muted)" font-size="11">'+p.last+'</text><text x="150" y="185" fill="var(--fg)" font-size="15">'+p.c+'</text><text x="150" y="203" fill="var(--accent2)" font-size="11">'+p.note+'</text></g>';
+     panel.append(svg);figure.append(panel);
+   }
+   wrapper.append(figure);
+   const note=sourceNode('p','radical-compare-note','두 반응 모두 이 예에서는 3차 라디칼 형성이 유리하다. 첨가: Br이 먼저 붙고 • 자리에 H가 들어간다. 치환: H가 먼저 빠지고 • 자리에 Br이 들어간다. 위 화살표는 반응 단계 표시이며 fishhook 전자 이동 화살표가 아니다.');
+   wrapper.append(note);
+   const firstParagraph=section.querySelector('p');if(firstParagraph)firstParagraph.after(wrapper);else section.prepend(wrapper);
+ }
  for(const wrapper of [...article.querySelectorAll('.table-scroll')]){
    if(wrapper.closest('.reference-fold,.reaction-reference,.context-reference-marker'))continue;
    const table=wrapper.querySelector('table');const head=table?.tHead?.rows[0];
@@ -569,7 +590,7 @@ function initContextReferences(){
  function paint(group,entry){
    if(shownSection!==group){select.replaceChildren();const entries=bySection.get(group);entries.forEach((x,i)=>{const o=sourceNode('option','',x.title);o.value=String(i);select.append(o)});select.hidden=entries.length<2}
    shownSection=group;shownEntry=entry;const entries=bySection.get(group);select.value=String(entries.indexOf(entry));meta.textContent=(group.querySelector('.meta')?.textContent||'LECTURE')+' / REFERENCE';title.textContent=entry.title;takeaway.textContent=entry.takeaway;body.replaceChildren();
-   if(entry.headers.length<=3){const clone=entry.table.cloneNode(true);clone.removeAttribute('id');body.append(clone)}
+   if(entry.headers.length<=3){const clone=entry.table.cloneNode(true);clone.removeAttribute('id');body.append(clone);const extra=entry.marker.querySelector('.radical-compare-diagram');const note=entry.marker.querySelector('.radical-compare-note');if(extra)body.append(extra.cloneNode(true));if(note)body.append(note.cloneNode(true))}
    else for(const row of [...entry.table.tBodies].flatMap(x=>[...x.rows])){
      const cells=[...row.cells];if(!cells.length)continue;
      const card=sourceNode('div','context-ref-row'),label=sourceNode('div','context-ref-row-title',cells[0].textContent.trim()),dl=sourceNode('dl');card.append(label,dl);
