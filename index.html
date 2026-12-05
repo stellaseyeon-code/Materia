@@ -364,7 +364,7 @@ body{font-size:16px;line-height:1.68}
 
 
 /* Shared Materia cross-document scene transition */
-@view-transition{navigation:auto}
+@view-transition{navigation:none}
 :root{--motion-ease:cubic-bezier(.22,.72,.22,1)}
 header{view-transition-name:materia-header}
 main{view-transition-name:materia-scene}
@@ -1083,5 +1083,7 @@ function applyStereoAudit(n){
 }
 initTheme(); window.addEventListener('hashchange',transitionMateriaRoute); document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)scheduleDiagramRepair();},true); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleDiagramRepair); render(); main.classList.add('materia-boot'); main.addEventListener('animationend',()=>main.classList.remove('materia-boot'),{once:true}); lastRoute=location.hash; scheduleDiagramRepair();
 </script>
-</body>
+<script>
+(()=>{const key='materia-scene-arrival';const main=document.querySelector('main');if(!main)return;const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let arriving=false;try{const saved=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key);arriving=!!saved&&saved.path===location.pathname&&Date.now()-saved.at<15000}catch(e){}if(arriving&&!reduced()){main.classList.remove('materia-boot');main.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,easing:'cubic-bezier(.22,.72,.22,1)',fill:'backwards'})}let busy=false;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||!(/periodic-table\.html$/.test(u.pathname)||/periodic-table\.html$/.test(location.pathname)&&/\/(?:index\.html)?$/.test(u.pathname)))return;if(reduced()||!main.animate)return;e.preventDefault();if(busy)return;busy=true;main.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-5px)'}],{duration:240,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{}).then(()=>{try{sessionStorage.setItem(key,JSON.stringify({path:u.pathname,at:Date.now()}))}catch(e){}location.assign(u.href)});});addEventListener('pageshow',e=>{if(e.persisted){busy=false;main.getAnimations().forEach(a=>a.cancel())}});})();
+</script></body>
 </html>
