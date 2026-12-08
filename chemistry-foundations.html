@@ -178,6 +178,43 @@ const sourceProblems = [
 [64,'Bond dipoles','Assign dipole directions in C–N, C–S, C–Mg and H–C(sp). Then compare C–O, C–Cl, C(sp³)–H and C(sp)–H.','N attracts electron density from C, while C attracts it from Mg and from H. C–S is nearly nonpolar (S is slightly more electronegative on the Pauling scale). Using the lecture trend, increasing polarity is C(sp³)–H < C(sp)–H < C–Cl < C–O.', []],
 [68,'Formal and partial charge','For NH₂⁻ and NH₄⁺, decide where formal charge is a good guide to the location of excess electron density.','NH₂⁻ has two N lone pairs and formal charge −1 on electronegative N. In NH₄⁺, N has four bonds and no lone pairs. Its +1 formal charge does not describe the polarization of the N–H bonds toward N.', []]
 ];
+
+function addGeometryGallery(lesson) {
+  const section=document.createElement('section');
+  section.innerHTML='<h2>From electron domains to molecular shape</h2><p class="meta">Chapter 1 · pp. 39–41</p><label>Choose a molecule <select></select></label><svg viewBox="0 0 240 160" role="img" style="max-width:390px"></svg><p aria-live="polite"></p>';
+  const models=[
+    ['CO₂','C','O',[[45,80],[195,80]],0,'Linear · 2 domains · 180°'],
+    ['BF₃','B','F',[[120,24],[61,114],[179,114]],0,'Trigonal planar · 3 domains · 120°'],
+    ['NO₂⁻','N','O',[[57,109],[183,109]],1,'Bent · 3 domains · below 120°. The N lone pair occupies the third domain. Each N–O bond has partial double-bond character.'],
+    ['CH₄','C','H',[[91,27],[181,66],[68,111],[139,137]],0,'Tetrahedral · 4 domains · about 109.5°'],
+    ['NH₃','N','H',[[181,89],[68,110],[138,137]],1,'Trigonal pyramidal · 4 domains · about 107°. One lone pair replaces a bonding direction.'],
+    ['H₂O','O','H',[[69,119],[171,119]],2,'Bent · 4 domains · about 104.5°. Two lone pairs occupy the remaining directions.']
+  ];
+  const select=section.querySelector('select'), svg=section.querySelector('svg');
+  models.forEach(([name])=>select.add(new Option(name)));
+  function draw(){
+    const [name,central,terminal,sites,pairs,caption]=models[select.selectedIndex];
+    const atoms=(x,y,t)=>'<text x="'+x+'" y="'+y+'" fill="currentColor" text-anchor="middle" dominant-baseline="central" font-size="17">'+t+'</text>';
+    let art='';
+    sites.forEach(([x,y],i)=>{
+      const dx=x-120,dy=y-80,len=Math.hypot(dx,dy),a=dx/len,b=dy/len;
+      const x1=120+12*a,y1=80+12*b,x2=x-12*a,y2=y-12*b;
+      const line=(offset,dash='')=>'<line x1="'+(x1-b*offset)+'" y1="'+(y1+a*offset)+'" x2="'+(x2-b*offset)+'" y2="'+(y2+a*offset)+'" stroke="currentColor" stroke-width="2" stroke-dasharray="'+dash+'"/>';
+      if((name==='CH₄'||name==='NH₃') && i===sites.length-1) art+='<polygon points="'+x1+','+y1+' '+(x2-b*4)+','+(y2+a*4)+' '+(x2+b*4)+','+(y2-a*4)+'" fill="currentColor"/>';
+      else if((name==='CH₄'||name==='NH₃') && i===sites.length-2) art+=line(0,'2 4');
+      else if(name==='CO₂') art+=line(2.2)+line(-2.2);
+      else if(name==='NO₂⁻') art+=line(0)+line(4,'3 4');
+      else art+=line(0);
+      art+=atoms(x,y,terminal);
+    });
+    for(let i=0;i<pairs;i++){const x=pairs===1?120:i?134:106;art+=atoms(x,60,'··');}
+    svg.innerHTML=art+atoms(120,80,central);
+    svg.setAttribute('aria-label',name+' molecular geometry. '+caption);
+    section.lastElementChild.textContent=caption;
+  }
+  select.onchange=draw;lesson.append(section);draw();
+}
+
 function addSourceProblems(lesson) {
   const section=document.createElement('section');
   section.innerHTML='<h2>Practice from the lecture</h2>';
@@ -247,7 +284,7 @@ function addStudyTools(chapter, lesson) {
   section.querySelector('fieldset').onchange = () => { result.textContent = ''; };
   lesson.append(section);
   renderExercises(chapter, lesson);
-  if (chapter === 1) addSourceProblems(lesson);
+  if (chapter === 1) {addGeometryGallery(lesson); addSourceProblems(lesson);}
   renderSlideIndex(chapter, lesson);
   const references = document.createElement('details');
   references.innerHTML = '<summary>Lecture references</summary><p></p>';
