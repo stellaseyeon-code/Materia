@@ -3,7 +3,7 @@
 :root{color-scheme:dark;--bg:#090909;--fg:#f5f5f5;--muted:#aaa;--line:#303030;--panel:#121212;--accent:#a1dbef}html[data-theme=light]{color-scheme:light;--bg:#e5e6e3;--fg:#20262b;--muted:#52616a;--line:#bfc6c4;--panel:#f1f2ef;--accent:#155e78}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Arial,sans-serif}header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;z-index:2}a{color:var(--accent)}button,input,select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:8px 12px}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}main{max-width:960px;margin:auto;padding:42px 5vw 70px}h1{font-size:clamp(32px,6vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1.15}h2{font-weight:500}p,li{color:var(--muted)}.meta{font:12px monospace;letter-spacing:.09em;color:var(--muted)}.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:24px 0}.chapters a{border:1px solid var(--line);padding:10px;text-decoration:none}.chapters a[aria-current]{border-color:var(--accent);color:var(--fg)}section{border-top:1px solid var(--line);padding:24px 0}label{display:block;margin:12px 0}svg{width:100%;height:auto;max-width:640px;display:block;margin:auto}output{display:block;color:var(--accent);font-size:20px;margin:12px 0}.notice{border-left:2px solid var(--accent);padding-left:14px}details{margin:18px 0}summary{cursor:pointer}footer{border-top:1px solid var(--line);padding:18px 5vw;color:var(--muted)}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid var(--line);padding:10px}input[type=range]{width:100%;accent-color:var(--accent)}
 article{scroll-margin-top:85px}.check{border:1px solid var(--line);margin:12px 0;padding:6px 16px}.check label{cursor:pointer}.check input{accent-color:var(--accent)}button:hover,.chapters a:hover{border-color:var(--accent)}
 .worked-exercise{border:1px solid var(--line);padding:12px 16px;margin:12px 0;background:var(--panel)}.worked-exercise p{margin:6px 0}.worked-exercise details{margin:10px 0 0}.mechanism-controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.mechanism-controls button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.mechanism-svg{max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
-</style></head><body><header><a href="./index.html#attraction" style="font-weight:bold;text-decoration:none">materia.</a><button id="theme" type="button">Switch theme</button></header><main><div class="meta">ATTRACTION / ORGANIC CHEMISTRY</div><h1>Chemistry foundations.</h1><p>Organic Chemistry I study modules with lecture references, concept checks, and interactive models.</p><nav class="chapters" aria-label="Chapter navigation" id="nav"></nav><article id="lesson"></article></main><footer>Materia · Independent science journal</footer><script>
+.formula{font-size:1.2em;color:var(--fg);letter-spacing:.025em}input[type=file]{max-width:100%;display:block}details details{margin-left:1em}</style></head><body><header><a href="./index.html#attraction" style="font-weight:bold;text-decoration:none">materia.</a><button id="theme" type="button">Switch theme</button></header><main><div class="meta">ATTRACTION / ORGANIC CHEMISTRY</div><h1>Chemistry foundations.</h1><p>Organic Chemistry I study modules with lecture references, concept checks, and interactive models.</p><nav class="chapters" aria-label="Chapter navigation" id="nav"></nav><article id="lesson"></article></main><footer>Materia · Independent science journal</footer><script>
 const titles=['Bonding','Alkanes','Acids, bases & resonance','Alkenes & alkynes','Addition reactions','Stereochemistry','Cyclic compounds','Intermolecular interactions'];
 const data={
 3:[['Resonance','Contributors differ in the placement of electrons, not nuclei or sigma connectivity. The actual molecule is a resonance hybrid. Check total charge and octets before accepting a contributor.'],['Electron flow','A full-headed curved arrow represents an electron pair. Begin at a lone pair or bond, and end at an atom or bond where the pair can be accommodated.'],['Hybridization','An amide nitrogen has a lone pair in a p orbital that overlaps with the adjacent carbonyl system; its geometry is approximately planar.']],
@@ -129,6 +129,73 @@ function renderExercises(chapter, lesson) {
   lesson.append(section);
 }
 
+
+const verifiedDecks = [[1, 1, 68, "e2d04e182645b182acfb4f34482cdb402a629a6e62d6eb7a6580adc12d782fcf"], [2, 1, 53, "2f1cdebc4f7e8a60ba55fbc9e0e116a4d0a94864b130fda9908db3c6311084b4"], [3, 1, 31, "88917856f9dab47e0b831f0014be9a8f5ab681efbcc7df4234342eb2e80ae1ce"], [3, 2, 43, "69c57d539f1a7734c8f0eb9fc858de48b037c8d7737cc08eed24a8356bde518e"], [4, 1, 37, "2d44d3b4b465c0597c55c3e9d0348ed16b4e5dff42d64d75083f8841d099f61c"], [4, 2, 38, "06570ab022b3fbbc3853ece17f091c0e87e06a7e0a5efe710afa90cf785fcaed"], [5, 1, 43, "18fe4e55e1e971583b3d4c454b4e0500bbb5067c3f430a2ea31d7290ff78f082"], [6, 1, 55, "238cf03cc8c2156b511cae7a8791a60ee0e42423069871a681a8d9b4637642b4"], [7, 1, 63, "f4db5a29cc9a1f89a81e6187eee708543b924b97fd20a00996a5381b4d75459d"], [8, 1, 44, "7f1b9f2db6cd3b3d63b41a0c4041324224f9fd1c6ae858a8d27a32b95bf70ae2"]];
+const sourceURLs = new Map();
+function addLocalSource(block, items, chapter, part) {
+  const key = chapter + '/' + part;
+  const source = verifiedDecks.find(d => d[0] === chapter && d[1] === part);
+  const label = document.createElement('label');
+  label.textContent = 'Compare with your lecture file on this device ';
+  const input = document.createElement('input');
+  input.type = 'file';
+  label.append(input);
+  const status = document.createElement('p');
+  status.setAttribute('role','status');
+  block.append(label, status);
+  const linkPages = () => {
+    const url = sourceURLs.get(key);
+    if (!url) return;
+    Array.from(items.children).forEach((li,i) => {
+      const link = document.createElement('a');
+      link.textContent = li.textContent;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.href = url + '#page=' + (i+1);
+      li.replaceChildren(link);
+    });
+    status.textContent = source[2] + ' page links ready. Open a heading to compare the original in another tab.';
+  };
+  linkPages();
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      const bytes = await file.arrayBuffer();
+      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), n=>n.toString(16).padStart(2,'0')).join('');
+      if(hash !== source[3]) {status.textContent = 'Choose the matching lecture file for this chapter and part.';return;}
+      if (!sourceURLs.has(key)) sourceURLs.set(key, URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})));
+      linkPages();
+    } catch {status.textContent = 'Unable to open the selected file.';}
+  };
+}
+const sourceProblems = [
+[19,'Carbonyl constitutional isomers','Find the two distinct carbonyl connectivities permitted by C₃H₆O.','Propanal has a terminal carbonyl carbon bonded to H. Propanone has a carbonyl carbon bonded to two methyl groups. Each O has two lone pairs.', ['CH₃–CH₂–C(=O)–H','CH₃–C(=O)–CH₃']],
+[20,'Diazomethane resonance','Keep the C–N–N skeleton fixed. Draw two octet contributors of CH₂N₂ and locate their charges.','In the first contributor the terminal N has two lone pairs. In the second contributor the terminal N and C each have one lone pair. The central N has four bonds and no lone pair in both.', ['H₂C=N⁺=N⁻','⁻CH₂–N⁺≡N']],
+[24,'Formal-charge accounting','Assign charges separately in acetate and nitromethane. What is the net charge on each species?','Acetate has one singly bonded O⁻ and a net charge of −1. In nitromethane the four-bond N is +1 and the singly bonded O is −1, giving a net charge of zero. All remaining atoms are formally neutral.', ['CH₃–C(=O)–O⁻','CH₃–N⁺(=O)–O⁻']],
+[25,'Restore the lone pairs','Complete the Lewis structures of O-protonated formaldehyde and the trichloromethyl anion.','Three-bond O⁺ carries one lone pair. Three-bond C⁻ carries one lone pair. Each singly bonded chlorine has three lone pairs.', ['H₂C=O⁺–H','Cl–C⁻(Cl)–Cl']],
+[35,'Compare seven bond environments','Rank the seven different bond types in CH₂=C(Br)–C(=O)–CH₃ by increasing length. Distinguish the two types of C–H and both C–C single bonds.','Expected trend: vinylic C–H < methyl C–H < C=O < C=C < conjugated C(sp²)–C(sp²) < C(sp²)–C(sp³) < C–Br. Greater s character and greater bond order usually shorten comparable bonds.', ['H₂C=C(Br)–C(=O)–CH₃']],
+[64,'Bond dipoles','Assign dipole directions in C–N, C–S, C–Mg and H–C(sp). Then compare C–O, C–Cl, C(sp³)–H and C(sp)–H.','N attracts electron density from C, while C attracts it from Mg and from H. C–S is nearly nonpolar (S is slightly more electronegative on the Pauling scale). Using the lecture trend, increasing polarity is C(sp³)–H < C(sp)–H < C–Cl < C–O.', []],
+[68,'Formal and partial charge','For NH₂⁻ and NH₄⁺, decide where formal charge is a good guide to the location of excess electron density.','NH₂⁻ has two N lone pairs and formal charge −1 on electronegative N. In NH₄⁺, N has four bonds and no lone pairs. Its +1 formal charge does not describe the polarization of the N–H bonds toward N.', []]
+];
+function addSourceProblems(lesson) {
+  const section=document.createElement('section');
+  section.innerHTML='<h2>Practice from the lecture</h2>';
+  for(const [page,title,prompt,answer,structures] of sourceProblems) {
+    const card=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent='p. '+page+' · '+title;
+    const question=document.createElement('p');question.textContent=prompt;
+    const solution=document.createElement('details');
+    const trigger=document.createElement('summary');trigger.textContent='Reveal worked answer';
+    const explanation=document.createElement('p');explanation.textContent=answer;
+    solution.append(trigger);
+    for(const formula of structures){const diagram=document.createElement('p');diagram.className='formula';diagram.textContent=formula;solution.append(diagram);}
+    solution.append(explanation);card.append(summary,question,solution);section.append(card);
+  }
+  lesson.append(section);
+}
+
 function renderSlideIndex(chapter, lesson) {
   const section = document.createElement('section');
   section.innerHTML = '<details><summary>Source coverage index</summary><p>Page headings identify the source material for comparison. An index entry does not indicate that the slide’s diagrams, reactions or exercises are fully reproduced.</p></details>';
@@ -145,7 +212,9 @@ function renderSlideIndex(chapter, lesson) {
       item.textContent = title;
       items.append(item);
     }
-    block.append(title, items);
+    block.append(title);
+    addLocalSource(block, items, chapter, part);
+    block.append(items);
     list.append(block);
   }
   lesson.append(section);
@@ -178,6 +247,7 @@ function addStudyTools(chapter, lesson) {
   section.querySelector('fieldset').onchange = () => { result.textContent = ''; };
   lesson.append(section);
   renderExercises(chapter, lesson);
+  if (chapter === 1) addSourceProblems(lesson);
   renderSlideIndex(chapter, lesson);
   const references = document.createElement('details');
   references.innerHTML = '<summary>Lecture references</summary><p></p>';
